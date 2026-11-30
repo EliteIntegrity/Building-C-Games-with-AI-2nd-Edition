@@ -2,14 +2,14 @@ John played the game with its sound and pictures in, and wrote that the
 sound and music are great, and the game is growing on him. Then he named
 what lets it down, which is your job:
 
-> Fidelity issues include drab buttons, slightly pixelated fonts when there
-> larger like You, Monster Name, You've Won, etc. And all the attacks draw
+> Fidelity issues include drab buttons, slightly pixelated fonts when they're
+> larger, like You, Monster Name, You've Won, etc. And all the attacks draw
 > as a generic laser beam-like effect. Also, the upcoming effect could be
 > made clearer with "Next". Sometimes at a glance I mistake Next for
 > current. I notice a slight delay in being able to grab a card after
-> using a card. Sometimes I find my self dragging nothing if I am too
+> using a card. Sometimes I find myself dragging nothing if I am too
 > quick. Toast animations from the brightness indicator might be behind
-> the transparent panel. Please check
+> the transparent panel. Please check.
 
 - **Text at every size,** drawn from the font at that size, never a small
   size scaled up, so large words are as crisp as small ones.
