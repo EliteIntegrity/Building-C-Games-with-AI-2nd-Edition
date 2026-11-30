@@ -2,11 +2,11 @@
 
 28 November 2026, on the Desktop's "Wickstand (playtest 5)", at `f949344`: the swing arc, the bats' clearer tell and the tinted swarm from his fourth playtest's notes, with the balance unchanged. He saved one run's record, in `records`, and `tally.txt` is what `replay.exe --tally` measures of it. A private note to the lead is left out here; its substance was that his ideas for Hot Wick are commentary for the reader, not changes to make.
 
-His words, as he sent them:
+His words, lightly edited:
 
-> The pick indicator is a win. It let's the player be precise about the distance he keeps. The bat indicators make them feel fairer. It will be interesting to see if I avoided them any more than before. [...]
+> The pick indicator is a win. It lets the player be precise about the distance he keeps. The bat indicators make them feel fairer. It will be interesting to see if I avoided them any more than before. [...]
 >
-> With the new visual pick indicator, one back swing is taken, too many levels of wide swing seem unnecessary to fill in the tiny gaps that remain.
+> With the new visual pick indicator, once back swing is taken, too many levels of wide swing seem unnecessary to fill in the tiny gaps that remain.
 >
 > [...]
 

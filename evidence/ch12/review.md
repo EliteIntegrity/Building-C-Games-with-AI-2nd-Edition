@@ -27,7 +27,7 @@
 
 ## What Went Back
 
-John played the build after Chapter 11 and asked for undo. Then he asked for the balance to come first: "overrule everything I have said if there is the slightest chance I will mess up the balance". Undo can't change the balance if it never shows the player anything new. So it went into the contract with that limit: a card that drew a card, used chance or raised the Light stays played, and End Turn and a decided fight are final. John's answer: "End turn/win lose/map moves 100% final."
+John played the build after Chapter 11 and asked for undo. Then he asked for the balance to come first: "overrule everything I have said if there is the slightest chance I will mess up the balance". Undo can't change the balance if it never shows the player anything new. So it went into the contract with that limit: a card that drew a card, used chance or raised the Light stays played, and End Turn and a decided fight are final. John's answer: "End turn/win/lose/map moves 100% final."
 
 - **Follow-up 1:** Undo and Ctrl+Z, greyed with the reason when they can't be used, and a note that the Brass Compass waits for the map. The rounding test passed without a change.
 

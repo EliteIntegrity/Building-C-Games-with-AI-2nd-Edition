@@ -1,12 +1,12 @@
 # Playtest 7: The Art Comparison
 
-12 and 13 November 2026. John played "Wickdown to play (the art comparison)": both kinds of art behind F2, the card table as a scene, all five pieces of music and all 57 sounds. The evening he got it: "[...]" His full review the next morning, word for word, with the four pictures he attached, kept in `playtest-7/`:
+12 and 13 November 2026. John played "Wickdown to play (the art comparison)": both kinds of art behind F2, the card table as a scene, all five pieces of music and all 57 sounds. The evening he got it: "[...]" His full review the next morning, lightly edited, with the four pictures he attached, kept in `playtest-7/`:
 
 > [...]
 > [...]
-> "Fight log" could be a small notebook icon in the top right and undo a small icon next to end turn where it s quicker to access.
+> "Fight log" could be a small notebook icon in the top right and undo a small icon next to end turn where it's quicker to access.
 > [...]
-> The generated art is far superior but 100MB for Web is silly. Let's use both (generated for native, programmed for Web). [...]
+> The generated art is far superior but 100 MB for Web is silly. Let's use both (generated for native, programmed for Web). [...]
 > [...]
 >
 > [...]

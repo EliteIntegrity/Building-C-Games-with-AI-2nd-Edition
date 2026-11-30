@@ -2,13 +2,13 @@
 
 These are excerpts of one of the book's working plans: only the passages Appendix B quotes, word for word, in the plan's order. The rest of the plan isn't published.
 
-**An original deckbuilder roguelike.** The genre only, never a clone of one game. ("yes. deckbuilder (I didn't mean an actual clone just the genre)")
+**An original deckbuilder roguelike.** The genre only, never a clone of one game. ("yes, deckbuilder (I didn't mean an actual clone, just the genre)")
 
 **The theme: the descent.** An expedition goes down through a cave system, with a lamp that burns down during each fight, and lamplit painted pictures. ("yes, the descent.")
 
 **`GAME DESIGN.md` is the brief.** ("yes, approve it as the brief.") The bot and the balance runs tune its numbers later.
 
-**Tougher enemies choose some moves by chance.** John left this to me on 11 November 2026: "Pick what fits the book best and if that is different to what makes the game best then it can be a discussion we have with the reader."
+**Tougher enemies choose some moves by chance.** John left this to me on 11 November 2026: "Pick what fits the book best, and if that is different to what makes the game best, then it can be a discussion we have with the reader."
 
 **The decision:** the upper caves' enemies only cycle, so they can be learned and they teach the player to read intentions. Every enemy from the flooded middle down, and every hard fight and boss, also chooses some moves by chance, from the fights' random stream, so replays stay exact.
 

@@ -2,11 +2,11 @@
 
 29 November 2026, on the Desktop's "Wickdown (playtest 11)", a Windows Release build at `8e678b3`: the card table's look restored, from the look survey's jobs and their seams. Its README asked whether the table now read as well as the first build's, whether the Dark was dark enough and the Dim playable, and whether the cave's life was too busy, and named one known flaw, the damage-to-come mark cutting through "health".
 
-His words, as he sent them:
+His words, lightly edited:
 
 > Arguably better. The toasts, the effects, the dark effects are definitely better.
 >
-> Did you say you had more to change? If so, why don't we frame the end of fight messages "You won" and scale the box to fit the text. And is the screen a bit more zoomed out? Not sure, might look a bit clearer.
+> Did you say you had more to change? If so, why don't we frame the end-of-fight messages "You won" and scale the box to fit the text? And is the screen a bit more zoomed out? Not sure, might look a bit clearer.
 >
 > To be honest, it's plenty good enough, so treat my comments as suggestions and if they add complication or extra stages, leave them.
 

@@ -12,6 +12,6 @@ The game keeps 25 of the first build's card paintings and 15 of its creatures, s
 
 ## John's Verdict
 
-26 November 2026, after looking at the two preview sheets, his words, as he sent them:
+26 November 2026, after looking at the two preview sheets, his words, lightly edited:
 
-> The art is all good, carry on
+> The art is all good. Carry on.

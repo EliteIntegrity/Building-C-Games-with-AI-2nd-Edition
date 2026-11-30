@@ -1,6 +1,6 @@
 # Follow-up 1, Chapter 12
 
-John played the game after Chapter 11 and asked for undo, then for the balance to come first: "overrule everything I have said if there is the slightest chance I will mess up the balance". Undo can't change the balance if it never shows the player anything new, so the contract gained it with that limit, in a commit of mine on top of the builder's. John's word on the rest: "End turn/win lose/map moves 100% final." The brief, exactly as it went back:
+John played the game after Chapter 11 and asked for undo, then for the balance to come first: "overrule everything I have said if there is the slightest chance I will mess up the balance". Undo can't change the balance if it never shows the player anything new, so the contract gained it with that limit, in a commit of mine on top of the builder's. John's word on the rest: "End turn/win/lose/map moves 100% final." The brief, exactly as it went back:
 
 ---
 

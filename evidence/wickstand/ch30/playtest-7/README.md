@@ -2,12 +2,12 @@
 
 30 November 2026, on the Desktop's "Playtest 13 (Wickdown and Wickstand)", the Windows release folder `Wickstand-0.6.0-windows` made at `878ab3d`: Wide Swing's bigger steps, two levels of 120 degrees (decision 23), Enter alone going again after a run once the results are shown in full, the crash log's line on the title in two, and Codex's Part 6 fixes. Its README asked whether Wide Swing is worth a pick now (3). One answer covered both games, so it's given whole in each.
 
-His words, as he sent them:
+His words, lightly edited:
 
 > [...]
 > [...] keep as is
 > [...]
-> [...] Yeah just for the diversity. If its suboptimal then the player can work it out as part of the game. [...]
+> [...] Yeah, just for the diversity. If it's suboptimal, then the player can work it out as part of the game. [...]
 >
 > [...]
 > [...]

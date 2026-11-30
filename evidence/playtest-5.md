@@ -98,7 +98,7 @@ He asked what convention says in several places. These are the answers I gave hi
 | The explanations | Nothing to do |
 | Bleed is clear | Nothing to do |
 | Poison, burning and more statuses | Not in this book, since each new status reaches every part of the game. It makes a good small adventure for readers in Chapter 30 |
-| Take-backs | Chapter 19's contract: none in a run, so every play stands, while Try a Fight keeps them. John: "No take backs in a run but keep in Try a fight" |
+| Take-backs | Chapter 19's contract: none in a run, so every play stands, while Try a Fight keeps them. John: "No take-backs in a run but keep in Try a fight" |
 | Kinds of attack, and classes | Not in this book. The design leaves other cavers out on purpose, and a second one would double the cards, the art and the balancing. Another small adventure for Chapter 30 |
 | The merge | Chapter 19, moved from Chapter 21, so sound and the look are Chapters 20 and 21. John: "[...]" |
 | No trader on his map | Chapter 27, with the numbers above |
