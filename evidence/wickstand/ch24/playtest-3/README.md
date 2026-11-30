@@ -6,4 +6,4 @@ His words, as he sent them:
 
 > Sound works, small screen works, pause works, looks the same. Heavy pick is an investment that doesn't seem worthwhile until the bigger bugs come and it pays you back. Survived 10 minutes
 
-His second sentence is about balance, for Part 5's balance runs, beside his "Probably a little too easy" from the second playtest.
+His second sentence is about balance, for Part 5's balance runs, beside his "[...] a little too easy" from the second playtest.

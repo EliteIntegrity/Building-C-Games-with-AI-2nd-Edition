@@ -67,7 +67,7 @@ The same as Chapter 28's, or better. The red eyes and the white ring that closes
 
 ### The Pick's Arc (`11` to `13`)
 
-The same as Chapter 28's. Wide Swing's arc is wider (`11`). Backswing's twin is behind (`12`). Long Haft's arc is longer (`13`). With Backswing and a wide enough swing, the arc is drawn as one closed circle with no sides (`09` at 6:50, and `16`). The owner called the arc "a win" in his fifth playtest, and nothing about it has changed.
+The same as Chapter 28's. Wide Swing's arc is wider (`11`). Backswing's twin is behind (`12`). Long Haft's arc is longer (`13`). With Backswing and a wide enough swing, the arc is drawn as one closed circle with no sides (`09` at 6:50, and `16`). The owner called the arc "[...]" in his fifth playtest, and nothing about it has changed.
 
 ### The Upgrade Choice (`14`, `15`)
 

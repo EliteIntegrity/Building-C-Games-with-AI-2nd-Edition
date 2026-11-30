@@ -8,5 +8,5 @@
 
 **What follows from it:**
 - **The upgrade cards** say what each upgrade's numbers are now and what they'll be if it's chosen, and the choice shows the upgrades taken so far, as the pause screen does: Chapter 17's job.
-- **"[...]"** is for the balance runs in Part 5, which tune the numbers against what the design aims for.
+- **"A little too easy"** is for the balance runs in Part 5, which tune the numbers against what the design aims for.
 - **A roguelite and music** are ideas John chose not to pursue, so the book stays about the learning.

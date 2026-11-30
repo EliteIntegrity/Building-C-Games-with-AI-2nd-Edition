@@ -5,7 +5,7 @@
 - The fight log works.
 - Color and type would make effects and outcomes easier to scan, in the log and on the game screen.
 - Undo was genuinely useful when he took the Tunnel Worm's Burrow for an attack coming. He sees that as one more argument for colors and type that carry meaning.
-- Testing one fight at a time is skewed, because the caver always starts at full health: "Even I can win." Finds that act at a fight's end can't be tested either.
+- Testing one fight at a time is skewed, because the caver always starts at full health: "[...]" Finds that act at a fight's end can't be tested either.
 - He finally lost one, though he was experimenting.
 - He asked me to check Bleed. It shows in the log, but it wasn't clear to him when its health comes off.
 - **A suggestion only:** some kind of bestiary, where the details of the creatures are slowly revealed, so the player can study them.

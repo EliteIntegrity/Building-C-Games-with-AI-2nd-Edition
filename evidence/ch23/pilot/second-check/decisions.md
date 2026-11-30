@@ -1,6 +1,6 @@
 # The Lead's Decisions on the Second Check, Chapter 23
 
-27 November 2026, made while John slept, at his word: "[...]".
+27 November 2026, made while John slept, at his word: "make decisions for me".
 
 Of the first build's 7 Chapter 23 tests, 4 pass and 3 fail once each, marked as expected. All three are rules where the games differ, and in each `docs/PLATFORM.md`, this game's contract, sides with this game, so all three are kept as ours:
 

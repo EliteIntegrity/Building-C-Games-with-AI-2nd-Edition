@@ -5,6 +5,7 @@
 His words, as he sent them:
 
 > [...]
+> [...] keep as is
 > [...]
 > [...] Yeah just for the diversity. If its suboptimal then the player can work it out as part of the game. [...]
 >

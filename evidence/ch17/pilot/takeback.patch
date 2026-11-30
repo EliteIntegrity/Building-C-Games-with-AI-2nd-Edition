@@ -1,0 +1,34 @@
+Not applied: the change Undo needs to reach the game, for the owner's OK.
+It adds a kind to FightScreen.h's public Asked (frozen while three builders
+work), and a case to src/game/DebugFight.cpp (not the table builder's).
+
+--- a/src/screen/debug/FightScreen.h
++++ b/src/screen/debug/FightScreen.h
+@@ enum class Kind
+             Nothing,
+             Choose,    // to make the choice, which the fight allows now
++            TakeBack,  // to take the last choice back, which it can now
+             OpenLog,   // to open the fight's log
+             Leave,     // to leave the fight, which is over
+
+--- a/src/screen/debug/FightScreen.cpp
++++ b/src/screen/debug/FightScreen.cpp
+@@ FightScreen::Asked askedOf(const table::CardTable::Asked& asked)
+     case Table::Leave:
+         return FightScreen::Asked{Kind::Leave};
+     case Table::TakeBack:
++        return FightScreen::Asked{Kind::TakeBack};
+     case Table::Nothing:
+         break;
+
+--- a/src/game/DebugFight.cpp
++++ b/src/game/DebugFight.cpp
+@@ void DebugFight::act(const screen::debug::FightScreen::Asked& asked)
+     case Kind::Choose:
+         choose(asked.choice);
+         break;
++    case Kind::TakeBack:
++        // A fight on its own can take its last card back; a run's can't
++        fight_->takeBack();
++        break;
+     case Kind::OpenLog:
