@@ -1,0 +1,39 @@
+#pragma once
+#include <string>    // std::string, for a card's id
+
+namespace rules
+{
+
+// Who an event is about, when it isn't an enemy. The enemies are numbered
+// from 0, from left to right
+constexpr int HERO = -1;
+
+// The things that can happen in a fight. Each chapter adds more
+enum class EventKind
+{
+    FightStarted,
+    TurnStarted,      // amount: the turn's number
+    TurnEnded,
+    Drew,             // a card was drawn
+    Played,           // a card was played
+    Discarded,        // a card went to the discard pile
+    StaminaChanged,   // amount: the Stamina now
+    GuardGained,      // who gained it, and how much
+    GuardLost,        // who lost it, at the start of their turn, and how much
+    Damaged,          // who was hit, the health lost, and the Guard used
+    Died,             // who died
+    FightWon,
+};
+
+// One thing that happened. For a card, number and id say which one
+struct Event
+{
+    EventKind kind = EventKind::FightStarted;
+    int who = HERO;
+    int amount = 0;
+    int guarded = 0;   // for Damaged: how much the Guard stopped
+    int number = 0;
+    std::string id;
+};
+
+}

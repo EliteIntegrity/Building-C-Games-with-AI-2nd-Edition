@@ -1,0 +1,31 @@
+# The notices the release's LICENSES.txt files must hold, each word for
+# word: "windows" or "web", for the folder, the SHA-256 hash of the
+# notice's text, from below its heading's rule to the next heading, and its
+# heading. tests/release.cmake checks each folder's against them, and
+# prints a notice's line with its new hash when its text differs, as when
+# Emscripten or SDL is updated, to go in place of the old line once the
+# new text has been read and found right.
+windows 86b0b88be332a37ddc046fcc9b9faa270337e843325c20e19b1d4a16f8ea7829 SDL 3.4.4, the Simple DirectMedia Layer, in SDL3.dll
+windows dc965145073b240bee4152a65cf7675e3a8f2ca8ca4f3d3488ee66d6d1c3a9f9 HIDAPI, SDL's code for game controllers, which SDL uses under the BSD-style license, the second of the three it offers
+windows cda8dac7c03abd27bce16f66dd177245937496401786cf1c3aa45f02390ccabc yuv2rgb, SDL's code for turning YUV pictures into RGB
+windows 27bab7ed2a0c30d3a3b46c9628746d13cd31417d80fbb53b766d5e9f03aae5ec SDL's math library, from Sun Microsystems' fdlibm
+windows 56f7e6abd9cce0a73197053f85962477beae5e3fb3fbdcba3b84a7ecafaebc9a stb_image, SDL's code for reading PNG and JPEG pictures, under the MIT license, the first of the two it offers
+windows 7f4ad7d068b86a00db727f1706ad0a6136a6ca3cc5d0ebdd80fad6b68e02765a Khronos's platform header, for SDL's OpenGL ES and EGL
+windows cef6d400a52160db5f0b0667f6cc4ee9609ed48da7a6bed7923151dee228e2fc Khronos's OpenGL and OpenGL ES headers, under the MIT license
+windows 84ffb7bacd682a33ef7d6d10d47165b4a8f7561db3fa7957b76c82fe9d079e5d Khronos's Vulkan headers, for SDL's Vulkan, under the Apache License, Version 2.0
+windows 99a42a17b995653399c897311d1c29c3647c1a728640e5b49aa02e08e386b781 Khronos's EGL headers, for SDL's OpenGL ES, under the Apache License, Version 2.0
+windows 7bf01482b1ef4f23cc13f768c7d31021c6d0c442b392ce94ea74037dda038b8f Mesa's OpenGL header, for SDL's OpenGL
+windows 3b7eb80b54f118adb3efae3e50b5f810218c0a2c5e07352cc6766bae50991155 Microsoft's DirectX headers, for SDL's Direct3D 12, under the MIT license
+windows 3addccb36435b90386be657fbdd1588531e037addad5af0a3fd676833f3f1240 Code in the public domain
+web 79b115789103443d065e26f9bdecafcd2815cfa08a8f50772b266216db341fab SDL 3.4.2, the Simple DirectMedia Layer
+web eb9d99f674e323fd0b7a932e641a69a3252f90fef4cf9724c0234746e7588fa7 yuv2rgb, SDL's code for turning YUV pictures into RGB
+web 2c3e12cef754f4654c32e0851a355dcf1c782e396076b00478ce6b9c64f22a34 stb_image, SDL's code for reading PNG and JPEG pictures, under the MIT license, the first of the two it offers
+web 505021ac82af824e0a54d3057722293a473e3f29a6bc2b8daed8e95fbf1e9882 Khronos's platform header, for SDL's OpenGL ES and EGL
+web 3cf8319c361ef5a32b575ba0bf9585f65952e0a91b50b354d27ade2f40a7dca5 Khronos's OpenGL ES headers, for SDL's WebGL, under the MIT license
+web 0c961a85e9c70ba9ba4b9c053bee6f0b12fb0d844fa2bd53b52a6c37cba9f6e3 Khronos's EGL headers, for SDL's WebGL, under the Apache License, Version 2.0
+web 8c8c826fca38508809984972b3ba80cf3b2fd98ab965845bb891375936e25010 Code in the public domain
+web fc930a6c129caa173a4c29ec11a072a69a85962a7101ab38ae37add4cedf6c92 Emscripten, its JavaScript and its libraries
+web b7758149f1e3bde768b153dde4759db054ea77722a5e55c50e29d3d5384cccfe musl, Emscripten's C library
+web 33727e178c14d31a7498fb2383638f1232bc9775f345d56a8d37298e5f9fb1df libc++, LLVM's C++ library
+web d2c67846a8659aa5ca2d0363d8f95a9699ea6dcf2728c92222ee6882b2ea12e3 libc++abi, LLVM's support for C++
+web 06e7a7f34259b1f5993c8eadc5d52a575c98c759c83e60ccf17c4a1d8262435b compiler-rt, LLVM's compiler's own library

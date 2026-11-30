@@ -1,0 +1,14 @@
+foe crawler
+deck starting
+finds old_helmet
+version 2
+seed 2103131544
+play 3 0
+play 2 0
+play 1 0
+end
+play 3
+play 0
+play 2 0
+end
+play 4 0

@@ -1,0 +1,6 @@
+# 1 runs from seed 1, played by bot, taking quick_hands whenever it's offered, taking cards at random, by version 0.5.0
+seed 1: fell at 3:47, level 7, hurt most by pale crawlers, 100% of 82, took quick_hands 1, wide_swing 1
+# 1 runs: won 0, fell 1, still going 0, crashed 0
+# lasted 6:00 on average
+# hurt by pale crawlers 80%, elder crawlers 20%, drip bats 0%, 90 a run
+# level 9.0 on average

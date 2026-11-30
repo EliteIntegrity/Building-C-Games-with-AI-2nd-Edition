@@ -1,0 +1,12 @@
+# What CTest runs, the tests and the checks beside them, is set out in
+# tests/checks.cmake, which shares this file's folders and settings
+include(tests/checks.cmake)
+
+# Not the game's: Chapter 29's look check adds its picture program here, in
+# a copy of the repository only, from a file outside it
+if(LOOKSHOTS_SOURCE AND NOT EMSCRIPTEN)
+    add_executable(lookshots "${LOOKSHOTS_SOURCE}")
+    wickstand_settings(lookshots)
+    target_link_libraries(lookshots PRIVATE look flow rules art base)
+    copy_sdl_next_to(lookshots)
+endif()

@@ -1,0 +1,11 @@
+foe crawler
+deck starting
+finds
+version 4
+data f197fe7a5a98e5d0
+seed 3
+give double_jack
+health 14 0
+play 5 0
+health 1 0
+play 0 0

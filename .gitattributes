@@ -1,0 +1,10 @@
+# Keep every file exactly as it is. Each stage, and Wickstand, carries its
+# own .gitattributes, as the game had it, which keeps its text files with
+# Unix line endings, as the game's own repository stored them, and marks
+# its third_party folder as other people's code
+
+* -text
+
+# The book's record of its build, which GitHub's language bar leaves out
+evidence/** linguist-documentation
+contracts/third_party/** linguist-vendored

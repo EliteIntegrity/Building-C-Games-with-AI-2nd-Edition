@@ -1,0 +1,24 @@
+wickstand record
+version 0.6.0
+seed 150
+step 0 0 60
+light
+step 0 0 132
+step 100 0 360
+skip 150
+step 0 100 120
+choose 0
+step -100 0 120
+choose 1
+step 0 -100 120
+choose 2
+step 100 0 120
+choose 0
+step 0 100 120
+choose 1
+step -100 0 120
+choose 2
+step 0 -100 120
+choose 0
+step 100 0 120
+choose 1

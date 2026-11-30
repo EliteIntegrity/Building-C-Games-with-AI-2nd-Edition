@@ -1,0 +1,5 @@
+0:01 step 120 clock 0:00.00 0123456789abcdef
+0:02 step 240 clock 0:00.00 0123456789abcdef
+0:03 step 360 clock 0:01.00 0123456789abcdef
+0:04 step 480 clock 0:02.00 0123456789abcdef
+end step 480 clock 0:02.00 fedcba9876543210

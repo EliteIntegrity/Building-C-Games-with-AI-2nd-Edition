@@ -1,0 +1,3 @@
+unread.txt: the replay tool couldn't replay it
+unsaved.txt: has no fingerprint saved beside it, in unsaved.fingerprint
+wrong.txt: the replay tool prints another fingerprint than the 0000000000000000 that wrong.fingerprint holds

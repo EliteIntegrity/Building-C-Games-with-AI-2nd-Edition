@@ -1,0 +1,70 @@
+#pragma once
+#include <cstdint>      // std::uint64_t, for the fingerprint
+#include <filesystem>   // std::filesystem::path, for the data folder
+#include <string>       // std::string, for the files' text and the problems
+#include <vector>       // std::vector, for the starting deck and the problems
+#include "rules/Catalog.h"
+
+namespace content
+{
+
+// The design's numbers that aren't cards or enemies, from tuning.json
+struct Tuning
+{
+    // The caver's health, and most health, as a run starts
+    int startingHealth = 0;
+
+    // The deck a run starts with, as card ids, one for each copy. A fight
+    // shuffles it, so this order is only where the shuffle starts
+    std::vector<std::string> startingDeck;
+
+    bool operator==(const Tuning&) const = default;
+};
+
+// One thing wrong with the data, named as docs/DATA.md says
+struct Problem
+{
+    // "cards.json", "enemies.json" or "tuning.json", whether the data came
+    // from a folder or from text
+    std::string file;
+
+    // The id of the card or enemy it's in, or its place in its file, as in
+    // "#3", when it has no usable id. Empty for a problem with a whole file,
+    // and for every problem in tuning.json
+    std::string entry;
+
+    // What's wrong, in the exact words docs/DATA.md gives
+    std::string what;
+
+    bool operator==(const Problem&) const = default;
+};
+
+// Everything the data files hold, or everything wrong with them
+struct Content
+{
+    // Every card and enemy, by id. Empty if there are any problems
+    rules::Catalog catalog;
+
+    // tuning.json's numbers. Empty, as Tuning{} is, if there are any problems
+    Tuning tuning;
+
+    // Everything wrong with the data, in the order docs/DATA.md gives. A
+    // program that's handed any shows them all and stops
+    std::vector<Problem> problems;
+
+    // rules::fnv1a() of everything loaded, as docs/DATA.md says, which
+    // changes when any name, number or text in the data does, but not with
+    // spaces or line breaks. 0 if there are any problems
+    std::uint64_t fingerprint = 0;
+};
+
+// Reads cards.json, enemies.json and tuning.json from this folder, checks
+// them against every rule in docs/DATA.md, and hands over what they hold,
+// or every problem. It never throws: what's wrong is in the problems
+Content loadFolder(const std::filesystem::path& folder);
+
+// The same as loadFolder(), but from the three files' text, for tests
+Content loadText(const std::string& cards, const std::string& enemies,
+                 const std::string& tuning);
+
+}

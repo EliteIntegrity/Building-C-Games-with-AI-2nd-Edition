@@ -1,0 +1,4 @@
+# What CMake and Visual Studio make, which can always be made again
+build/
+out/
+.vs/

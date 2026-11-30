@@ -1,0 +1,6 @@
+# 1 runs from seed 2, played by bot, never taking quick_hands, taking cards at random, by version 0.5.0
+seed 1: crashed at 0:00 (a planted crash), level 1, never hurt, took nothing
+# 1 runs: won 0, fell 0, still going 0, crashed 1
+# lasted 6:00 on average
+# hurt by pale crawlers 80%, elder crawlers 20%, drip bats 0%, 90 a run
+# level 9.0 on average

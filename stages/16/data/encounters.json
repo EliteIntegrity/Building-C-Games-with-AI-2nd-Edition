@@ -1,0 +1,50 @@
+[
+  {
+    "id": "crawler",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["pale_crawler"]
+  },
+  {
+    "id": "bat_pair",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["drip_bat", "drip_bat"]
+  },
+  {
+    "id": "crawler_and_bats",
+    "zone": "upper",
+    "kind": "hard_fight",
+    "enemies": ["drip_bat", "pale_crawler", "drip_bat"]
+  },
+  {
+    "id": "worm",
+    "zone": "flooded",
+    "kind": "fight",
+    "enemies": ["tunnel_worm"]
+  },
+  {
+    "id": "mother",
+    "zone": "flooded",
+    "kind": "hard_fight",
+    "enemies": ["swarm_mother"]
+  },
+  {
+    "id": "worm_and_bats",
+    "zone": "deep",
+    "kind": "fight",
+    "enemies": ["drip_bat", "tunnel_worm", "drip_bat"]
+  },
+  {
+    "id": "mother_and_worm",
+    "zone": "deep",
+    "kind": "hard_fight",
+    "enemies": ["tunnel_worm", "swarm_mother"]
+  },
+  {
+    "id": "the_mother_below",
+    "zone": "deep",
+    "kind": "boss",
+    "enemies": ["tunnel_worm", "swarm_mother", "tunnel_worm"]
+  }
+]

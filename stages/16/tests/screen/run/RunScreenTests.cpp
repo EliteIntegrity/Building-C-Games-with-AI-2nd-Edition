@@ -1,0 +1,316 @@
+// Our own tests of the run's screens, from Chapter 16, drawn on the
+// recording canvas: what each shows, and what a click on it asks of the
+// game. Clicks are found where the screen drew the text they're on, so the
+// tests don't hold the screens to a layout
+#include <string>    // std::string, for texts and ids
+#include <vector>    // std::vector, for calls, lines and spans
+#include "doctest/doctest.h"
+#include "rules/Run.h"
+#include "screen/run/EndScreens.h"
+#include "screen/run/MapScreen.h"
+#include "screen/run/PlaceScreens.h"
+#include "../../contracts/Chapter16Helpers.h"
+#include "../../contracts/RecordingCanvas.h"
+
+using namespace rules;
+using namespace screen::run;
+using screen::draw::Box;
+using screen::draw::Point;
+using screen::draw::RecordingCanvas;
+
+namespace
+{
+
+// The middle of a box
+Point middleOf(const Box& box)
+{
+    return Point{box.x + box.width / 2, box.y + box.height / 2};
+}
+
+// The box of the first text drawn that's exactly this, as the screen drew
+// it on a fresh recording canvas
+Box boxOfText(const ButtonScreen& screen, const Run& run,
+              const std::string& text)
+{
+    RecordingCanvas canvas;
+    screen.draw(canvas, run);
+    const std::vector<screen::draw::Call> calls = canvas.callsWithText(text);
+    REQUIRE_FALSE(calls.empty());
+    return calls[0].box;
+}
+
+// What a click, a press and a release, at this point asks
+Asked clickAt(ButtonScreen& screen, const Run& run, Point point)
+{
+    screen.press(point, run);
+    return screen.release(point, run);
+}
+
+// What a click on the first text drawn that's exactly this asks
+Asked clickText(ButtonScreen& screen, const Run& run, const std::string& text)
+{
+    return clickAt(screen, run, middleOf(boxOfText(screen, run, text)));
+}
+
+}
+
+TEST_CASE("The map's places below the hero ask to go down to them")
+{
+    const Catalog catalog = chapter16Catalog();
+    Run run(catalog, runSetupWith(forkMap()));
+    MapScreen screen(catalog);
+
+    // From above the map, each of level 1's three places, and nothing else
+    const Asked right =
+        clickAt(screen, run, middleOf(MapScreen::placeArea(1, 3)));
+    CHECK(right == Asked{Asked::Kind::Choose, Choice::path(3)});
+    CHECK(clickAt(screen, run, middleOf(MapScreen::placeArea(2, 2))) ==
+          Asked{});
+    CHECK(clickAt(screen, run, middleOf(MapScreen::placeArea(1, 0))) ==
+          Asked{});
+
+    // A press that ends on another place clicks neither
+    screen.press(middleOf(MapScreen::placeArea(1, 1)), run);
+    CHECK(screen.release(middleOf(MapScreen::placeArea(1, 2)), run) ==
+          Asked{});
+}
+
+TEST_CASE("The map shows kinds as far as the lamplight reaches, and no more")
+{
+    const Catalog catalog = chapter16Catalog();
+    Run run(catalog, runSetupWith(lineMap()));
+    MapScreen screen(catalog);
+    RecordingCanvas canvas;
+    screen.draw(canvas, run);
+
+    // Levels 1 to 3 show their fights, the deeper ones a "?", and the
+    // bottom always shows
+    CHECK(canvas.textsInside(MapScreen::placeArea(2, BOSS_COLUMN)) ==
+          std::vector<std::string>{"Fight"});
+    CHECK(canvas.textsInside(MapScreen::placeArea(4, BOSS_COLUMN)) ==
+          std::vector<std::string>{"?"});
+    CHECK(canvas.callsWithText("?").size() ==
+          static_cast<std::size_t>(LEVELS - 3));
+    CHECK(canvas.textsInside(MapScreen::placeArea(BOSS_LEVEL, BOSS_COLUMN)) ==
+          std::vector<std::string>{"The bottom"});
+}
+
+TEST_CASE("The cards offered ask to be taken, and Take None to take none")
+{
+    const Catalog catalog = chapter16Catalog();
+    Run run(catalog, runSetupWith(lineMap()));
+    REQUIRE(run.apply(Choice::path(BOSS_COLUMN)));
+    REQUIRE(run.apply(Choice::play(0, 0)));
+    REQUIRE(run.state().phase == RunPhase::Reward);
+    RewardScreen screen(catalog);
+    const std::string second = catalog.cards.at(run.state().offer[1]).name;
+    CHECK(clickText(screen, run, second) ==
+          Asked{Asked::Kind::Choose, Choice::takeCard(1)});
+    CHECK(clickText(screen, run, "Take None") ==
+          Asked{Asked::Kind::Choose, Choice::skipCards()});
+
+    // and what the fight's end brought shows above them, in silver
+    RecordingCanvas canvas;
+    screen.draw(canvas, run);
+    const std::vector<screen::draw::Call> silver =
+        canvas.callsWithText("You gain 15 silver");
+    REQUIRE(silver.size() == 1);
+    CHECK(silver[0].spans.back().color == SILVER);
+}
+
+TEST_CASE("A camp's Mend a Card opens the deck, each card asking to mend it")
+{
+    const Catalog catalog = chapter16Catalog();
+    RunSetup setup = runSetupWith(lineMap({PlaceKind::Camp}));
+    setup.deck = {"heavy_hit", "brace"};
+    Run run(catalog, setup);
+    REQUIRE(run.apply(Choice::path(BOSS_COLUMN)));
+    CampScreen screen(catalog, setup.tuning);
+    CHECK(clickText(screen, run, "Rest") ==
+          Asked{Asked::Kind::Choose, Choice::rest()});
+    CHECK(clickText(screen, run, "Trim the Lamp") ==
+          Asked{Asked::Kind::Choose, Choice::trim()});
+
+    // Mending opens the deck, where only Brace can be mended
+    CHECK(clickText(screen, run, "Mend a Card") == Asked{});
+    RecordingCanvas canvas;
+    screen.draw(canvas, run);
+    CHECK(canvas.callsWithText("Mend which card?").size() == 1);
+    CHECK(canvas.callsWithText("To Firm Brace").size() == 1);
+    CHECK(clickText(screen, run, "Heavy Hit") == Asked{});
+    CHECK(clickText(screen, run, "Brace") ==
+          Asked{Asked::Kind::Choose, Choice::mend(1)});
+
+    // Back closes it, and the camp's three show again
+    CHECK(clickText(screen, run, "Back") == Asked{});
+    RecordingCanvas again;
+    screen.draw(again, run);
+    CHECK(again.callsWithText("Rest").size() == 1);
+}
+
+TEST_CASE("A discovery's option taken with a card asks for the card first")
+{
+    const Catalog catalog =
+        withOnlyDiscovery(chapter16Catalog(), "still_water");
+    Run run(catalog, runSetupWith(lineMap({PlaceKind::Discovery})));
+    REQUIRE(run.apply(Choice::path(BOSS_COLUMN)));
+    DiscoveryScreen screen(catalog);
+    const std::vector<OptionDef>& options =
+        catalog.discoveries.at("still_water").options;
+    CHECK(clickText(screen, run, options[1].text) ==
+          Asked{Asked::Kind::Choose, Choice::option(1)});
+    CHECK(clickText(screen, run, options[0].text) == Asked{});
+    CHECK(clickText(screen, run, "Brace") ==
+          Asked{Asked::Kind::Choose, Choice::option(0, 4)});
+}
+
+TEST_CASE("A trader's wares ask to be bought, and Move On to move on")
+{
+    const Catalog catalog = chapter16Catalog();
+    RunSetup setup = runSetupWith(lineMap({PlaceKind::Trader}));
+    setup.silver = 500;
+    Run run(catalog, setup);
+    REQUIRE(run.apply(Choice::path(BOSS_COLUMN)));
+    TraderScreen screen(catalog);
+    const Stock& stock = run.state().stock;
+    REQUIRE(stock.cards.size() == 5);
+    CHECK(clickAt(screen, run, middleOf(TraderScreen::cardArea(2, 5))) ==
+          Asked{Asked::Kind::Choose, Choice::buyCard(2)});
+    CHECK(clickAt(screen, run, middleOf(TraderScreen::findArea(1, 2))) ==
+          Asked{Asked::Kind::Choose, Choice::buyFind(1)});
+    CHECK(clickText(screen, run, "Move On") ==
+          Asked{Asked::Kind::Choose, Choice::moveOn()});
+    CHECK(clickText(screen, run, "Leave a Card Behind: 60 silver") ==
+          Asked{});
+    CHECK(clickText(screen, run, "Trim the Wick") ==
+          Asked{Asked::Kind::Choose, Choice::leaveCard(8)});
+}
+
+TEST_CASE("A fight's end shows what the finds did as it ended, and rewards")
+{
+    const Catalog catalog = chapter16Catalog();
+    RunSetup setup = runSetupWith(lineMap());
+    setup.health = 30;
+    setup.finds = {"water_flask"};
+    Run run(catalog, setup);
+    REQUIRE(run.apply(Choice::path(BOSS_COLUMN)));
+    REQUIRE(run.apply(Choice::play(0, 0)));
+    REQUIRE(run.fight() != nullptr);
+    FightEndScreen screen(catalog);
+    const std::vector<std::string> lines = screen.endLines(*run.fight());
+    REQUIRE(lines.size() == 2);
+    CHECK(lines[1].find('4') != std::string::npos);
+
+    RecordingCanvas canvas;
+    screen.draw(canvas, run);
+    CHECK(canvas.callsWithText("The Fight Is Won").size() == 1);
+    CHECK(canvas.callsWithText("Your health: 34 of 50").size() == 1);
+    CHECK(canvas.callsWithText("You gain 15 silver").size() == 1);
+    CHECK(clickText(screen, run, "Continue") ==
+          Asked{Asked::Kind::Continue});
+}
+
+TEST_CASE("The expedition log says how the run ended, its deck and finds")
+{
+    const Catalog catalog =
+        withOnlyDiscovery(chapter16Catalog(), "narrow_squeeze");
+    RunSetup setup = runSetupWith(lineMap({PlaceKind::Discovery}));
+    setup.health = 6;
+    setup.finds = {"glowstone"};
+    Run run(catalog, setup);
+    REQUIRE(run.apply(Choice::path(BOSS_COLUMN)));
+    REQUIRE(run.apply(Choice::option(0)));
+    REQUIRE(run.state().phase == RunPhase::Lost);
+    const std::vector<std::string> log =
+        RunEndScreen::logLines(run, catalog);
+    REQUIRE(log.size() == 7);
+    CHECK(log[0] == "Lost on level 1, in the upper caves");
+    CHECK(log[1] == "Seed 42");
+    CHECK(log[2] == "Fights won: 0");
+    CHECK(log[5] == "Deck, 10 cards: 4 Pick Swing, 4 Brace, 2 Trim the "
+                    "Wick");
+    CHECK(log[6] == "Finds: Glowstone");
+    RunEndScreen screen(catalog);
+    CHECK(clickText(screen, run, "Back to the Title") ==
+          Asked{Asked::Kind::Title});
+}
+
+TEST_CASE("A cache shows the find it held, or that it held none new")
+{
+    const Catalog catalog = chapter16Catalog();
+    RunSetup setup = runSetupWith(lineMap({PlaceKind::Cache}));
+    Run run(catalog, setup);
+    REQUIRE(run.apply(Choice::path(BOSS_COLUMN)));
+    REQUIRE(run.state().finds.size() == 1);
+    CacheScreen screen(catalog);
+    RecordingCanvas canvas;
+    screen.draw(canvas, run);
+    const std::string name =
+        catalog.finds.at(run.state().finds[0].id).name;
+    const std::vector<screen::draw::Call> found =
+        canvas.callsWithText("You find the " + name);
+    REQUIRE(found.size() == 1);
+    CHECK(found[0].spans.back().color == FIND);
+    CHECK(clickText(screen, run, "Continue") ==
+          Asked{Asked::Kind::Continue});
+
+    setup.finds = findsBut(catalog, {});
+    Run full(catalog, setup);
+    REQUIRE(full.apply(Choice::path(BOSS_COLUMN)));
+    RecordingCanvas empty;
+    screen.draw(empty, full);
+    CHECK(empty.callsWithText("It holds nothing you don't carry already")
+              .size() == 1);
+}
+
+TEST_CASE("Each outcome is drawn in its own color from the palette")
+{
+    const Catalog catalog = chapter16Catalog();
+    const auto colorOf = [&catalog](EventKind kind, int amount,
+                                    const std::string& id)
+    {
+        Event event;
+        event.kind = kind;
+        event.amount = amount;
+        event.id = id;
+        const std::vector<screen::draw::Span> spans =
+            outcomeSpans(event, catalog);
+        REQUIRE_FALSE(spans.empty());
+        for (const screen::draw::Span& span : spans)
+        {
+            if (span.weight == screen::draw::Weight::SemiBold)
+            {
+                return span.color;
+            }
+        }
+        return spans[0].color;
+    };
+    CHECK(colorOf(EventKind::HealthChanged, 5, "") == HEALTH_UP);
+    CHECK(colorOf(EventKind::HealthChanged, -6, "") == HEALTH_DOWN);
+    CHECK(colorOf(EventKind::SilverChanged, -45, "") == SILVER);
+    CHECK(colorOf(EventKind::LampChanged, 1, "") == LAMP);
+    CHECK(colorOf(EventKind::FindGained, 0, "glowstone") == FIND);
+    CHECK(colorOf(EventKind::CardGained, 0, "brace") == CARD);
+    CHECK(colorOf(EventKind::CardMended, 4, "firm_brace") == CARD);
+
+    // and what says nothing to the player has no line
+    Event moved;
+    moved.kind = EventKind::Moved;
+    CHECK(outcomeSpans(moved, catalog).empty());
+}
+
+TEST_CASE("The title starts a new run, and carries on only a saved one")
+{
+    TitleScreen title;
+    TitleInfo none;
+    const Point fresh = middleOf(TitleScreen::buttons(none)[0].area);
+    const Point carry = middleOf(TitleScreen::buttons(none)[1].area);
+    title.press(fresh, none);
+    CHECK(title.release(fresh, none) == Asked{Asked::Kind::NewRun});
+    title.press(carry, none);
+    CHECK(title.release(carry, none) == Asked{});
+    TitleInfo saved;
+    saved.canCarryOn = true;
+    title.press(carry, saved);
+    CHECK(title.release(carry, saved) == Asked{Asked::Kind::CarryOn});
+}

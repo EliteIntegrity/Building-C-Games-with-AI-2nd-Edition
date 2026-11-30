@@ -1,0 +1,9 @@
+# Visual Studio's and VS Code's working folders, if the repository is opened
+# whole, and the Mac's folder files. Every stage, and Wickstand, has its own
+# .gitignore too, which leaves out its build in out, build and .vs
+.vs/
+.vscode/
+.DS_Store
+
+# make_repo.py's marker, so it can refresh this folder
+.made_by_make_repo

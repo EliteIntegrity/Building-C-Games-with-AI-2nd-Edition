@@ -1,0 +1,152 @@
+# Wickdown: The Architecture
+
+This is the map of the game's code: its parts, what each one does, what each may use, where they meet, and how it's all tested. It's built from `docs/DESIGN.md`. The decisions behind it, with their reasons, are in `docs/DECISIONS.md`, and the rules for working on the code, its style included, are in `AGENTS.md`.
+
+It's sized for what the game is: about 11,000 lines, made by one person and a few AI instances.
+
+## The Idea
+
+The rules are a library of plain C++ that knows nothing about SDL, the screen, files or the clock. Everything else uses it: the screens, the bot, the tests and the runner. They all talk to it the same way. They send a **Choice** (play this card at that enemy, take this passage, rest), and they get back **Events**, which say what changed and by how much, and a **View**, which is what the caver can see now.
+
+A run is its seed and its list of Choices, so a replay, a saved game and a bug report are the same small text file, as the design asks.
+
+## The Parts
+
+Each part is a folder in `src/`, with its own namespace and its own CMake library. Every part may use the C++ standard library; the table says what else.
+
+| Part | Namespace | What it does | May use | Rough size |
+|---|---|---|---|---|
+| `rules` | `rules` | A fight and a whole run: the piles, Stamina, the lamp, statuses, damage, effects, moments and perks, enemy patterns, the map, places and their outcomes, silver and rewards. It also makes the View, keeps the record, writes the expedition log's text, and has our own random numbers. Whole numbers only; no clock and no files. | Nothing else | 3,000 lines |
+| `content` | `content` | Loads the data files in `data/` into the catalog, checks every entry, and hands over either the catalog or a list of clear problems. No game logic. | The vocabulary and the hash in `rules`; nlohmann/json | 2,000 lines, since each rule in `docs/DATA.md` has its own check and its own words, and finds and the run's files are still to come |
+| `bot` | `bot` | A small library that picks one of the legal Choices, given the View and the catalog. | The View, Choice and catalog in `rules` | 400 lines |
+| `platform` | `platform` | SDL's main callbacks, which run unchanged in the browser; the window, letterboxed at 1280 by 720; mouse and touch as one pointer in game units; files for saves, settings and logs. It's the only part that changes for the browser. | SDL | 400 lines |
+| `sound` | `sound` | Sound effects, each zone's ambience, and the music layers that fall away as the Light drops. It knows nothing about cards. | `platform`; SDL | 500 lines |
+| `screen/draw` | `screen::draw` | The drawing layer, inside the screen part: pictures from PNG files, text (with SDL_ttf, from Chapter 17), smooth shapes, and the lamplight that dims and closes in at the edges. It knows nothing about cards or the rules. | `platform`; SDL; SDL_ttf | 1,000 lines |
+| `screen` | `screen` | The title, map, card table, reward, camp, trader, cache, discovery, the run's end, settings and the dev screen. Each one shows the View, animates the Events, and turns clicks and taps into Choices. Nothing depends on hovering, because a phone can't hover; a long press shows what hovering would. | The fronts, Choice, Event, View and catalog in `rules`; `screen/draw`; `sound`; `platform`; SDL | 3,300 lines |
+
+The three programs:
+
+| Program | What it does | May use |
+|---|---|---|
+| `game` | The game itself, `Wickdown.exe`. Until the screen part arrives, it shows each fight in SDL's own debug text. Started with `--replay <record> --shots <folder>`, it plays a record back in a hidden window and saves a picture after each Choice, plus `timing.txt`. | Every part |
+| `tests` | The doctest tests, the contracts among them. Tests may read the whole state, not just the View. | `rules`, `content`, `bot`; doctest |
+| `runner` | Replays records without a window, runs the bot, and runs balance batches of thousands of seeded runs. | `rules`, `content`, `bot` |
+
+The programs add about 400 lines, so the code comes to about 11,000 lines, plus the data files and about 2,000 lines of tests.
+
+### What the Table Means
+
+- Each part uses only parts above it in the table, so there are no loops.
+- Nothing in `rules`, `content` or `bot` can see SDL. So `tests` and `runner` are console programs that finish in seconds, and the same code builds for the browser untouched.
+- `rules` never uses `content`. A program loads the catalog with `content` and hands it to the rules when a run starts, so tests can hand the rules a catalog of made-up cards instead.
+- The screen and the bot may read the catalog. A card's name, cost and text are printed on it, so they're no secret: the View carries ids, and anything printed on a card or known about an enemy comes from the catalog. What's off limits is the fight beyond its View.
+- A missing picture draws a labeled box, and a missing sound stays silent, so content can arrive before the art does.
+
+These rules are enforced, not just hoped for:
+
+- `rules` isn't linked to SDL, so an SDL include there won't compile.
+- A test reads every `#include` in `src/` and fails on one the table doesn't allow, such as the bot reaching past the View. It's a CMake script, so it needs nothing more installed.
+
+## Where the Parts Meet
+
+These shared headers, in `src/rules/`, are the only code that two parts share, so they change only with the owner's OK:
+
+- **The vocabulary:** the design's fixed lists of effects, conditions, moments, perks and outcomes, and the shape of a card, an enemy, a find and a discovery, and of the catalog that holds them all. The data files are written in it, `content` reads it, and `rules` carries it out. The data files' format mirrors it, so a change to that format is a change here too. A card that needs a new kind of effect means a change here, not a clever entry in a data file.
+- **The fronts of a fight and a run:** each one lists the legal Choices, applies a Choice and returns its Events, and gives the View and the record. The screens, the bot's callers and the runner all go through them. Only the tests may read further.
+- **Choice:** everything a player can do, each one a short line of text, such as `play 3 0`, `end`, `path 1` or `camp rest`. The dev screen's commands are Choices too, so a bug found there comes with its replay.
+- **Event:** what changed, and by how much: the Pale Crawler lost 5 health, your Guard went down by 4, the Light dropped by 1, a card went from the hand to the discard pile, a find took effect. Events are small, and they're enough to animate. They never carry what the View leaves out, so intentions reach the screen only through the View.
+- **View:** what the caver can see: health, Guard, statuses, Stamina, Light, the hand, what's in each pile (never the draw pile's order), the enemies and their intentions as far as the lamp allows (the kind of move and its number, the kind only, or nothing), and the map as far as the lamplight reaches. Cards, enemies and finds appear in it as ids, and what's printed on them or known about them comes from the catalog. What the lamp hides isn't in the View at all, so no screen can show it by mistake, and the bot can't read it.
+- **The record:** the rules version, the seed, how the run began (a normal start, or a setup from the dev screen or a test), and the Choices. The rules version has two parts: a number we raise when the engine changes, and a fingerprint taken from the numbers in the data files, so a save made before a card was retuned says so.
+- **The hash:** the FNV-1a hash in `Hash.h`. A fight's hash proves a replay reached the same end, and `content` takes the data's fingerprint with it, so both are made the same way on every computer.
+
+## One Choice, From Click to Screen
+
+1. The card table turns "Pick Swing, then the Pale Crawler" into the Choice `play 3 0`.
+2. The run checks that it's legal and resolves all of it at once: the hit, Guard, any deaths, any finds or Gear that take effect, and perhaps the end of the fight. It adds the Choice to the record and returns the Events.
+3. The screen plays the Events back at its own pace. The card flies, the Crawler flinches, its health falls by 5, the number floats up and the pick's sound plays.
+4. When the Events are done, the screen reads the View and waits for the next click.
+
+The bot's callers do steps 1 and 2 and skip step 3. The game saves after every Choice, and loading replays the record without animation, which takes a moment.
+
+In Debug builds, the screen checks that its numbers after playback match the View. A difference means an Event is missing.
+
+The rules always know where you are: in a fight, choosing a card, at a camp. The screen only shows it, so which screen to show comes from the View.
+
+## Keeping Replays Exact
+
+- Whole numbers only in the rules, as the design says.
+- Our own small random number generator and shuffle, about 40 lines. The standard library's shuffle and number distributions give different results in Visual C++ and in the browser, which would break replays.
+- One stream for each of the design's five (the map, rewards, shuffles, fights and discoveries), each made from the run's seed and the place where it's used, so nothing done in one place changes the dice anywhere else.
+- No unordered containers or unstable sorts in the rules, because their order differs between compilers too.
+- Nothing in the rules reads the clock, a file, or anything else outside them.
+
+## The Data Files
+
+The data files are JSON, in `data/`, and `content` loads them into the catalog with nlohmann/json, which arrives in Chapter 8. Their format, file by file and field by field, with every rule `content` checks and the exact words of each problem, is in `docs/DATA.md`.
+
+- `cards.json`, `enemies.json`, `finds.json` and `discoveries.json` hold the game's content, written in the vocabulary.
+- `tuning.json` is the one tuning table, for every number the design doesn't give: the caver's starting health (50), silver after a fight, prices, rarity odds, the hand limit and the most enemies a fight can hold.
+- Cards keep their own text in the files, and a check makes sure the numbers in each card's text match its effects.
+- When an entry breaks a rule, `content` names the file, the entry and what's wrong, and the program stops and shows that list. A mistake in a data file fails a clear check; it never breaks the build.
+- The runner can load another data folder, so balance batches can try new numbers without a rebuild.
+
+## How It's Tested
+
+| Test | What it checks | When |
+|---|---|---|
+| Compiler and layering | `/W4` with no warnings, and the include check | Every build |
+| Contracts | The design's rules as doctest tests, written before the code in Chapters 5, 6, 7 and 11. They're the owner's, and no one edits one to make it pass. | Every build |
+| Engine tests | Each piece of the rules, with made-up cards, so Chapter 27's tuning can't break them. They may read the whole state. | Every build |
+| Content checks | Every data file loads, every entry is valid, the numbers in each card's text match its effects, the starting deck is exactly the design's, and the map rules hold on 1,000 seeds. | Every build |
+| Golden replays | A few recorded runs must end exactly as before. When one changes on purpose, we raise the rules version and record it again. | Every build |
+| Soak | Hundreds of seeded runs of random legal Choices (later, the bot's), checking after each Choice that the Light stays from 0 to 10, no card is lost or copied, a View in the Dark holds no intentions, every run ends, and saving then loading gives the same state. | Every build; 10,000 runs with the runner |
+| Pictures | `game --replay <record> --shots <folder>` makes the same pictures every time, for an AI to look at and for the owner to review. | After changes to the screen |
+| Balance | The runner's batches: the win rate, where runs end, turns per fight, and how many normal fights end in the Bright. | Chapters 26 and 27 |
+| Playing | The owner, with the dev screen to set up any fight quickly. | Always |
+
+The tests are one console program, run by CTest along with the include check, and they finish in seconds. CTest also runs the runner check, `tests/CheckRunner.cmake`, which replays records with the runner and checks what it prints and the code it exits with. Every AI instance runs them before it says a job is done; the command is in `AGENTS.md`.
+
+## Folders
+
+```
+data/             the JSON data files
+docs/             DESIGN.md, ARCHITECTURE.md, DECISIONS.md and DATA.md
+src/rules/        rules
+src/content/      content
+src/bot/          bot
+src/platform/     platform
+src/sound/        sound
+src/screen/       screen
+src/screen/draw/  screen::draw
+src/game/         the game program
+src/runner/       the runner program
+tests/            the tests program, with the contracts in tests/contracts/
+assets/           pictures, fonts and sounds
+third_party/      SDL3 and doctest, then nlohmann/json and SDL_ttf
+```
+
+## How It Arrives
+
+It follows the order in `docs/DESIGN.md`, and every chapter has something to play:
+
+- **Chapter 5:** the skeleton: the `game` program, named `Wickdown.exe`; `platform`, with SDL's main callbacks and the window; and `tests`, with the chapter's contract.
+- **Chapters 6 and 7:** `rules`, with the first cards and the Pale Crawler written in code.
+- **Chapter 8:** the data files and `content`, which take those over, and the Drip Bats.
+- **Chapter 11:** statuses, Gear, the first finds and their perks.
+- **Chapter 14:** the screen part, starting with `screen/draw` and the dev screen.
+- **Chapter 16:** the run, the record and saving.
+- **Chapter 17:** the card table, SDL_ttf and the lamplight.
+- **Chapter 18:** the full data files.
+- **Chapters 19 and 20:** `sound`, then the pictures.
+- **Chapters 26 and 27:** `bot` and the runner's balance batches.
+- **Chapter 29:** settings, the expedition log and shipping.
+
+Until the screen part arrives in Chapter 14, the game program shows each fight in SDL's own debug text.
+
+## Working in Parallel
+
+The parts let a few AI instances work at once without touching the same files: one on `rules`, one writing the data files (Chapter 18's content instance), one on `screen` and `sound`, and one on `bot` and the runner. Each part's tests check its own work, and the shared headers are where the owner keeps control. Files stay under 500 lines, so an instance can read a whole file before it changes one.
+
+## Left Out on Purpose
+
+An entity-component system, a scripting language, an event bus, plugins, threads of our own, and a layout engine. At 11,000 lines with one fixed layout, each would cost more than it saves.

@@ -1,0 +1,46 @@
+run
+version 4
+data d8bfc859b594fc32
+seed 2219190621
+path 0
+play 2
+play 1 0
+play 1
+play 0 0
+end
+play 1
+play 1 0
+play 1
+play 0 0
+end
+play 1
+play 1 0
+skip
+path 1
+camp rest
+path 1
+play 2
+play 1 0
+play 1
+play 1
+end
+play 1 0
+play 1
+play 1 0
+play 0
+play 1
+end
+play 1 0
+play 1
+play 1
+play 0 0
+play 0
+end
+play 1
+play 1 0
+play 1
+play 1
+end
+play 1
+play 1 0
+skip

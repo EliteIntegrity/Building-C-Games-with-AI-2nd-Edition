@@ -1,0 +1,10 @@
+ AGENTS.md                |   8 +
+ src/game/CMakeLists.txt  |   4 +-
+ src/game/DebugFight.cpp  | 415 ++++++++++++++++++++++++++++++++++++++---------
+ src/game/DebugFight.h    |  53 +++++-
+ src/game/main.cpp        |   5 +-
+ src/rules/CMakeLists.txt |   1 +
+ src/rules/Catalog.cpp    |  30 ++++
+ src/rules/Fight.cpp      | 311 ++++++++++++++++++++++++++++++++++-
+ src/runner/main.cpp      |  41 ++++-
+ 9 files changed, 777 insertions(+), 91 deletions(-)

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "pick_swing",
+    "name": "Pick Swing",
+    "kind": "attack",
+    "rarity": "starter",
+    "cost": 1,
+    "text": "Deal 5 damage",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "chosen"}
+    ]
+  },
+  {
+    "id": "brace",
+    "name": "Brace",
+    "kind": "skill",
+    "rarity": "starter",
+    "cost": 1,
+    "text": "Gain 4 Guard",
+    "effects": [
+      {"do": "guard", "amount": 4, "target": "self"}
+    ]
+  },
+  {
+    "id": "trim_the_wick",
+    "name": "Trim the Wick",
+    "kind": "skill",
+    "rarity": "starter",
+    "cost": 0,
+    "text": "Gain 1 Light, then draw a card",
+    "effects": [
+      {"do": "change_light", "amount": 1},
+      {"do": "draw", "amount": 1}
+    ]
+  }
+]

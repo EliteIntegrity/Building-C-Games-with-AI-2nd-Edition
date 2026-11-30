@@ -1,0 +1,44 @@
+base-random: won 402 fell 598 fell avg 6:52 (412.3s) level 9.48 
+base-rules: won 516 fell 484 fell avg 7:18 (438.1s) level 9.45 
+take-quick_hands: won 330 fell 670 fell avg 6:47 (407.8s) level 8.86 runs that took quick_hands: 950; its levels {0: 50, 1: 166, 2: 259, 3: 234, 4: 159, 5: 132}
+never-quick_hands: won 436 fell 564 fell avg 6:51 (411.5s) level 9.85 runs that took quick_hands: 0
+take-heavy_pick: won 391 fell 609 fell avg 7:14 (434.3s) level 9.11 runs that took heavy_pick: 948; its levels {0: 52, 1: 140, 2: 246, 3: 268, 4: 195, 5: 99}
+never-heavy_pick: won 433 fell 567 fell avg 6:37 (397.1s) level 9.51 runs that took heavy_pick: 0
+take-bright_lamp: won 546 fell 454 fell avg 6:19 (379.7s) level 8.83 runs that took bright_lamp: 962; its levels {0: 38, 1: 148, 2: 317, 3: 253, 4: 103, 5: 141}
+never-bright_lamp: won 254 fell 746 fell avg 7:16 (436.8s) level 9.82 runs that took bright_lamp: 0
+take-wide_swing: won 314 fell 686 fell avg 6:18 (378.8s) level 8.32 runs that took wide_swing: 891; its levels {0: 109, 1: 315, 2: 336, 3: 185, 4: 45, 5: 10}
+never-wide_swing: won 454 fell 546 fell avg 7:07 (427.9s) level 10.07 runs that took wide_swing: 0
+take-long_haft: won 289 fell 711 fell avg 6:20 (380.1s) level 8.85 runs that took long_haft: 873; its levels {0: 127, 1: 291, 2: 278, 3: 199, 4: 105}
+never-long_haft: won 466 fell 534 fell avg 7:01 (421.2s) level 9.61 runs that took long_haft: 0
+take-light_boots: won 355 fell 645 fell avg 6:39 (400.0s) level 8.26 runs that took light_boots: 900; its levels {0: 100, 1: 323, 2: 337, 3: 188, 4: 52}
+never-light_boots: won 438 fell 562 fell avg 6:59 (419.3s) level 10.37 runs that took light_boots: 0
+take-stout_heart: won 401 fell 599 fell avg 6:57 (417.5s) level 8.80 runs that took stout_heart: 891; its levels {0: 109, 1: 287, 2: 297, 3: 202, 4: 74, 5: 31}
+never-stout_heart: won 390 fell 610 fell avg 6:40 (400.3s) level 10.11 runs that took stout_heart: 0
+take-lodestone: won 352 fell 648 fell avg 6:35 (395.7s) level 9.19 runs that took lodestone: 867; its levels {0: 133, 1: 264, 2: 282, 3: 182, 4: 139}
+never-lodestone: won 421 fell 579 fell avg 6:51 (411.3s) level 9.11 runs that took lodestone: 0
+take-hot_wick: won 332 fell 668 fell avg 7:03 (423.7s) level 12.53 runs that took hot_wick: 824; its levels {0: 176, 1: 166, 2: 148, 3: 130, 4: 380}
+never-hot_wick: won 463 fell 537 fell avg 6:43 (403.8s) level 7.98 runs that took hot_wick: 0
+take-backswing: won 445 fell 555 fell avg 6:51 (411.6s) level 9.45 runs that took backswing: 665; its levels {0: 335, 1: 665}
+never-backswing: won 413 fell 587 fell avg 6:57 (417.1s) level 9.59 runs that took backswing: 0
+take-second_wind: won 536 fell 464 fell avg 7:17 (437.1s) level 11.15 runs that took second_wind: 840; its levels {0: 160, 1: 173, 2: 204, 3: 463}
+never-second_wind: won 308 fell 692 fell avg 6:40 (400.7s) level 8.40 runs that took second_wind: 0
+take-field_dressing: won 443 fell 557 fell avg 7:16 (436.3s) level 9.60 runs that took field_dressing: 630; its levels {0: 370, 1: 391, 2: 192, 3: 39, 4: 7, 5: 1}
+never-field_dressing: won 389 fell 611 fell avg 6:49 (409.1s) level 9.45 runs that took field_dressing: 0
+
+pair: take won, never won, only take, only never, verdict, z
+quick_hands: 330 436 165 271 worse z=-5.08
+heavy_pick: 391 433 183 225 worse z=-2.08
+bright_lamp: 546 254 386 94 better z=13.33
+wide_swing: 314 454 134 274 worse z=-6.93
+long_haft: 289 466 112 289 worse z=-8.84
+light_boots: 355 438 154 237 worse z=-4.20
+stout_heart: 401 390 199 188 same z=0.56
+lodestone: 352 421 165 234 worse z=-3.45
+hot_wick: 332 463 121 252 worse z=-6.78
+backswing: 445 413 159 127 same z=1.89
+second_wind: 536 308 324 96 better z=11.13
+field_dressing: 443 389 134 80 better z=3.69
+results.txt rows checked, mismatches 0
+base-random won 402: aim 400-600: True
+
+PROBLEMS 0

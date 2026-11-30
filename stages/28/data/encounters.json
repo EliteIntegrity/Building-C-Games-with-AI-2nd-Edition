@@ -1,0 +1,158 @@
+[
+  {
+    "id": "crawler",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["pale_crawler"]
+  },
+  {
+    "id": "bat_pair",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["drip_bat", "drip_bat"]
+  },
+  {
+    "id": "moth_pair",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["wick_moth", "wick_moth"]
+  },
+  {
+    "id": "mimic",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["rock_mimic"]
+  },
+  {
+    "id": "spider",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["cave_spider"]
+  },
+  {
+    "id": "cricket",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["cave_cricket"]
+  },
+  {
+    "id": "beetles",
+    "zone": "upper",
+    "kind": "fight",
+    "enemies": ["dust_beetle", "dust_beetle", "dust_beetle"]
+  },
+  {
+    "id": "moth_queen",
+    "zone": "upper",
+    "kind": "hard_fight",
+    "enemies": ["moth_queen"]
+  },
+  {
+    "id": "worm",
+    "zone": "flooded",
+    "kind": "fight",
+    "enemies": ["tunnel_worm"]
+  },
+  {
+    "id": "glowworms",
+    "zone": "flooded",
+    "kind": "fight",
+    "enemies": ["glowworm_swarm"]
+  },
+  {
+    "id": "gas_pocket",
+    "zone": "flooded",
+    "kind": "fight",
+    "enemies": ["gas_pocket"]
+  },
+  {
+    "id": "glowworms_and_gas",
+    "zone": "flooded",
+    "kind": "fight",
+    "enemies": ["glowworm_swarm", "gas_pocket"]
+  },
+  {
+    "id": "crab",
+    "zone": "flooded",
+    "kind": "fight",
+    "enemies": ["silt_crab"]
+  },
+  {
+    "id": "leech",
+    "zone": "flooded",
+    "kind": "fight",
+    "enemies": ["pale_leech"]
+  },
+  {
+    "id": "mother",
+    "zone": "flooded",
+    "kind": "hard_fight",
+    "enemies": ["swarm_mother"]
+  },
+  {
+    "id": "lamp_thief",
+    "zone": "flooded",
+    "kind": "hard_fight",
+    "enemies": ["lamp_thief"]
+  },
+  {
+    "id": "eel",
+    "zone": "deep",
+    "kind": "fight",
+    "enemies": ["blind_eel"]
+  },
+  {
+    "id": "prospector",
+    "zone": "deep",
+    "kind": "fight",
+    "enemies": ["lost_prospector"]
+  },
+  {
+    "id": "stone_eater",
+    "zone": "deep",
+    "kind": "fight",
+    "enemies": ["stone_eater"]
+  },
+  {
+    "id": "listener",
+    "zone": "deep",
+    "kind": "fight",
+    "enemies": ["pale_listener"]
+  },
+  {
+    "id": "shade",
+    "zone": "deep",
+    "kind": "fight",
+    "enemies": ["cave_shade"]
+  },
+  {
+    "id": "deep_warden",
+    "zone": "deep",
+    "kind": "hard_fight",
+    "enemies": ["deep_warden"]
+  },
+  {
+    "id": "pale_twins",
+    "zone": "deep",
+    "kind": "hard_fight",
+    "enemies": ["pale_twin", "pale_twin"]
+  },
+  {
+    "id": "the_unlit",
+    "zone": "deep",
+    "kind": "boss",
+    "enemies": ["unlit"]
+  },
+  {
+    "id": "the_unlit_and_a_moth",
+    "zone": "deep",
+    "kind": "boss",
+    "enemies": ["wick_moth", "unlit"]
+  },
+  {
+    "id": "last_lamplighter",
+    "zone": "deep",
+    "kind": "boss",
+    "enemies": ["last_lamplighter"]
+  }
+]

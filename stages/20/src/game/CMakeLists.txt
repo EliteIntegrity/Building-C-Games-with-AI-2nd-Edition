@@ -1,0 +1,41 @@
+# The game, Wickdown.exe, which wires the parts together. From Chapter 16
+# it's a whole run, RunGame: the title, the map, a screen for each kind of
+# place, the run's fights on the card table, with the fight's log and the
+# dev screen, and the run's end, saved after every choice; or the list of
+# what's wrong with the data files. The title opens the practice fights,
+# DebugFight: the choice of fight from before, whose fights take their
+# cards back.
+# Every screen draws on the real canvas, which the drawing layer's CanvasApp
+# makes, so nothing here draws with SDL itself. WIN32 makes a windowed
+# program, so no console window opens beside it.
+add_executable(Wickdown WIN32
+    main.cpp
+    DebugFight.h
+    DebugFight.cpp
+    FightOffer.h
+    FightOffer.cpp
+    ProblemApp.h
+    ProblemApp.cpp
+    RunGame.h
+    RunGame.cpp
+    RunGameSaves.cpp
+    RunGameSound.cpp
+    RunSave.h
+    RunSave.cpp)
+target_link_libraries(Wickdown PRIVATE
+    rules content platform sound screen screen_draw SDL3::SDL3)
+
+# The data files it loads as it starts, the ones in the project's data/, as
+# the tests and the runner load them, so a change to them shows without a
+# build; the folders of its font and its pictures; and from Chapter 20, its
+# assets folder, which holds its sounds and music, as the real sound finds
+# them
+target_compile_definitions(Wickdown PRIVATE
+    DATA_DIR="${PROJECT_SOURCE_DIR}/data"
+    FONT_DIR="${FONT_DIR}"
+    PICTURES_DIR="${PICTURES_DIR}"
+    ASSETS_DIR="${PROJECT_SOURCE_DIR}/assets")
+
+# SDL3.dll and SDL3_ttf.dll go next to the program, so it runs from Visual
+# Studio and the terminal
+add_dependencies(Wickdown runtime_dlls)

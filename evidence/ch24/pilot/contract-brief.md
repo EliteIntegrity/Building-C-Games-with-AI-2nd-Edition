@@ -1,0 +1,17 @@
+Write the contract for the web build: Wickdown in a browser, built with Emscripten. Nobody on this game has done it, so the builder will be judged by what the build does, not by how it's made, and the contract is what it's judged by. `docs/PLATFORM.md` already says how the game behaves in a browser. This contract says how it's built, what the page carries and meets, and which changes are the web's to make.
+
+What the contract must settle:
+
+- **Building it.** Emscripten 7.0.0, installed in `C:\_tools\emsdk`, turns the same C++ into code a browser runs. SDL3 and SDL3_ttf can come from Emscripten's own copies, and SDL3_mixer from ours in `third_party`, as on Windows. Say how the web's presets live beside the Windows ones, since the one command builds every preset itself and the web's need Emscripten set up first. The tests and the runner run in Node, which the next chapter uses. Nothing may write into Emscripten's own folders.
+- **The page:** the game's own, titled Wickdown, with no banner, filling the browser's window as it changes, and showing how far the download has got.
+- **What it carries.** The title must show after no more than 15 MB, as a web server sends it, compressed, measured by a script in the project, so it's never a guess. The paintings come to about 155 MB as delivered, so the browser gets smaller copies, made by a script from the full ones, in a form the browser decodes itself, and committed beside them. The music comes as each place is reached, the title's first, and pictures not shown are let go, since a phone can't spare the memory.
+- **What's the web's.** The web build takes the shared code as it is and changes only what's the web's: the platform's browser side, the web's presets and build settings, the page, and the scripts and copies of the assets. When it needs a change anywhere else, it doesn't make it. It writes the change up, with what, why and how it showed the need, and the owner decides. Say what the web may reach the rest of the game through.
+- **What it's judged by:** the title within the limit, measured; a run played from the title to the boss; a run saved, the page reloaded, and the run carried on; sound from the first click, and full screen from the button; the note to turn in a tall window; and the Windows build exactly as it was, with the one command passing.
+
+Later chapters build on these names, so your contract must use them: the rules in `docs/WEB.md`, beside `docs/PLATFORM.md`, and a preset named `web`. Put the tests the game's own test program can reach in `tests/contracts/Chapter24Tests.cpp`, and the measuring script's own cases with it, each proved with a planted mistake. Where only the browser can show a thing, say so in the rules, and say how it'll be shown.
+
+The last builder left notes for this chapter, in `C:\LCPPBBG\WITH AI\evidence\ch23\pilot\builder-report.md`: the browser's answer to `inBrowser()`, the two saves moving into the page's storage, the event a page sends when it's resized or a phone turns, sound and full screen starting inside the first click's handling, and the window's close event in a browser. Settle each in the rules, or say why it's the builder's.
+
+As before, write the contract only, with no code behind the headers, and prove your tests with throwaway code and planted mistakes. Every earlier test must still compile and pass.
+
+When you're done, tell me what you wrote, what you chose that this brief didn't say, what you left for the builder, and anything you think the contract should settle but couldn't.

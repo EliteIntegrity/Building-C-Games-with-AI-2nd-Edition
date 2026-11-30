@@ -1,0 +1,115 @@
+#pragma once
+#include <cstddef>   // std::size_t, for places
+#include <string>    // std::string, for the note and Undo's reason
+#include <vector>    // std::vector, for the beats and what can be played
+#include "Playback.h"
+#include "Shown.h"
+#include "TableLayout.h"
+#include "Tips.h"
+#include "rules/Catalog.h"
+#include "rules/View.h"
+#include "screen/draw/Canvas.h"
+
+namespace screen::table
+{
+
+// How the card table draws each of its pieces, through a Canvas, from the
+// fight as it's shown, which is its View but while a choice's events are
+// played out, and the animations of the beats still running. Where each
+// piece goes is in TableLayout.h
+
+// Everything the table's pieces are drawn from, as one frame has it
+struct Scene
+{
+    const Shown& shown;
+    const rules::FightView& view;   // the View now, which names enemies
+    const rules::Catalog& catalog;
+    const std::vector<Beat>& beats; // the beats that have come
+    Ms now = 0;
+    bool playing = false;           // whether a choice is being played out
+
+    int picked = -1;          // the place of the card picked up, or -1
+    bool dragging = false;    // whether it's being dragged, at pointer
+    draw::Point pointer;
+    std::vector<int> playable;    // the numbers of the cards in the hand
+                                  // that can be played now
+    std::vector<bool> targets;    // for each enemy, whether the card
+                                  // picked up can be played at it
+    bool canEndTurn = false;
+    bool canUndo = false;
+    std::string undoReason;   // the rules' reason Undo can't be used
+    std::string note;         // such as where the fight was saved
+    std::string leave;        // the label of the button that leaves the
+                              // fight once it's over
+    std::string pressed;      // the label of the button being pressed
+};
+
+// How far through its animation a beat is at this time, in thousandths,
+// or -1 if it isn't running
+int progressOf(const Beat& beat, Ms now);
+
+// The Light the lamp lights the screen by at this time: the shown Light,
+// but flickering between the old and the new while it changes
+int lightAt(const Scene& scene);
+
+// How far an enemy's box is moved at this time, by a hit's shake, its
+// lunge as it moves, and its drop as it arrives
+draw::Point enemyOffset(const Scene& scene, std::size_t place);
+
+// The parts of the box of the enemy at this place, where it's drawn at
+// this time, moved as enemyOffset() says
+EnemyParts enemyPartsNow(const Scene& scene, std::size_t place);
+
+// How far the caver's panel is moved by a hit's shake at this time
+draw::Point heroOffset(const Scene& scene);
+
+// How strong an enemy's panel is drawn at this time, in thousandths: less
+// as it arrives and as it falls
+int enemyStrength(const Scene& scene, std::size_t place);
+
+// Draws the figures of the enemies on the table, which the lamp lights:
+// each one's picture, sinking as it falls
+void drawFigures(draw::Canvas& canvas, const Scene& scene);
+
+// Draws the panels of the enemies on the table: each one's name, health,
+// Guard, intention with its icon and parts, and statuses
+void drawEnemyPanels(draw::Canvas& canvas, const Scene& scene);
+
+// The things on an enemy's panel that can be explained: its intention and
+// its statuses
+std::vector<Tip> enemyTips(const Scene& scene);
+
+// Draws the bar along the top: the turn, the lamp, the note and the log's
+// button
+void drawBar(draw::Canvas& canvas, const Scene& scene);
+
+// Draws the caver's panel: health, Guard, Stamina, statuses, finds and the
+// Gear in play
+void drawHero(draw::Canvas& canvas, const Scene& scene);
+
+// The things on the caver's panel and the bar that can be explained
+std::vector<Tip> heroTips(const Scene& scene);
+
+// Draws the draw pile, the discard pile and the used-up pile, each with
+// how many cards it holds
+void drawPiles(draw::Canvas& canvas, const Scene& scene);
+
+// Draws End Turn, or once the fight is over, the button that leaves it,
+// New Fight or Continue, as the scene says, and Undo beside
+// it, greyed out with the rules' reason when it can't be used
+void drawButtons(draw::Canvas& canvas, const Scene& scene);
+
+// Draws the hand, but for cards flying into it and the one picked up, and
+// the card being played, where it waits
+void drawHand(draw::Canvas& canvas, const Scene& scene);
+
+// Draws what's moving: cards flying, numbers floating up from where they
+// changed, a hit's flash, and the banners of a turn starting and the fight
+// ending
+void drawEffects(draw::Canvas& canvas, const Scene& scene);
+
+// Draws the card picked up, lifted over the rest, or while it's dragged,
+// under the pointer
+void drawPicked(draw::Canvas& canvas, const Scene& scene);
+
+}

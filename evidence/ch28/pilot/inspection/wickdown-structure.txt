@@ -1,0 +1,282 @@
+offerable cards 70, finds 25, starting ['brace', 'pick_swing', 'trim_the_wick']
+expected batches 166
+folders present 166, missing 0, extra 0
+base: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} 
+never-heavy_hammer: won 4372 lost 15628 data f197fe7a5a98e5d0 deep 13855 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-heavy_hammer: won 4191 lost 15809 data f197fe7a5a98e5d0 deep 14243 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 12729 taken 12637
+never-thrown_rock: won 4303 lost 15697 data f197fe7a5a98e5d0 deep 14063 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-thrown_rock: won 4316 lost 15684 data f197fe7a5a98e5d0 deep 14105 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7868 taken 7784
+never-chisel_strike: won 4344 lost 15656 data f197fe7a5a98e5d0 deep 14017 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-chisel_strike: won 4242 lost 15758 data f197fe7a5a98e5d0 deep 14092 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 12745 taken 12640
+never-blind_swing: won 4336 lost 15664 data f197fe7a5a98e5d0 deep 14033 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-blind_swing: won 4240 lost 15760 data f197fe7a5a98e5d0 deep 14165 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5173 taken 4878
+never-rockfall: won 4430 lost 15570 data f197fe7a5a98e5d0 deep 13995 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-rockfall: won 4103 lost 15897 data f197fe7a5a98e5d0 deep 14247 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5237 taken 4961
+never-rope_line: won 4322 lost 15678 data f197fe7a5a98e5d0 deep 14077 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-rope_line: won 4036 lost 15964 data f197fe7a5a98e5d0 deep 14071 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7894 taken 7787
+never-lamp_oil: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-lamp_oil: won 3819 lost 16181 data f197fe7a5a98e5d0 deep 14441 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} offered 12495 taken 12383
+never-flare: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-flare: won 4034 lost 15966 data f197fe7a5a98e5d0 deep 14296 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5085 taken 4784
+never-douse: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-douse: won 4063 lost 15937 data f197fe7a5a98e5d0 deep 14262 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5152 taken 4870
+never-chalk_the_wall: won 4284 lost 15716 data f197fe7a5a98e5d0 deep 14100 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-chalk_the_wall: won 4602 lost 15398 data f197fe7a5a98e5d0 deep 13803 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7929 taken 7829
+never-belay_rig: won 4179 lost 15821 data f197fe7a5a98e5d0 deep 14201 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-belay_rig: won 4308 lost 15692 data f197fe7a5a98e5d0 deep 14079 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5262 taken 4988
+never-night_eyes: won 4412 lost 15588 data f197fe7a5a98e5d0 deep 14018 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-night_eyes: won 4260 lost 15740 data f197fe7a5a98e5d0 deep 14120 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3654 taken 3242
+never-single_jack: won 4256 lost 15744 data f197fe7a5a98e5d0 deep 14061 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-single_jack: won 4260 lost 15740 data f197fe7a5a98e5d0 deep 14184 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 8032 taken 7921
+never-double_jack: won 4338 lost 15662 data f197fe7a5a98e5d0 deep 14000 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-double_jack: won 4195 lost 15805 data f197fe7a5a98e5d0 deep 14228 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5235 taken 4943
+never-sledgehammer: won 4294 lost 15706 data f197fe7a5a98e5d0 deep 14050 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-sledgehammer: won 4203 lost 15797 data f197fe7a5a98e5d0 deep 14212 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5153 taken 4864
+never-crowbar: won 4346 lost 15654 data f197fe7a5a98e5d0 deep 14053 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-crowbar: won 4160 lost 15840 data f197fe7a5a98e5d0 deep 14207 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7935 taken 7832
+never-follow_through: won 4329 lost 15671 data f197fe7a5a98e5d0 deep 14048 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-follow_through: won 4148 lost 15852 data f197fe7a5a98e5d0 deep 14202 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7999 taken 7905
+never-scree: won 4291 lost 15709 data f197fe7a5a98e5d0 deep 14068 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-scree: won 4249 lost 15751 data f197fe7a5a98e5d0 deep 14160 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7912 taken 7818
+never-spit_and_grip: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-spit_and_grip: won 4595 lost 15405 data f197fe7a5a98e5d0 deep 13894 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5154 taken 4841
+never-blasting_charge: won 4295 lost 15705 data f197fe7a5a98e5d0 deep 14091 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-blasting_charge: won 4263 lost 15737 data f197fe7a5a98e5d0 deep 14136 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3616 taken 3208
+never-shore_up: won 4322 lost 15678 data f197fe7a5a98e5d0 deep 14070 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-shore_up: won 4220 lost 15780 data f197fe7a5a98e5d0 deep 13924 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7789 taken 7674
+never-sure_footing: won 4246 lost 15754 data f197fe7a5a98e5d0 deep 14132 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-sure_footing: won 5405 lost 14595 data f197fe7a5a98e5d0 deep 12978 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 8077 taken 7980
+never-abseil: won 4311 lost 15689 data f197fe7a5a98e5d0 deep 14083 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-abseil: won 3987 lost 16013 data f197fe7a5a98e5d0 deep 14059 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} offered 7660 taken 7560
+never-boulder_wall: won 4300 lost 15700 data f197fe7a5a98e5d0 deep 14080 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-boulder_wall: won 4373 lost 15627 data f197fe7a5a98e5d0 deep 13972 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5260 taken 4968
+never-catch_your_breath: won 4300 lost 15700 data f197fe7a5a98e5d0 deep 14086 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-catch_your_breath: won 4415 lost 15585 data f197fe7a5a98e5d0 deep 13929 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5237 taken 4915
+never-double_knot: won 4307 lost 15693 data f197fe7a5a98e5d0 deep 14083 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-double_knot: won 4316 lost 15684 data f197fe7a5a98e5d0 deep 13910 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 8001 taken 7909
+never-clove_hitch: won 4310 lost 15690 data f197fe7a5a98e5d0 deep 14069 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-clove_hitch: won 4358 lost 15642 data f197fe7a5a98e5d0 deep 13813 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7831 taken 7750
+never-hold_fast: won 4241 lost 15759 data f197fe7a5a98e5d0 deep 14142 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-hold_fast: won 5176 lost 14824 data f197fe7a5a98e5d0 deep 13244 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3638 taken 3280
+never-take_cover: won 4296 lost 15704 data f197fe7a5a98e5d0 deep 14086 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-take_cover: won 4334 lost 15666 data f197fe7a5a98e5d0 deep 13987 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5137 taken 4863
+never-aimed_blow: won 4294 lost 15706 data f197fe7a5a98e5d0 deep 14001 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-aimed_blow: won 4246 lost 15754 data f197fe7a5a98e5d0 deep 14198 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 8018 taken 7905
+never-by_lamplight: won 4373 lost 15627 data f197fe7a5a98e5d0 deep 14031 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-by_lamplight: won 4178 lost 15822 data f197fe7a5a98e5d0 deep 14204 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5221 taken 4956
+never-lantern_swing: won 4354 lost 15646 data f197fe7a5a98e5d0 deep 14057 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-lantern_swing: won 4210 lost 15790 data f197fe7a5a98e5d0 deep 14127 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7709 taken 7607
+never-polish_the_glass: won 4263 lost 15737 data f197fe7a5a98e5d0 deep 14128 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-polish_the_glass: won 4694 lost 15306 data f197fe7a5a98e5d0 deep 13534 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7737 taken 7626
+never-turn_up_the_wick: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-turn_up_the_wick: won 4428 lost 15572 data f197fe7a5a98e5d0 deep 13866 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7952 taken 7857
+never-burn_the_oil: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-burn_the_oil: won 3905 lost 16095 data f197fe7a5a98e5d0 deep 14401 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} offered 7844 taken 7741
+never-magnesium_flash: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-magnesium_flash: won 3994 lost 16006 data f197fe7a5a98e5d0 deep 14324 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} offered 5263 taken 4937
+never-light_the_way: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-light_the_way: won 4044 lost 15956 data f197fe7a5a98e5d0 deep 14273 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5157 taken 4860
+never-limelight: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-limelight: won 4156 lost 15844 data f197fe7a5a98e5d0 deep 14214 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3539 taken 3151
+never-knife_in_the_dark: won 4289 lost 15711 data f197fe7a5a98e5d0 deep 14046 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-knife_in_the_dark: won 4361 lost 15639 data f197fe7a5a98e5d0 deep 14091 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 8157 taken 8058
+never-strike_unseen: won 4280 lost 15720 data f197fe7a5a98e5d0 deep 14091 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-strike_unseen: won 4248 lost 15752 data f197fe7a5a98e5d0 deep 14153 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3659 taken 3257
+never-feel_the_way: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-feel_the_way: won 3877 lost 16123 data f197fe7a5a98e5d0 deep 14405 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} offered 7892 taken 7794
+never-hide_in_the_dark: won 4309 lost 15691 data f197fe7a5a98e5d0 deep 14079 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-hide_in_the_dark: won 4286 lost 15714 data f197fe7a5a98e5d0 deep 13947 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7874 taken 7782
+never-eyes_adjust: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-eyes_adjust: won 4306 lost 15694 data f197fe7a5a98e5d0 deep 14104 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5262 taken 4961
+never-night_work: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-night_work: won 3836 lost 16164 data f197fe7a5a98e5d0 deep 14438 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} offered 7845 taken 7739
+never-lights_out: won 4396 lost 15604 data f197fe7a5a98e5d0 deep 14007 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-lights_out: won 4121 lost 15879 data f197fe7a5a98e5d0 deep 14217 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5142 taken 4839
+never-snuff_the_wick: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-snuff_the_wick: won 3858 lost 16142 data f197fe7a5a98e5d0 deep 14421 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} offered 7793 taken 7679
+never-close_the_shutter: won 4308 lost 15692 data f197fe7a5a98e5d0 deep 14093 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-close_the_shutter: won 4235 lost 15765 data f197fe7a5a98e5d0 deep 13927 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7923 taken 7816
+never-embrace_the_dark: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-embrace_the_dark: won 4075 lost 15925 data f197fe7a5a98e5d0 deep 14270 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3619 taken 3254
+never-point_chisel: won 4207 lost 15793 data f197fe7a5a98e5d0 deep 14087 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-point_chisel: won 4587 lost 15413 data f197fe7a5a98e5d0 deep 13943 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7951 taken 7862
+never-barbed_hook: won 4271 lost 15729 data f197fe7a5a98e5d0 deep 14065 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-barbed_hook: won 4332 lost 15668 data f197fe7a5a98e5d0 deep 14107 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5229 taken 4940
+never-splinter: won 4311 lost 15689 data f197fe7a5a98e5d0 deep 14069 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-splinter: won 4121 lost 15879 data f197fe7a5a98e5d0 deep 14247 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5288 taken 5007
+never-handful_of_hooks: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-handful_of_hooks: won 4159 lost 15841 data f197fe7a5a98e5d0 deep 14331 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7798 taken 7696
+never-hook_and_line: won 4305 lost 15695 data f197fe7a5a98e5d0 deep 14079 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-hook_and_line: won 4318 lost 15682 data f197fe7a5a98e5d0 deep 14045 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7950 taken 7855
+never-stone_saw: won 4307 lost 15693 data f197fe7a5a98e5d0 deep 14070 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-stone_saw: won 4278 lost 15722 data f197fe7a5a98e5d0 deep 14117 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3585 taken 3191
+never-feather_and_wedge: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-feather_and_wedge: won 4204 lost 15796 data f197fe7a5a98e5d0 deep 14254 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5378 taken 5070
+never-chip_away: won 4265 lost 15735 data f197fe7a5a98e5d0 deep 14060 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-chip_away: won 4330 lost 15670 data f197fe7a5a98e5d0 deep 14131 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7831 taken 7719
+never-unseen_hooks: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-unseen_hooks: won 4078 lost 15922 data f197fe7a5a98e5d0 deep 14298 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5275 taken 4981
+never-gaff_hook: won 4298 lost 15702 data f197fe7a5a98e5d0 deep 13986 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-gaff_hook: won 4213 lost 15787 data f197fe7a5a98e5d0 deep 14252 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 8041 taken 7940
+never-open_the_seam: won 4302 lost 15698 data f197fe7a5a98e5d0 deep 14085 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-open_the_seam: won 4249 lost 15751 data f197fe7a5a98e5d0 deep 14173 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3630 taken 3241
+never-carbide_lamp: won 4037 lost 15963 data f197fe7a5a98e5d0 deep 14435 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-carbide_lamp: won 4312 lost 15688 data f197fe7a5a98e5d0 deep 14056 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3652 taken 3260
+never-hobnail_boots: won 3801 lost 16199 data f197fe7a5a98e5d0 deep 14541 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-hobnail_boots: won 4370 lost 15630 data f197fe7a5a98e5d0 deep 14035 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3680 taken 3276
+never-whetstone: won 4322 lost 15678 data f197fe7a5a98e5d0 deep 14048 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-whetstone: won 4278 lost 15722 data f197fe7a5a98e5d0 deep 14108 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3710 taken 3353
+never-polished_mirror: won 3854 lost 16146 data f197fe7a5a98e5d0 deep 14490 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-polished_mirror: won 4341 lost 15659 data f197fe7a5a98e5d0 deep 14061 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5272 taken 4976
+never-smoked_goggles: won 4324 lost 15676 data f197fe7a5a98e5d0 deep 14090 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-smoked_goggles: won 4283 lost 15717 data f197fe7a5a98e5d0 deep 14099 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5185 taken 4921
+never-ear_trumpet: won 4775 lost 15225 data f197fe7a5a98e5d0 deep 13801 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-ear_trumpet: won 4181 lost 15819 data f197fe7a5a98e5d0 deep 14173 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7850 taken 7749
+never-rock_sack: won 4132 lost 15868 data f197fe7a5a98e5d0 deep 14242 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-rock_sack: won 4301 lost 15699 data f197fe7a5a98e5d0 deep 14088 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5258 taken 4963
+never-trotline: won 4205 lost 15795 data f197fe7a5a98e5d0 deep 14082 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-trotline: won 4308 lost 15692 data f197fe7a5a98e5d0 deep 14096 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5337 taken 5038
+never-padded_harness: won 4511 lost 15489 data f197fe7a5a98e5d0 deep 13965 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-padded_harness: won 4251 lost 15749 data f197fe7a5a98e5d0 deep 14125 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 7789 taken 7686
+never-leather_apron: won 3484 lost 16516 data f197fe7a5a98e5d0 deep 14869 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-leather_apron: won 4430 lost 15570 data f197fe7a5a98e5d0 deep 13968 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 5264 taken 5002
+never-tin_whistle: won 4317 lost 15683 data f197fe7a5a98e5d0 deep 14076 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} taken 0 runs 0
+take-tin_whistle: won 4285 lost 15715 data f197fe7a5a98e5d0 deep 14098 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} offered 3645 taken 3262
+find-spare_wick: won 4214 lost 15786 data 321b2f07f8fee58b deep 14301 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-canary_cage: won 4432 lost 15568 data f79d0c2645e222ee deep 13965 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-old_helmet: won 6638 lost 13362 data 2fed7dbd2fd9f8e2 deep 12261 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-climbing_gloves: won 6460 lost 13540 data f11b877c488bfbc5 deep 12920 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-glowstone: won 4570 lost 15430 data 7ed607e2c7ef4961 deep 13959 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-water_flask: won 6363 lost 13637 data 06dde27b730653bc deep 12421 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-lucky_carabiner: won 6028 lost 13972 data 10dd088bdffe700d deep 12653 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-brass_compass: won 4417 lost 15583 data 0b5b278d7d5585e5 deep 13974 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-seep_flask: won 8887 lost 11113 data 3c01eca44faf1c8c deep 10177 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-chalk_bag: won 7884 lost 12116 data e7a705a07ffae961 deep 11230 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-blasting_caps: won 5225 lost 14775 data 1faa86d128c57aa9 deep 13634 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-rusty_hooks: won 5143 lost 14857 data 8f347248e1c6b8b1 deep 13703 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-oil_can: won 3868 lost 16132 data 1916e3658d1fd1a2 deep 14456 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-leather_sling: won 5582 lost 14418 data e1e0c2ac56d88368 deep 13793 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-oilskin_coat: won 5435 lost 14565 data 2a5e3aef176e1190 deep 13314 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-shuttered_lantern: won 5410 lost 14590 data c4cc7630eab95a40 deep 13182 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-tin_reflector: won 7566 lost 12434 data 3050b749e0190cbf deep 10943 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-field_notebook: won 5482 lost 14518 data 4a3ef820ebecdc81 deep 12813 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-smelling_salts: won 6443 lost 13557 data 02aac0b77c81f2ca deep 12601 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-obsidian_charm: won 6969 lost 13031 data 21135b2f8b9b914c deep 12119 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-knotted_cord: won 7687 lost 12313 data fecb452b4e2f0611 deep 11255 targets {'wins': 'no', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-tally_stick: won 5033 lost 14967 data 38c9ec4703c94eda deep 14063 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-glowworm_jar: won 4490 lost 15510 data 244066c69a370e75 deep 13990 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-string_of_bells: won 4892 lost 15108 data bd048429ed496a59 deep 13655 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+find-echo_whistle: won 5370 lost 14630 data 7b0e90fa4f57a95d deep 13464 targets {'wins': 'yes', 'losses': 'yes', 'decks': 'yes'} runs with it 20000
+base data f197fe7a5a98e5d0; find fingerprints distinct 25 of 25
+judgment files 95
+
+kind id never/base take/find onlyfirst onlysecond verdict ratio note | offered taken drawn played passed runs won (in second batch)
+card heavy_hammer 4372 4191 726 545 worse 6.44  12729 12637 99973 49752 0 9752 2041
+card thrown_rock 4303 4316 516 529 same 0.04  7868 7784 100500 129042 14424 6564 1472
+card chisel_strike 4344 4242 648 546 worse 2.18  12745 12640 101077 60425 0 9834 2084
+card blind_swing 4336 4240 360 264 worse 3.69  5173 4878 40037 20344 0 4396 901
+card rockfall 4430 4103 475 148 worse 42.91  5237 4961 41173 8346 0 4441 719
+card rope_line 4322 4036 661 375 worse 19.74  7894 7787 72515 31815 9591 6563 1159
+card lamp_oil 4302 3819 967 484 worse 40.19  12495 12383 79805 15794 1061 9793 1640
+card flare 4302 4034 446 178 worse 28.78  5085 4784 30530 5531 424 4317 724
+card douse 4302 4063 412 173 worse 24.41 bot holds it 5152 4870 37806 0 33692 4388 741
+card chalk_the_wall 4284 4602 438 756 better 21.17  7929 7829 59011 47734 37868 6558 1794
+card belay_rig 4179 4308 291 420 better 5.85  5262 4988 24394 13731 0 4462 1108
+card night_eyes 4412 4260 290 138 worse 13.5  3654 3242 14907 8264 0 3008 526
+card single_jack 4256 4260 470 474 same 0.0  8032 7921 65065 43483 0 6638 1465
+card double_jack 4338 4195 366 223 worse 8.68  5235 4943 40129 18487 0 4429 852
+card sledgehammer 4294 4203 364 273 worse 3.25  5153 4864 38672 14648 0 4357 864
+card crowbar 4346 4160 562 376 worse 9.22  7935 7832 64606 19150 0 6596 1289
+card follow_through 4329 4148 602 421 worse 8.01  7999 7905 68603 41679 0 6588 1327
+card scree 4291 4249 521 479 same 0.44  7912 7818 63401 36215 1289 6611 1443
+card spit_and_grip 4302 4595 252 545 better 26.93  5154 4841 19680 15995 0 4301 1280
+card blasting_charge 4295 4263 241 209 same 0.57  3616 3208 17390 8594 0 2973 668
+card shore_up 4322 4220 599 497 worse 2.37  7789 7674 74089 41223 2664 6532 1321
+card sure_footing 4246 5405 237 1396 better 205.65  8077 7980 89200 71326 0 6645 2630
+card abseil 4311 3987 689 365 worse 24.9  7660 7560 71803 30977 9627 6405 1093
+card boulder_wall 4300 4373 353 426 better 1.71  5260 4968 24473 13456 868 4471 1082
+card catch_your_breath 4300 4415 318 433 better 4.4  5237 4915 26948 11211 3899 4410 1155
+card double_knot 4307 4316 556 565 same 0.02  8001 7909 74617 43323 8903 6661 1508
+card clove_hitch 4310 4358 542 590 same 0.51  7831 7750 66381 57795 9390 6568 1487
+card hold_fast 4241 5176 72 1007 better 202.55  3638 3280 39863 30943 0 3057 1628
+card take_cover 4296 4334 337 375 same 0.51  5137 4863 45357 23591 5657 4343 1016
+card aimed_blow 4294 4246 510 462 same 0.59  8018 7905 63387 34881 1933 6564 1397
+card by_lamplight 4373 4178 424 229 worse 14.56  5221 4956 40459 16810 0 4373 850
+card lantern_swing 4354 4210 522 378 worse 5.76  7709 7607 63483 28861 0 6450 1307
+card polish_the_glass 4263 4694 391 822 better 38.29  7737 7626 69258 44355 1198 6489 1834
+card turn_up_the_wick 4302 4428 497 623 better 3.54  7952 7857 61363 52127 8236 6630 1595
+card burn_the_oil 4302 3905 645 248 worse 44.12 bot holds it 7844 7741 60570 0 53947 6577 1040
+card magnesium_flash 4302 3994 471 163 worse 37.41 bot holds it 5263 4937 38938 0 6329 4419 726
+card light_the_way 4302 4044 436 178 worse 27.1  5157 4860 38218 7168 688 4370 731
+card limelight 4302 4156 280 134 worse 12.87  3539 3151 20087 3722 227 2951 547
+card knife_in_the_dark 4289 4361 469 541 better 1.28  8157 8058 67965 60851 2418 6703 1589
+card strike_unseen 4280 4248 223 191 same 0.62  3659 3257 26913 10063 0 3032 661
+card feel_the_way 4302 3877 673 248 worse 49.03 bot holds it 7892 7794 60563 0 53916 6631 1009
+card hide_in_the_dark 4309 4286 512 489 same 0.13  7874 7782 72200 38368 9076 6534 1415
+card eyes_adjust 4302 4306 349 353 same 0.01  5262 4961 19455 15847 0 4460 1045
+card night_work 4302 3836 708 242 worse 57.15 bot holds it 7845 7739 59970 0 53402 6559 1036
+card lights_out 4396 4121 434 159 worse 31.88  5142 4839 39401 12143 0 4320 697
+card snuff_the_wick 4302 3858 670 226 worse 55.0 bot holds it 7793 7679 60040 0 10074 6552 1035
+card close_the_shutter 4308 4235 609 536 worse 1.16  7923 7816 73800 43918 7973 6614 1421
+card embrace_the_dark 4302 4075 321 94 worse 31.04 bot holds it 3619 3254 25273 0 22413 3031 467
+card point_chisel 4207 4587 401 781 better 30.54  7951 7862 63413 59180 0 6553 1832
+card barbed_hook 4271 4332 282 343 better 1.49  5229 4940 38452 24881 0 4412 1040
+card splinter 4311 4121 400 210 worse 14.8  5288 5007 41622 11783 0 4467 842
+card handful_of_hooks 4302 4159 554 411 worse 5.3  7798 7696 57380 28582 549 6444 1277
+card hook_and_line 4305 4318 522 535 same 0.04  7950 7855 68606 46756 0 6607 1524
+card stone_saw 4307 4278 223 194 same 0.5  3585 3191 25507 10491 0 2952 607
+card feather_and_wedge 4302 4204 393 295 worse 3.49  5378 5070 31178 23535 0 4529 937
+card chip_away 4265 4330 444 509 better 1.11  7831 7719 62738 40931 0 6533 1523
+card unseen_hooks 4302 4078 419 195 worse 20.43  5275 4981 39119 11873 0 4473 802
+card gaff_hook 4298 4213 531 446 worse 1.85  8041 7940 64125 33471 0 6619 1424
+card open_the_seam 4302 4249 235 182 worse 1.68  3630 3241 18284 7154 0 2974 579
+card carbide_lamp 4037 4312 206 481 better 27.52  3652 3260 14649 8260 0 3045 921
+card hobnail_boots 3801 4370 114 683 better 101.56  3680 3276 16419 9320 0 3020 1183
+card whetstone 4322 4278 297 253 same 0.88  3710 3353 20745 5766 0 3072 718
+card polished_mirror 3854 4341 216 703 better 64.52  5272 4976 20667 16785 0 4414 1439
+card smoked_goggles 4324 4283 374 333 same 0.59  5185 4921 19278 15594 0 4390 933
+card ear_trumpet 4775 4181 839 245 worse 81.37  7850 7749 29525 23885 0 6569 1060
+card rock_sack 4132 4301 313 482 better 8.98  5258 4963 19845 16062 0 4443 1177
+card trotline 4205 4308 332 435 better 3.46  5337 5038 20362 16496 0 4507 1103
+card padded_harness 4511 4251 604 344 worse 17.83  7789 7686 30193 24501 0 6495 1265
+card leather_apron 3484 4430 113 1059 better 190.9  5264 5002 20751 16847 0 4433 1779
+card tin_whistle 4317 4285 251 219 same 0.54  3645 3262 15732 8851 0 3043 672
+find spare_wick 4302 4214 1572 1484 same 0.63  0 0 0 0 0 20000 4214
+find canary_cage 4302 4432 1365 1495 better 1.48  0 0 0 0 0 20000 4432
+find old_helmet 4302 6638 933 3269 better 324.66  0 0 0 0 0 20000 6638
+find climbing_gloves 4302 6460 1017 3175 better 277.73  0 0 0 0 0 20000 6460
+find glowstone 4302 4570 1353 1621 better 6.04  0 0 0 0 0 20000 4570
+find water_flask 4302 6363 997 3058 better 261.88  0 0 0 0 0 20000 6363
+find lucky_carabiner 4302 6028 912 2638 better 209.79  0 0 0 0 0 20000 6028
+find brass_compass 4302 4417 1367 1482 better 1.16  0 0 0 0 0 20000 4417
+find seep_flask 4302 8887 504 5089 better 939.67  0 0 0 0 0 20000 8887
+find chalk_bag 4302 7884 659 4241 better 654.63  0 0 0 0 0 20000 7884
+find blasting_caps 4302 5225 1263 2186 better 61.75  0 0 0 0 0 20000 5225
+find rusty_hooks 4302 5143 1235 2076 better 53.4  0 0 0 0 0 20000 5143
+find oil_can 4302 3868 1933 1499 worse 13.72  0 0 0 0 0 20000 3868
+find leather_sling 4302 5582 1484 2764 better 96.42  0 0 0 0 0 20000 5582
+find oilskin_coat 4302 5435 1119 2252 better 95.2  0 0 0 0 0 20000 5435
+find shuttered_lantern 4302 5410 1066 2174 better 94.73  0 0 0 0 0 20000 5410
+find tin_reflector 4302 7566 626 3890 better 589.78  0 0 0 0 0 20000 7566
+find field_notebook 4302 5482 1168 2348 better 99.0  0 0 0 0 0 20000 5482
+find smelling_salts 4302 6443 870 3011 better 295.28  0 0 0 0 0 20000 6443
+find obsidian_charm 4302 6969 755 3422 better 425.72  0 0 0 0 0 20000 6969
+find knotted_cord 4302 7687 595 3980 better 626.13  0 0 0 0 0 20000 7687
+find tally_stick 4302 5033 1330 2061 better 39.4  0 0 0 0 0 20000 5033
+find glowworm_jar 4302 4490 1386 1574 better 2.99  0 0 0 0 0 20000 4490
+find string_of_bells 4302 4892 1215 1805 better 28.82  0 0 0 0 0 20000 4892
+find echo_whistle 4302 5370 1122 2190 better 86.1  0 0 0 0 0 20000 5370
+results.txt rows 95, mismatches 0
+
+base batch: cards by share of winning decks (non-starting)
+  heavy_hammer in 1721 of 4302 won decks (40.0%), 7912 decks
+  leather_apron in 1541 of 4302 won decks (35.8%), 3859 decks
+  polished_mirror in 1260 of 4302 won decks (29.3%), 3818 decks
+  padded_harness in 1123 of 4302 won decks (26.1%), 5798 decks
+  hobnail_boots in 1025 of 4302 won decks (23.8%), 2587 decks
+  rock_sack in 1024 of 4302 won decks (23.8%), 3893 decks
+  belay_rig in 974 of 4302 won decks (22.6%), 3905 decks
+  trotline in 965 of 4302 won decks (22.4%), 3953 decks
+base batch: offerable cards the bot's own picks never took: 18: ['lamp_oil', 'flare', 'douse', 'spit_and_grip', 'turn_up_the_wick', 'burn_the_oil', 'magnesium_flash', 'light_the_way', 'limelight', 'feel_the_way', 'eyes_adjust', 'night_work', 'snuff_the_wick', 'embrace_the_dark', 'handful_of_hooks', 'feather_and_wedge', 'unseen_hooks', 'open_the_seam']
+
+PROBLEMS 0

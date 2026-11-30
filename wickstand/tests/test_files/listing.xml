@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="D:\Elsewhere\tests" version="2.5.3">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestCase name="A test case the listing names, with &quot;quotes&quot; and a > in it" testsuite="" filename="D:\Elsewhere\Test_Files\Listed_Tests.cpp" line="3" skipped="false"/>
+  <TestCase name="A test case in a file that the folder doesn't hold" testsuite="" filename="D:\Elsewhere\test_files\gone_tests.cpp" line="3" skipped="false"/>
+  <OverallResultsTestCases unskipped="2"/>
+</doctest>

@@ -1,0 +1,187 @@
+// The game, from Chapter 16: a whole run, from the title down the map to the
+// boss, or a fall, wiring the parts together.
+#pragma once
+#include <cstdint>   // std::uint32_t and std::uint64_t, for seeds and data
+#include <optional>  // std::optional, for a run that's still to start
+#include <string>    // std::string, for notes
+#include <SDL3/SDL.h>
+#include "DebugFight.h"
+#include "content/Load.h"
+#include "rules/Catalog.h"
+#include "rules/Choice.h"
+#include "rules/Run.h"
+#include "screen/debug/DevScreen.h"
+#include "screen/debug/FightLog.h"
+#include "screen/debug/FightScreen.h"
+#include "screen/draw/CanvasApp.h"
+#include "screen/draw/Fonts.h"
+#include "screen/run/EndScreens.h"
+#include "screen/run/MapScreen.h"
+#include "screen/run/PlaceScreens.h"
+#include "screen/run/RunSound.h"
+#include "screen/run/Volumes.h"
+#include "sound/MixerSound.h"
+
+namespace game
+{
+
+// From Chapter 16, the game: a whole run, from the title down the map to
+// the boss, or a fall. It wires the parts together: the rules' run, the
+// screens that show it and turn clicks into what they ask, and the save.
+//
+// It starts at the title, which offers a new expedition, to carry on the
+// saved run, if there's one that replays in this version of the game and
+// data and isn't over, and the practice fights, DebugFight, which take
+// their cards back as a run's fights don't. Then it shows the screen for
+// the run's phase: the map; the run's fight on the card table, with its
+// log on its button or L, and the dev screen on F1; the cards offered; a
+// camp; a trader; or a discovery; and what a cache held. It makes the
+// choices they ask for, and saves the run's record after every one, in the
+// saves folder, so the title can carry it on. A fight stays on the table
+// once it's over, so its last blows play out, until its Continue shows
+// what its end did, and the rewards; and as the run ends, it shows its
+// expedition log, which it saves too, as expedition-<seed>.txt. Escape
+// goes back to the fight from its log or the dev screen, closes a pile
+// being looked through, goes back to the title from anywhere else, and
+// closes the game from the title.
+//
+// From Chapter 20, it plays the game's sounds and music through the real
+// sound, a MixerSound, which every screen plays through: each sets its
+// cues, and the game sets the mood every frame, the title's at full Light,
+// and in a run, the place's where the hero is, at the Light the card table
+// shows in a fight, and the lamp's level elsewhere. The title changes the
+// two volumes, which it keeps between runs in the saves folder, as
+// settings.txt
+class RunGame : public screen::draw::CanvasApp
+{
+public:
+    // Starts at the title, with the catalog, the tuning and the
+    // fingerprint from the data files, drawing with these fonts. A run
+    // started from the tuning must be one that checkRunSetup() passes
+    RunGame(rules::Catalog catalog, content::Tuning tuning,
+            std::uint64_t fingerprint, screen::draw::Fonts fonts);
+
+    // The run and the screens point to the catalog kept here, so a copy's
+    // would point to the wrong one. There are no copies
+    RunGame(const RunGame&) = delete;
+    RunGame& operator=(const RunGame&) = delete;
+
+    // The window's title, "Wickdown"
+    const char* title() const override;
+
+    // Hands each event to the screen that shows now, and does what it asks.
+    // Returns false, which closes the game, when Escape is pressed on the
+    // title
+    bool handle(const SDL_Event& event) override;
+
+protected:
+    // Draws the screen that shows now
+    void drawFrame(screen::draw::Canvas& canvas) override;
+
+private:
+    // What shows: the title; the run, by its phase; a fight's log or the
+    // dev screen over it; what a cache held; what a fight's end did; the
+    // run's end; or the practice fights
+    enum class Mode
+    {
+        Title,
+        Run,
+        Log,
+        Dev,
+        Cache,
+        FightEnd,
+        End,
+        Practice,
+    };
+
+    // Reads the saved run, and carries it on if it replays, and isn't over
+    void loadRun();
+
+    // From Chapter 22's review: sets aside the saved run, which this
+    // record from another version of the rules holds, renaming its file
+    // run-<seed>-version-<its version>.txt, and says so on the title
+    void setAside(const rules::Record& record);
+
+    // Says on the title what the saved run is, if there's one to carry on,
+    // and what went wrong with the last save, if it did
+    void describeSave();
+
+    // Starts a new run, from a seed the last one didn't have, and saves it
+    void newRun();
+
+    // Shows this, starting each screen afresh
+    void show(Mode mode);
+
+    // Does what a click on one of the run's screens, or the title, asks
+    void act(const screen::run::Asked& asked);
+
+    // Does what a click on the run's fight asks
+    void act(const screen::debug::FightScreen::Asked& asked);
+
+    // Does what a click on the dev screen asks
+    void act(const screen::debug::DevScreen::Asked& asked);
+
+    // Makes a choice in the run, if it's allowed, saves the run, and shows
+    // what comes next. Returns whether it was allowed
+    bool choose(const rules::Choice& choice);
+
+    // Saves the run's record in the saves folder, and once it's over, its
+    // expedition log
+    void saveRun();
+
+    // Hands the event to the screen for the run's phase
+    void handleRun(const SDL_Event& event);
+
+    // The screen for the run's phase, other than the fight's
+    screen::run::ButtonScreen* placeScreen();
+
+    // How the run's fight began, for the dev screen
+    std::string fightStart() const;
+
+    // From Chapter 20: hands every screen the real sound to play through,
+    // and plays at the volumes kept in the saves folder
+    void startSound();
+
+    // From Chapter 20: plays at these volumes from now on, and keeps them
+    // in the saves folder for the next time the game starts
+    void setVolumes(const screen::run::Volumes& volumes);
+
+    // From Chapter 20: sets the mood for what shows now, and plays the cues
+    // of the run's own events that what shows hasn't played yet
+    void playSound();
+
+    // Draws the screen that shows now, before playSound() follows it
+    void drawScreen(screen::draw::Canvas& canvas);
+
+    rules::Catalog catalog_;   // before run_ and the screens, which point
+                               // to it
+    sound::MixerSound sound_;  // before the screens, which play through it
+    screen::run::RunCues runCues_;   // the run's own events' cues
+    content::Tuning tuning_;   // each run's deck, health and numbers
+    std::uint64_t fingerprint_ = 0;
+    std::optional<rules::Run> run_;           // none before the first
+    std::optional<std::uint32_t> lastSeed_;   // the last new run's seed
+    Mode mode_ = Mode::Title;
+
+    screen::run::TitleInfo info_;
+    screen::run::TitleScreen title_;
+    screen::run::MapScreen map_;
+    screen::run::RewardScreen reward_;
+    screen::run::CampScreen camp_;
+    screen::run::TraderScreen trader_;
+    screen::run::DiscoveryScreen discovery_;
+    screen::run::CacheScreen cache_;
+    screen::run::FightEndScreen fightEnd_;
+    screen::run::RunEndScreen runEnd_;
+    screen::debug::FightScreen fight_;
+    screen::debug::FightLog log_;
+    screen::debug::DevScreen dev_;
+    std::string note_;      // what went wrong with the last save, if it did
+    std::string devNote_;   // where the dev screen saved the record so far
+    bool onTable_ = false;  // whether the run's fight shows on the card
+                            // table: from its start until its Continue
+    DebugFight practice_;   // the practice fights, after the screens they
+                            // share the catalog with
+};
+
+}

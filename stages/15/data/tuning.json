@@ -1,0 +1,8 @@
+{
+  "startingHealth": 50,
+  "startingDeck": [
+    "pick_swing", "pick_swing", "pick_swing", "pick_swing",
+    "brace", "brace", "brace", "brace",
+    "trim_the_wick", "trim_the_wick"
+  ]
+}

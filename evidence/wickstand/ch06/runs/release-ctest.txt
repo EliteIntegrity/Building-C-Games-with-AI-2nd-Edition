@@ -1,0 +1,11 @@
+Test project C:/LCPPBBG/WITH AI/wickstand/out/build/windows-release
+    Start 1: tests
+1/3 Test #1: tests ............................   Passed    0.57 sec
+    Start 2: borders
+2/3 Test #2: borders ..........................   Passed    0.06 sec
+    Start 3: borders-finds-faults
+3/3 Test #3: borders-finds-faults .............   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.67 sec

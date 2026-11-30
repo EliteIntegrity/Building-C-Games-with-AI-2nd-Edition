@@ -1,0 +1,263 @@
+// How the recording canvas records each call made to draw on it, and finds
+// what was drawn where, as RecordingCanvas.h says. How it measures and
+// wraps text is in RecordingWrap.cpp, and how it writes a call as text in
+// CallText.cpp
+#include "RecordingCanvas.h"
+#include <algorithm>  // std::find, for the pictures a canvas has
+#include <string>     // std::string, for text
+#include <utility>    // std::move, for calls and pictures
+#include <vector>     // std::vector, for calls
+
+namespace screen::draw
+{
+
+namespace
+{
+
+// Whether a call has a box: a FillBox, an OutlineBox, a Text, a Spans or a
+// Picture
+bool hasBox(const Call& call)
+{
+    return call.kind != CallKind::Line && call.kind != CallKind::Light;
+}
+
+// Whether a call drew text: a Text or a Spans
+bool drewText(const Call& call)
+{
+    return call.kind == CallKind::Text || call.kind == CallKind::Spans;
+}
+
+// Whether a box is inside an area, on its edges included
+bool isInside(const Box& box, const Box& area)
+{
+    return box.x >= area.x && box.y >= area.y &&
+           box.x + box.width <= area.x + area.width &&
+           box.y + box.height <= area.y + area.height;
+}
+
+// Whether a point is inside an area, on its edges included
+bool isInside(Point point, const Box& area)
+{
+    return point.x >= area.x && point.y >= area.y &&
+           point.x <= area.x + area.width && point.y <= area.y + area.height;
+}
+
+}
+
+RecordingCanvas::RecordingCanvas(std::vector<std::string> pictures)
+    : pictures_(std::move(pictures))
+{
+}
+
+void RecordingCanvas::fillBox(const Box& box, Color color)
+{
+    Call call;
+    call.kind = CallKind::FillBox;
+    call.box = box;
+    call.color = color;
+    record(std::move(call));
+}
+
+void RecordingCanvas::outlineBox(const Box& box, Color color, int thickness)
+{
+    Call call;
+    call.kind = CallKind::OutlineBox;
+    call.box = box;
+    call.color = color;
+    call.thickness = thickness;
+    record(std::move(call));
+}
+
+void RecordingCanvas::drawLine(Point from, Point to, Color color,
+                               int thickness)
+{
+    Call call;
+    call.kind = CallKind::Line;
+    call.from = from;
+    call.to = to;
+    call.color = color;
+    call.thickness = thickness;
+    record(std::move(call));
+}
+
+void RecordingCanvas::drawText(const std::string& text, const Box& box,
+                               TextSize size, Align align, Color color,
+                               Weight weight)
+{
+    Call call;
+    call.kind = CallKind::Text;
+    call.text = text;
+    call.box = box;
+    call.size = size;
+    call.align = align;
+    call.color = color;
+    call.weight = weight;
+    record(std::move(call));
+}
+
+void RecordingCanvas::drawSpans(const std::vector<Span>& spans,
+                                const Box& box, TextSize size, Align align)
+{
+    Call call;
+    call.kind = CallKind::Spans;
+    call.spans = spans;
+    call.text = textOf(spans);
+    call.box = box;
+    call.size = size;
+    call.align = align;
+    record(std::move(call));
+}
+
+void RecordingCanvas::drawPicture(const std::string& name, const Box& box)
+{
+    Call call;
+    call.kind = CallKind::Picture;
+    call.text = name;
+    call.box = box;
+    call.missing = std::find(pictures_.begin(), pictures_.end(), name) ==
+                   pictures_.end();
+    record(std::move(call));
+}
+
+void RecordingCanvas::lightScreen(int light)
+{
+    Call call;
+    call.kind = CallKind::Light;
+    call.light = light;
+    record(std::move(call));
+}
+
+const std::vector<Call>& RecordingCanvas::calls() const
+{
+    return calls_;
+}
+
+void RecordingCanvas::clear()
+{
+    calls_.clear();
+}
+
+std::vector<Call> RecordingCanvas::callsOf(CallKind kind) const
+{
+    std::vector<Call> found;
+    for (const Call& call : calls_)
+    {
+        if (call.kind == kind)
+        {
+            found.push_back(call);
+        }
+    }
+    return found;
+}
+
+std::vector<Call> RecordingCanvas::callsWithText(
+    const std::string& text) const
+{
+    std::vector<Call> found;
+    for (const Call& call : calls_)
+    {
+        if (drewText(call) && call.text == text)
+        {
+            found.push_back(call);
+        }
+    }
+    return found;
+}
+
+std::vector<Call> RecordingCanvas::callsOfPicture(
+    const std::string& name) const
+{
+    std::vector<Call> found;
+    for (const Call& call : calls_)
+    {
+        if (call.kind == CallKind::Picture && call.text == name)
+        {
+            found.push_back(call);
+        }
+    }
+    return found;
+}
+
+std::vector<Call> RecordingCanvas::callsAt(Point point) const
+{
+    std::vector<Call> found;
+    for (const Call& call : calls_)
+    {
+        if (hasBox(call) && call.box.contains(point))
+        {
+            found.push_back(call);
+        }
+    }
+    return found;
+}
+
+std::vector<Call> RecordingCanvas::callsInside(const Box& area) const
+{
+    std::vector<Call> found;
+    for (const Call& call : calls_)
+    {
+        const bool inside =
+            call.kind == CallKind::Line
+                ? isInside(call.from, area) && isInside(call.to, area)
+                : hasBox(call) && isInside(call.box, area);
+        if (inside)
+        {
+            found.push_back(call);
+        }
+    }
+    return found;
+}
+
+std::vector<std::string> RecordingCanvas::texts() const
+{
+    std::vector<std::string> found;
+    for (const Call& call : calls_)
+    {
+        if (drewText(call))
+        {
+            found.push_back(call.text);
+        }
+    }
+    return found;
+}
+
+std::vector<std::string> RecordingCanvas::textsInside(const Box& area) const
+{
+    std::vector<std::string> found;
+    for (const Call& call : callsInside(area))
+    {
+        if (drewText(call))
+        {
+            found.push_back(call.text);
+        }
+    }
+    return found;
+}
+
+void RecordingCanvas::record(Call call)
+{
+    call.place = calls_.size();
+    calls_.push_back(std::move(call));
+}
+
+std::string textOf(const std::vector<Span>& spans)
+{
+    std::string text;
+    for (const Span& span : spans)
+    {
+        text += span.text;
+    }
+    return text;
+}
+
+std::string linesText(const std::vector<std::string>& lines)
+{
+    std::string text;
+    for (const std::string& line : lines)
+    {
+        text += (text.empty() ? "[" : " [") + line + "]";
+    }
+    return text;
+}
+
+}

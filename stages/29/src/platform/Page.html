@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+The game's own page, for the browser's build, from Chapter 24, as
+docs/WEB.md says: the game, filling the browser's window, and until the
+title shows, how far the download has got. MakePage.cmake makes index.html
+from it, putting the list of the page's files, as JSON, where the word
+WICKDOWN_FILES stands between two at signs, below, and from Part 4's
+review, the page's script, Page.js, where WICKDOWN_SCRIPT does, so the
+page is still one file.
+
+The canvas fills the window, with no margin and no scroll bar, and SDL,
+seeing a canvas sized by its page, follows that size as the window changes
+or a phone turns, drawing at the screen's own pixels. Its size is marked
+!important, since SDL sets a size on the canvas itself as it makes the
+window. The page's own zoom, by a pinch or a double tap, is off.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,
+  maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Wickdown</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #000; touch-action: none; overscroll-behavior: none;
+    user-select: none; -webkit-user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  }
+  canvas#canvas {
+    position: fixed; inset: 0; display: block; outline: none; border: 0;
+    width: 100% !important; height: 100% !important; touch-action: none;
+  }
+  #loading {
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+    background: #000; color: #9a917c; font: 15px/1.5 Georgia, serif;
+    padding: 0 16px; text-align: center;
+  }
+  #bar {
+    width: min(360px, 70vw); height: 4px; background: #24211b;
+    border-radius: 2px; overflow: hidden;
+  }
+  #fill { width: 0; height: 100%; background: #d8a650; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1"></canvas>
+<div id="loading">
+  <div id="bar"><div id="fill"></div></div>
+  <div id="count">0%</div>
+</div>
+<script>
+var WICKDOWN_FILES = @WICKDOWN_FILES@;
+</script>
+<script>
+@WICKDOWN_SCRIPT@
+</script>
+</body>
+</html>

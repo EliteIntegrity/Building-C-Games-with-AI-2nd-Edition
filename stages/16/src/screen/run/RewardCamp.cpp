@@ -1,0 +1,189 @@
+#include "PlaceScreens.h"
+#include <algorithm>   // std::min, for the lamp's level once trimmed
+#include <cstddef>     // std::size_t, for places among the cards offered
+
+// From Chapter 16, the cards offered and the camp, as PlaceScreens.h says
+namespace screen::run
+{
+
+namespace
+{
+
+// The cards offered: each this big, from this height, side by side in the
+// middle of the screen
+constexpr int OFFER_WIDTH = 210;
+constexpr int OFFER_HEIGHT = 280;
+constexpr int OFFER_TOP = 230;
+
+// Where Take None goes
+constexpr draw::Box SKIP_AREA = {530, 600, 220, 52};
+
+// The camp's three choices, each this big, side by side, from this height
+constexpr int CAMP_WIDTH = 320;
+constexpr int CAMP_HEIGHT = 150;
+constexpr int CAMP_TOP = 300;
+
+// Where the card at this place among this many goes, in the middle
+draw::Box offerArea(int place, int count)
+{
+    const int across = count * OFFER_WIDTH + (count - 1) * 2 * GAP;
+    const int left = (draw::SCREEN_WIDTH - across) / 2;
+    return draw::Box{left + place * (OFFER_WIDTH + 2 * GAP), OFFER_TOP,
+                     OFFER_WIDTH, OFFER_HEIGHT};
+}
+
+// Where the camp's choice at this place goes, from Rest on the left
+draw::Box campArea(int place)
+{
+    const int across = 3 * CAMP_WIDTH + 2 * 2 * GAP;
+    const int left = (draw::SCREEN_WIDTH - across) / 2;
+    return draw::Box{left + place * (CAMP_WIDTH + 2 * GAP), CAMP_TOP,
+                     CAMP_WIDTH, CAMP_HEIGHT};
+}
+
+// The choice of mending the card at this place in the deck
+rules::Choice mendChoice(int card, int)
+{
+    return rules::Choice::mend(card);
+}
+
+}
+
+RewardScreen::RewardScreen(const rules::Catalog& catalog)
+    : catalog_(catalog)
+{
+}
+
+std::vector<Button> RewardScreen::buttons(const rules::Run& run) const
+{
+    const std::vector<std::string>& offer = run.view().offer;
+    const int count = static_cast<int>(offer.size());
+    std::vector<Button> all;
+    for (int card = 0; card < count; ++card)
+    {
+        all.push_back(Button{offerArea(card, count), "",
+                             run.canApply(rules::Choice::takeCard(card))});
+    }
+    all.push_back(Button{SKIP_AREA, "Take None",
+                         run.canApply(rules::Choice::skipCards())});
+    return all;
+}
+
+Asked RewardScreen::click(int place, const rules::Run& run)
+{
+    const int count = static_cast<int>(run.view().offer.size());
+    return chose(place < count ? rules::Choice::takeCard(place)
+                               : rules::Choice::skipCards());
+}
+
+void RewardScreen::draw(draw::Canvas& canvas, const rules::Run& run) const
+{
+    const rules::RunView view = run.view();
+    drawBackdrop(canvas, view.lamp);
+    drawBar(canvas, view, catalog_);
+    drawHeading(canvas, "Choose a card for your deck", BODY_TOP);
+    drawSpanLines(canvas, outcomeLines(sinceMoved(run.events()), catalog_),
+                  LEFT + 320, BODY_TOP + 70, RIGHT - LEFT - 640,
+                  draw::TextSize::Small);
+    const std::vector<Button> all = buttons(run);
+    for (std::size_t card = 0; card + 1 < all.size(); ++card)
+    {
+        drawCard(canvas, catalog_, view.offer[card], all[card].area,
+                 all[card].allowed, static_cast<int>(card) == pressed());
+    }
+    const int skip = static_cast<int>(all.size()) - 1;
+    drawButtons(canvas, {all.back()}, pressed() == skip ? 0 : -1);
+}
+
+CampScreen::CampScreen(const rules::Catalog& catalog,
+                       const rules::RunTuning& tuning)
+    : catalog_(catalog), tuning_(tuning)
+{
+}
+
+void CampScreen::reset()
+{
+    ButtonScreen::reset();
+    picker_.close();
+}
+
+std::vector<Button> CampScreen::buttons(const rules::Run& run) const
+{
+    if (picker_.isOpen())
+    {
+        return picker_.buttons(run);
+    }
+    bool mendable = false;
+    const int deck = static_cast<int>(run.view().deck.size());
+    for (int card = 0; card < deck; ++card)
+    {
+        mendable = mendable || run.canApply(rules::Choice::mend(card));
+    }
+    return {Button{campArea(0), "Rest", run.canApply(rules::Choice::rest())},
+            Button{campArea(1), "Mend a Card", mendable},
+            Button{campArea(2), "Trim the Lamp",
+                   run.canApply(rules::Choice::trim())}};
+}
+
+Asked CampScreen::click(int place, const rules::Run& run)
+{
+    if (picker_.isOpen())
+    {
+        return picker_.click(place, run);
+    }
+    switch (place)
+    {
+    case 0:
+        return chose(rules::Choice::rest());
+    case 1:
+        picker_.open("Mend which card?", mendChoice, 0, true);
+        return Asked{};
+    default:
+        return chose(rules::Choice::trim());
+    }
+}
+
+void CampScreen::draw(draw::Canvas& canvas, const rules::Run& run) const
+{
+    const rules::RunView view = run.view();
+    drawBackdrop(canvas, view.lamp);
+    drawBar(canvas, view, catalog_);
+    if (picker_.isOpen())
+    {
+        picker_.draw(canvas, run, catalog_, pressed());
+        return;
+    }
+    drawHeading(canvas, "Camp", BODY_TOP);
+    drawWrapped(canvas,
+                "A dry ledge above the water, out of the draft. There's "
+                "time for one thing before you go on.",
+                draw::Box{LEFT + 220, BODY_TOP + 90, RIGHT - LEFT - 440, 0},
+                draw::TextSize::Small, TEXT);
+    const std::vector<Button> all = buttons(run);
+    drawButtons(canvas, all, pressed());
+
+    // What each would do, under its name, in the outcome's color
+    const std::vector<draw::Span> rests = {
+        draw::Span{"Heal up to " + std::to_string(tuning_.restHeal) +
+                       " health",
+                   HEALTH_UP}};
+    const std::vector<draw::Span> mends = {
+        draw::Span{"Make one card its mended form", CARD}};
+    const std::vector<draw::Span> trims = {
+        draw::Span{"Raise the lamp's level by " +
+                       std::to_string(tuning_.trim) + ", to " +
+                       std::to_string(std::min(view.lamp + tuning_.trim,
+                                               rules::MAX_LIGHT)),
+                   LAMP}};
+    const std::vector<draw::Span>* lines[] = {&rests, &mends, &trims};
+    for (int place = 0; place < 3; ++place)
+    {
+        const draw::Box area = campArea(place);
+        canvas.drawSpans(*lines[place],
+                         draw::Box{area.x, area.y + area.height + 8,
+                                   area.width, 30},
+                         draw::TextSize::Tiny, draw::Align::Center);
+    }
+}
+
+}

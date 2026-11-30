@@ -1,0 +1,15 @@
+ AGENTS.md            |   3 +
+ docs/ARCHITECTURE.md |   2 +-
+ src/app/main.cpp     |  34 +++-
+ src/flow/flow.cpp    | 163 +++++++++++++++++--
+ src/flow/flow.h      |  69 +++++++-
+ src/flow/layout.cpp  |  45 +++++-
+ src/flow/layout.h    |  34 +++-
+ src/look/look.cpp    | 449 ++++++++++++++++++++++++++++++++++++++++++++++++---
+ src/look/look.h      |  28 +++-
+ src/look/words.h     |  45 ++++++
+ src/rules/record.cpp |  27 +++-
+ src/rules/run.cpp    | 153 ++++++++++++++++--
+ tests/app_tests.cpp  |  24 +++
+ tests/flow_tests.cpp | 351 ++++++++++++++++++++++++++++++++++++++++
+ 14 files changed, 1353 insertions(+), 74 deletions(-)

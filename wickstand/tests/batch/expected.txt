@@ -1,0 +1,3 @@
+summary.txt: line 2 differs
+records/seed-64.txt: differs from the frozen record
+records/seed-64.txt: replays to 4f3bdcacc5e85649, not 65fd751de7a0e03a

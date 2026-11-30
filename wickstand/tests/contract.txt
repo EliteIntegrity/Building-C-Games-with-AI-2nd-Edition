@@ -1,0 +1,56 @@
+# The contract: the files a brief fixes before a job is done against them,
+# each with the SHA-256 hash of its text as it was last committed. The check
+# of the contract, tests/contract.cmake, fails when a file here is missing
+# or no longer has its hash, and when a file of the kinds below isn't here
+# at all. A brief that changes the contract changes its lines here too,
+# which the check prints, so that the change stands out in the diff. A new
+# file of the contract can be listed by its path alone, and the check
+# prints the line to put in its place.
+
+# The rules' fronts, and the declarations of the systems
+d235b95c4bae2120ff2dc0f9512d378d04ac075336b37201f1b81f8f6c736042  src/rules/events.h
+f3fadb1a186f3df8d380923c1f42be317ae912e5aaf2069be1f255b046d28d46  src/rules/record.h
+71d4cfe6093e6e48c1e21d99cb2b43c53535ae0cdccfdee9883efaf3ea100d40  src/rules/run.h
+45c48ffb9f7da5e0347fc0fccbd94554189856c49fc6a44251b96bc736f4c0a4  src/rules/systems.h
+1cf323b1e164d870ef3e35e390ecae33c55e8852f5324c5de5df1b3c90759a73  src/rules/tuning.h
+cab015cf007d6efd540fabf9fb88ce366d5b1394f83533fa33902cc76fe2a595  src/rules/world.h
+
+# The sound's and the art's fronts, which their builders build behind, and
+# the tests of what each front promises
+36a6dee799947a572fd735369ec76294010328d2c694e12f1e68695c5b36014c  src/sound/sound.h
+3a4892ab9847160c16a55c2ac18c7228efd6e1f067d39968f3364b31b04f0109  src/art/art.h
+937a884a09dcdd96edf6a1c1c74cfd455e41462febc528d45d1d809a8bf75be3  tests/sound_front_tests.cpp
+319e9942a14f0e428170cca1a6aa38074416c9a0d9b732885e6447c65cf82a09  tests/art_front_tests.cpp
+
+# The rules' tests, and the helpers they share
+4668d93636042a9232401e0fe84f03e8e2d98b9731d29e70eebc5780b8187129  tests/rules_bat_helpers.h
+ca8f3013bfbdad825926ca8bd22d9c10ff2390adda7b4e1f3c5d66c27becc939  tests/rules_bat_pick_tests.cpp
+78bba629ca21b6dbb5002643f4887cae137e5572bf8d1b6812e683c762123ade  tests/rules_bat_play_tests.cpp
+46c2b6646f7abf9d97056323fb4e4fc70bbef8f3a1ff8c05d01ca3f8404e41b8  tests/rules_bat_swoop_tests.cpp
+cfce9eb66710c07b73ccae8f953b7540de568ddc63c3ca1bc5e4fd4b89825b20  tests/rules_bat_tests.cpp
+8c04ecf96d600e737993f81f7c1bfd40dd6c56642692f88157ba9e6f0a595a25  tests/rules_caver_tests.cpp
+e7537ffdec04382258bdec601258751d654cbe35eff33073d237be1757be33bb  tests/rules_chamber_helpers.h
+9b601b4ffaf74deb8aa54ac7b30ed6a3000776311c4952ab404f363e084b9a78  tests/rules_chamber_play_tests.cpp
+56a88149cb205c0b843fd5a01ac93951e3a4650066a6c114135553f438a47fb0  tests/rules_chamber_tests.cpp
+82216d441dfa4ea40a781187156d47f6ae6bba028a93995bb0c8bc04ea0a5774  tests/rules_chamber_walk_tests.cpp
+230ce14ce1ceb91f8f5ac520083e7790754bcc6374b6373eb74c2f8f2c3e7267  tests/rules_crawler_tests.cpp
+744f710ab57510807e1b500e2720ed5de075e6d637ea9efeb00f03f27d57b0ca  tests/rules_dev_tests.cpp
+70ddba55ca16eb1b5394282e0c5df93a405e7e50cd8e438c16ad5b894ad6b74b  tests/rules_golden_tests.cpp
+85ba46544cb590bfae3bab9966cc72f21d1476a4718f6fd086ecc7f764be1c4f  tests/rules_lamp_tests.cpp
+b48f6b92b2ff46d464ec03de9a82b62647419e81af1a3987b4576b3c62dfa21a  tests/rules_oil_tests.cpp
+d20104be70c7184fbae0b5f46d61cb70fca4f0036efa856ea56c1476852f2323  tests/rules_pick_tests.cpp
+f381fa2a4c7014df53d8b1902ea064c85875ffb05757a1e9d32d99673d0b5525  tests/rules_ring_tests.cpp
+dafb8c5389a037eb57c8876acb7f7f687b783a7110a83da4d589b9b0e3c264dd  tests/rules_spark_tests.cpp
+b6b982e011bc3ed4fc328c8ad427d15684f7c578b995b4283c2871fcb1e296b2  tests/rules_step_tests.cpp
+e352665639b1b05931b50fc75d5c430162a50b35c32d91aeded5a70efead8cb3  tests/rules_tests.cpp
+2ad55145f72304243a433bb9c23d96d04fb4bc8eee95c5e0097ebd8197681d3f  tests/rules_upgrade_tests.cpp
+342120e1f2798a797a6f08d962a6c53a6fd39b7ae890e90ddc98c09722fde5ae  tests/rules_worlds.h
+
+# The stored records of the golden runs, though not their fingerprints,
+# which a job that changes play on purpose saves afresh
+fbe8cc2cc0d9f4d680a2be56ee13e5cca7da03b1085e2ecc419b3bf8804a238b  tests/records/skip_to_the_first_ring.txt
+1c68f5ae413c8a6edd1d2d85d4669253e1d3de87dcaa879dbe19cd80a7fa8db2  tests/records/stand_still.txt
+4ce0ca60f6e9abbc4078eca40c21136296ee1410a2c5fad37d10a58353bf0b74  tests/records/wait_on_the_title.txt
+8606eaa7589922bb78f01bcd18e02d81f257f3e2b7c7468750da8697e558c3f1  tests/records/walk_along_the_wall.txt
+a429d934006429bbd53f67bd0c3a34c10aa3784cf2caaa236f6d75bb44478761  tests/records/walk_in_circles.txt
+36275c877eb636955cf1eaf6e174612650bf7416c80526dc3b01a77e983a8491  tests/records/wander.txt

@@ -1,0 +1,7 @@
+Lost on level 13, in the bottom of the cave
+Seed 683113654
+Fights won: 5
+Health at the end: 0 of 50
+Silver: 95
+Deck, 15 cards: 1 Pick Swing+, 3 Pick Swing, 4 Brace, 1 Trim the Wick, 1 Take Cover, 1 Heavy Hammer, 1 Open the Seam, 1 Crowbar, 1 Single Jack, 1 Point Chisel
+Finds: Smelling Salts, Old Helmet, Seep Flask

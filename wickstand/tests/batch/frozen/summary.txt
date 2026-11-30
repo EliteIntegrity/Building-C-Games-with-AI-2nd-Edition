@@ -1,0 +1,6 @@
+# 1 runs from seed 64, played by bot, leaning toward no upgrade, taking cards at random, by version 0.6.0
+seed 64: fell at 2:32 (18332 steps), level 6, hurt most by pale crawlers, 100% of 61, took quick_hands 1, long_haft 2, stout_heart 1, lodestone 1
+# 1 runs: won 0, fell 1, still going 0, crashed 0
+# lasted 2:32 on average, and those that fell 2:32
+# hurt by pale crawlers 100%, elder crawlers 0%, drip bats 0%, 61 a run
+# level 6.0 on average

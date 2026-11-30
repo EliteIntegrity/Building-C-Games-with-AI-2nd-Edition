@@ -1,0 +1,12 @@
+ends_early.txt: its 480 steps make 4 whole seconds, but tests/same_run/second printed 3 lines for them
+parts.txt: the two part at second 3, where tests/same_run/first prints "0:03 step 360 clock 0:01.00 0123456789abcdef" and tests/same_run/second prints "0:03 step 360 clock 0:01.00 fedcba9876543210"
+unprinted.txt: tests/same_run/first couldn't replay it
+ends_apart.txt: the two part at the end, where tests/same_run/first prints "end step 480 clock 0:02.00 0123456789abcdef" and tests/same_run/second prints "end step 480 clock 0:02.00 fedcba9876543210"
+both_empty.txt: its 480 steps make 4 whole seconds, but tests/same_run/first printed 0 lines for them
+both_empty.txt: its 480 steps make 4 whole seconds, but tests/same_run/second printed 0 lines for them
+both_cut.txt: its 480 steps make 4 whole seconds, but tests/same_run/first printed 1 lines for them
+both_cut.txt: its 480 steps make 4 whole seconds, but tests/same_run/second printed 1 lines for them
+both_misstepped.txt: tests/same_run/first's line for second 2 isn't for step 240
+both_misstepped.txt: tests/same_run/second's line for second 2 isn't for step 240
+both_unended.txt: tests/same_run/first's last line isn't the end of its 480 steps
+both_unended.txt: tests/same_run/second's last line isn't the end of its 480 steps

@@ -1,0 +1,223 @@
+# The tests: a console program of doctest tests, the contracts among them; a
+# second, of the book's own Chapter 6, 7, 8, 11, 12 and 14 tests; a third,
+# from Chapter 15, the real canvas's harness; the runner check, which
+# replays the records; and a check of each standing order in AGENTS.md that
+# a machine can check: the include check, the length check, the test file
+# check, the whole numbers check, the contract check and the drawing check.
+# Each check is a CMake script, and CTest runs them all.
+
+# doctest is one header, which the tests include as "doctest/doctest.h".
+# SYSTEM keeps the warnings in other people's code out of ours.
+add_library(doctest INTERFACE)
+target_include_directories(doctest SYSTEM INTERFACE
+    "${PROJECT_SOURCE_DIR}/third_party")
+
+# The contracts, in contracts/, are the owner's. Our own tests, of what the
+# contracts don't reach, are in engine/, and from Chapter 15, those of the
+# screens, drawn on the recording canvas, in screen/, whose folders list
+# their own files
+add_executable(tests
+    contracts/TestMain.cpp
+    contracts/TestHelpers.h
+    contracts/TestHelpers.cpp
+    contracts/EventCheck.cpp
+    contracts/PartCheck.h
+    contracts/PartCheck.cpp
+    contracts/DataHelpers.h
+    contracts/DataHelpers.cpp
+    contracts/Chapter11Helpers.h
+    contracts/Chapter11Helpers.cpp
+    contracts/Chapter11Catalog.cpp
+    contracts/Chapter12Helpers.h
+    contracts/Chapter12Helpers.cpp
+    contracts/Chapter12Catalog.cpp
+    contracts/Chapter14Helpers.h
+    contracts/Chapter14Helpers.cpp
+    contracts/Chapter16TakeBackHelpers.h
+    contracts/Chapter16TakeBackHelpers.cpp
+    contracts/RecordingCanvas.h
+    contracts/RecordingCanvas.cpp
+    contracts/RecordingWrap.cpp
+    contracts/CallText.cpp
+    contracts/TextCheck.h
+    contracts/TextCheck.cpp
+    contracts/Chapter05Tests.cpp
+    contracts/Chapter06Tests.cpp
+    contracts/Chapter06TurnTests.cpp
+    contracts/Chapter07Tests.cpp
+    contracts/Chapter07EffectTests.cpp
+    contracts/Chapter07EnemyTests.cpp
+    contracts/Chapter07LampTests.cpp
+    contracts/Chapter07RecordTests.cpp
+    contracts/Chapter08Tests.cpp
+    contracts/Chapter08FileTests.cpp
+    contracts/Chapter08CardTests.cpp
+    contracts/Chapter08EffectTests.cpp
+    contracts/Chapter08EnemyTests.cpp
+    contracts/Chapter08FingerprintTests.cpp
+    contracts/Chapter11StatusTests.cpp
+    contracts/Chapter11DamageTests.cpp
+    contracts/Chapter11EffectTests.cpp
+    contracts/Chapter11CardTests.cpp
+    contracts/Chapter11MomentTests.cpp
+    contracts/Chapter11FindTests.cpp
+    contracts/Chapter11FindFileTests.cpp
+    contracts/Chapter11CardFieldTests.cpp
+    contracts/Chapter11EffectFieldTests.cpp
+    contracts/Chapter11FingerprintTests.cpp
+    contracts/Chapter12RngTests.cpp
+    contracts/Chapter12PlanTests.cpp
+    contracts/Chapter12ChanceTests.cpp
+    contracts/Chapter12RuleTests.cpp
+    contracts/Chapter12CallTests.cpp
+    contracts/Chapter12EnemyTests.cpp
+    contracts/Chapter12FileTests.cpp
+    contracts/Chapter12EffectFieldTests.cpp
+    contracts/Chapter12FingerprintTests.cpp
+    contracts/Chapter14Tests.cpp
+    contracts/Chapter14PartTests.cpp
+    contracts/Chapter14IntentionTests.cpp
+    contracts/Chapter14SourceTests.cpp
+    contracts/Chapter14DevTests.cpp
+    contracts/Chapter14RecordTests.cpp
+    contracts/Chapter15Tests.cpp
+    contracts/Chapter15WrapTests.cpp
+    contracts/Chapter15SpanTests.cpp
+    contracts/Chapter15PictureTests.cpp
+    contracts/Chapter16TakeBackTests.cpp
+    engine/StarterFightTests.cpp
+    engine/SavedFightTests.cpp
+    engine/DesignCardTests.cpp
+    engine/EventLineTests.cpp
+    engine/ProblemTextTests.cpp)
+
+# From Chapter 15, the tests include the drawing layer's canvas too,
+# src/screen/draw/Canvas.h, which is one header with nothing from SDL in
+# it, found from src/ as every part's headers are, so they link no library
+# for it: the recording canvas in contracts/ stands in for the real one.
+# They draw the screens on it, so they link the screen part, but nothing
+# else of the drawing layer
+target_link_libraries(tests PRIVATE rules content screen doctest)
+add_subdirectory(screen)
+add_test(NAME tests COMMAND tests)
+
+# The golden records, and the real data files, which the tests read from the
+# source folder, so every build replays the same records with the same data
+target_compile_definitions(tests PRIVATE
+    RECORDS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/records"
+    DATA_DIR="${PROJECT_SOURCE_DIR}/data")
+
+# The book's own Chapter 6, 7, 8, 11, 12 and 14 tests, from its repository,
+# as a second check on the game. Our contract was written apart from the
+# book's, so the copies in book/ are changed only where the two name things
+# differently or chose different conventions. They use the helpers in
+# contracts/, and book/ has the ones of the book's they lack.
+add_executable(book_tests
+    contracts/TestMain.cpp
+    contracts/TestHelpers.h
+    contracts/TestHelpers.cpp
+    contracts/EventCheck.cpp
+    contracts/PartCheck.h
+    contracts/PartCheck.cpp
+    contracts/DataHelpers.h
+    contracts/DataHelpers.cpp
+    book/TestHelpers.h
+    book/TestHelpers.cpp
+    book/Chapter06Tests.cpp
+    book/Chapter07Tests.cpp
+    book/Chapter08Tests.cpp
+    book/Chapter11Tests.cpp
+    book/Chapter11DataTests.cpp
+    book/Chapter12Tests.cpp
+    book/Chapter12DataTests.cpp
+    book/Chapter14Tests.cpp)
+target_link_libraries(book_tests PRIVATE rules content doctest)
+add_test(NAME book_tests COMMAND book_tests)
+
+# The book's golden record, which its Chapter 7 test makes the first time it
+# runs, and replays every time after. It's kept in book/records, apart from
+# ours. Its starting catalog and deck come from the real data files, as ours
+# do
+target_compile_definitions(book_tests PRIVATE
+    RECORDS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/book/records"
+    DATA_DIR="${PROJECT_SOURCE_DIR}/data")
+
+# From Chapter 15, the real canvas's harness, which checks the canvas the
+# game draws with, with no window: it runs the contract's checks of
+# measuring and wrapping, in contracts/TextCheck.h, on the real canvas, since
+# its wrapping is its own, and reads back what it draws on a surface with
+# SDL's software renderer. Its own files are in canvas/, and it uses the
+# recording canvas's helpers, which TextCheck.cpp does too. It writes a
+# picture of its own in the build folder, for the canvas to draw
+add_executable(canvas_tests
+    contracts/TestMain.cpp
+    contracts/RecordingCanvas.h
+    contracts/RecordingCanvas.cpp
+    contracts/RecordingWrap.cpp
+    contracts/CallText.cpp
+    contracts/TextCheck.h
+    contracts/TextCheck.cpp
+    canvas/CanvasHelpers.h
+    canvas/CanvasHelpers.cpp
+    canvas/CanvasTextTests.cpp
+    canvas/CanvasDrawTests.cpp)
+target_link_libraries(canvas_tests PRIVATE screen_draw doctest SDL3::SDL3)
+target_compile_definitions(canvas_tests PRIVATE
+    FONT_DIR="${FONT_DIR}"
+    WORK_DIR="${CMAKE_CURRENT_BINARY_DIR}/canvas_check")
+add_dependencies(canvas_tests runtime_dlls)
+add_test(NAME canvas_tests COMMAND canvas_tests)
+
+# Checks every #include in src/ and tests/ against the table in AGENTS.md.
+add_test(NAME includes
+    COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/CheckIncludes.cmake")
+
+# Replays every record in records/ with the runner, to its hash, and
+# checks the code the runner exits with and what it prints. It writes
+# records of its own in the build folder
+add_test(NAME runner
+    COMMAND "${CMAKE_COMMAND}" "-DRUNNER=$<TARGET_FILE:runner>"
+        "-DRECORDS=${CMAKE_CURRENT_SOURCE_DIR}/records"
+        "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/runner_check"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/CheckRunner.cmake")
+
+# Checks that no line of code is over 80 characters, and no file of code is
+# over 500 lines.
+add_test(NAME lengths
+    COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/CheckLengths.cmake")
+
+# Checks that every C++ file in tests/ is in its test program. It reads
+# what each is built from in test_files.cmake, which is written as the
+# build files are, once every program's files are known
+set(builtFrom "set(BUILT_FROM \"${CMAKE_CURRENT_SOURCE_DIR}\")\n")
+string(APPEND builtFrom
+    "set(BUILT_tests \"$<TARGET_PROPERTY:tests,SOURCES>\")\n"
+    "set(BUILT_book_tests \"$<TARGET_PROPERTY:book_tests,SOURCES>\")\n"
+    "set(BUILT_canvas_tests \"$<TARGET_PROPERTY:canvas_tests,SOURCES>\")\n")
+file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/test_files.cmake"
+    CONTENT "${builtFrom}")
+add_test(NAME test_files
+    COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+        "-DBUILT=${CMAKE_CURRENT_BINARY_DIR}/test_files.cmake"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/CheckTestFiles.cmake")
+
+# Checks that there's no float or double in the rules.
+add_test(NAME whole_numbers
+    COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/CheckWholeNumbers.cmake")
+
+# Checks every contract file, the tests in contracts/, the shared headers
+# and docs/DATA.md, against contracts.sha256, the list of their hashes as
+# the owner last committed them.
+add_test(NAME contracts
+    COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/CheckContracts.cmake")
+
+# From Chapter 15, checks that only the drawing layer draws: that no screen
+# outside it, and nothing in the game program or the sound, calls SDL's
+# drawing or text functions.
+add_test(NAME drawing
+    COMMAND "${CMAKE_COMMAND}" "-DROOT=${PROJECT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/CheckDrawing.cmake")

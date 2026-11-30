@@ -1,0 +1,14 @@
+== out/build/windows-release/saves/bats-1856545714.txt
+23c4dda43153cd27
+exit 0
+version 1
+seed 1856545714
+play 1 0
+9
+== out/build/windows-release/saves/crawler-2015937949.txt
+0ad019d87cd3874e
+exit 0
+version 1
+seed 2015937949
+play 0
+18

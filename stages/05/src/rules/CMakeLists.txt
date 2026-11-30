@@ -1,0 +1,13 @@
+# The rules: a fight in plain C++, with no SDL, no files and no clock. The
+# library isn't linked to SDL, so an SDL include here won't compile.
+add_library(rules STATIC
+    Catalog.h
+    Catalog.cpp
+    Choice.h
+    Enemy.h
+    Event.h
+    Fight.h
+    Fight.cpp)
+
+# Every part's headers are included from src/, as in "rules/Fight.h".
+target_include_directories(rules PUBLIC "${PROJECT_SOURCE_DIR}/src")

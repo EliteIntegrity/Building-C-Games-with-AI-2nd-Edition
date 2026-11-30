@@ -1,0 +1,10 @@
+changed.h: has changed since its hash was listed, and its line would now be a7df307612ffb77c49bed2550ce9e09236c1d1742a96596d872e1ab071dc4786  changed.h
+new.h: has no hash in the list yet, and its line would be 1fed51962dbfc17156cca6776882358fcbe07da090b59d2d5c44e7b14f8258a2  new.h
+gone.h: is in the contract, but there's no such file
+same.h: is in the list twice
+list.txt: line 10 isn't a hash and a path
+tests/rules_new_tests.cpp: has no hash in the list yet, and its line would be 47ff0bc92808766da7c9d16f02c2a64ecc838aeb6640a49d274b93835d826417  tests/rules_new_tests.cpp
+src/rules/run.h: is of a kind the contract holds, but isn't in the list, and its line would be 1e2a537f11ad935734a585d3c3f2be40b8d9b48ce402eaa500ecdcd1751bf7c2  src/rules/run.h
+tests/rules_planted_tests.cpp: is of a kind the contract holds, but isn't in the list, and its line would be b250df75e08e8562ecdfae9a2d9dcc5d271d4c0c0d542b3a65a43a2a5c25221d  tests/rules_planted_tests.cpp
+tests/rules_planted.h: is of a kind the contract holds, but isn't in the list, and its line would be 0a5a39266052dbb6fd6500f2e510083003b1716f3f26607f4ea784e02d1f8624  tests/rules_planted.h
+tests/records/planted.txt: is of a kind the contract holds, but isn't in the list, and its line would be 4b01107dabdf23cf431176e1537e5667347966db68083d762dc78d6add23f631  tests/records/planted.txt

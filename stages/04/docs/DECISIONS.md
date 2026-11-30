@@ -1,0 +1,99 @@
+# Wickdown: The Decisions
+
+Each decision about how the game is built, with the date it was made and the reason for it. The map these decisions shape is in `docs/ARCHITECTURE.md`.
+
+## 2026-11-10: Start again from main
+
+The real game starts again from `main`. The prototype stays on the `prototype` branch, to be looked at, not built on.
+
+**Why:** the prototype proved the fight is fun, but its code was written to find that out, not to last.
+
+## 2026-11-10: A rules library at the center
+
+The game is built as `docs/ARCHITECTURE.md` describes. The rules are plain C++ that knows nothing about SDL, files or the clock. Everything else uses them by sending Choices and getting back Events and the View, and one Choice is resolved completely in one call.
+
+**Why:** in the prototype, the screen worked out what had happened by comparing before and after, ran the enemies' turn one enemy at a time, and had to remember what the lamp hides. Keeping the rules apart lets the tests, the bot and the runner use them without a window, and it makes the design's one kind of record work.
+
+## 2026-11-10: Our own random numbers
+
+The rules use our own small random number generator and shuffle, with one stream for each of the design's five, each made from the run's seed and the place where it's used.
+
+**Why:** the standard library's shuffle and number distributions give different results in Visual C++ and in the browser, which would break replays. In the prototype, one generator also served both the fights and the card offers.
+
+## 2026-11-10: The View
+
+The screens and the bot see a fight only through the View, and what the lamp hides isn't in it at all. The tests may read the whole state.
+
+**Why:** the design says the bot sees only what you see. In the prototype, the screen had to remember to hide intentions, and the screenshot script's player read them in the Dark. The tests check the rules themselves, including what the lamp hides.
+
+## 2026-11-10: The screen and the bot may read the catalog
+
+The catalog is every card, enemy, find and discovery, as `content` loaded them. The screen and the bot may read it. The View carries ids, and anything printed on a card or known about an enemy comes from the catalog. What's off limits is the fight beyond its View. This replaces the View carrying names, costs and texts, as first written.
+
+**Why:** a card's name, cost and text are printed on it, so they're no secret.
+
+## 2026-11-10: Small Events
+
+Each Event says what changed and by how much, and the screen reads the View once a Choice is done. Events don't carry a copy of the View, as first proposed.
+
+**Why:** what changed and by how much is enough to animate, and it keeps Events small.
+
+## 2026-11-10: Content in data files
+
+Cards, enemies, finds and discoveries go in JSON files in `data/`, which `content` loads and checks, rather than in C++ tables, as first proposed.
+
+**Why:** the balance runs can change numbers without a rebuild, and an AI writing content fails a clear check rather than breaking the build.
+
+## 2026-11-10: Cards keep their own text
+
+Each card's text is written in its data file, and a check makes sure the numbers in the text match the card's effects. The text isn't made from the effects, as first proposed.
+
+**Why:** a card's words can be written to read well, and the check stops them drifting from what the card does.
+
+## 2026-11-10: nlohmann/json reads the data files
+
+The owner adds nlohmann/json when the data files arrive in Chapter 8.
+
+**Why:** it's one header.
+
+## 2026-11-10: doctest for the tests
+
+The tests use doctest, in `third_party/doctest`, rather than a home-made harness, as first proposed.
+
+**Why:** the contracts are already written with it.
+
+## 2026-11-10: SDL_ttf for text
+
+The card table draws its text with SDL_ttf, from Chapter 17. Until then, the dev screen can use SDL's built-in debug text. Pictures need no new library, because SDL 3.4 loads PNG files.
+
+**Why:** the prototype's line font has capitals only, and card text and discoveries need a real font.
+
+## 2026-11-10: Four additions to the fixed lists
+
+The design's fixed lists gain a heal effect, an effect that calls enemies into the fight, a fixed list of perks, and a fixed list of outcomes for places. Their wording, drafted on this date, is in "Rules for the Rules" in `docs/DESIGN.md`.
+
+**Why:** the design's own examples need them. The Water Flask heals; the Swarm Mother calls Drip Bats; Night Eyes, Canary Cage, Brass Compass and Lucky Carabiner change a rule rather than act at a moment; and camps, traders, caches and discoveries need a fixed set of things they can do.
+
+## 2026-11-10: One tuning table
+
+Every number the design doesn't give goes in one tuning table, `data/tuning.json`, with placeholders until Chapter 27's balance runs. The caver starts with 50 health.
+
+**Why:** the numbers are in one place, and being in `data/`, the balance runs can change them without a rebuild. 50 health is the prototype's number.
+
+## 2026-11-10: Names
+
+The parts are `rules`, `content`, `screen`, `sound` and `platform`, each with its own namespace. The drawing layer lives inside the screen part, as `screen/draw`, in the namespace `screen::draw`. The bot is its own small library, `bot`. The programs are `game`, `tests` and `runner`, which replays records and runs the bot and the balance batches.
+
+**Why:** short names that match the folders and namespaces show which part any piece of code belongs to. Only the screen draws, so the drawing lives inside it.
+
+## 2026-11-10: Shared headers and contracts
+
+The shared headers listed in `docs/ARCHITECTURE.md` change only with the owner's OK, and no one edits a contract to make it pass.
+
+**Why:** the shared headers are where the parts meet, so a change there reaches every part. The contracts are the design's rules written as tests, so changing one changes the game.
+
+## 2026-11-10: Code style
+
+Braces go on their own lines. Types are PascalCase, functions and variables are camelCase, and private members end with an underscore. Files stay under 500 lines. The style is in `AGENTS.md`, with the other standing orders.
+
+**Why:** with one style, code from every instance reads alike, and files that small let an AI instance read a whole file before it changes one.

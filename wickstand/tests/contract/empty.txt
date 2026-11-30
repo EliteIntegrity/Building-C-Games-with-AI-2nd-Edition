@@ -1,0 +1,2 @@
+# Planted for the check of the contract: a list that names no file,
+# which the check must fail on rather than pass.

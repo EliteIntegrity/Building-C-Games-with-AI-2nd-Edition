@@ -1,0 +1,75 @@
+[
+  {
+    "id": "old_camp",
+    "name": "The Old Camp",
+    "text": "Cold ashes ring a dented stove, and a canvas pack sits against the wall, its straps still buckled. Chalked beside it, in a steady hand: \"Camp 3. All well. Going on at first light.\"",
+    "options": [
+      {
+        "text": "Search the pack",
+        "outcomes": [
+          {"do": "gain_find"}
+        ]
+      },
+      {
+        "text": "Take the 40 silver from the tin",
+        "outcomes": [
+          {"do": "gain_silver", "amount": 40}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "narrow_squeeze",
+    "name": "The Narrow Squeeze",
+    "text": "The passage pinches to a slot no wider than a man's chest. The rock is worn smooth where others forced their way through, and a torn sleeve hangs from a spur of stone. Below it runs a crawl too low for a full pack.",
+    "options": [
+      {
+        "text": "Squeeze through, and lose 6 health",
+        "outcomes": [
+          {"do": "lose_health", "amount": 6}
+        ]
+      },
+      {
+        "text": "Lighten your pack, and leave a card behind",
+        "outcomes": [
+          {"do": "leave_card"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "still_water",
+    "name": "Still Water",
+    "text": "A pool lies so still that it holds your lamp's flame like a second wick. Someone laid their tools along its stone lip, cleaned and set in a row, as if they meant to come back for them.",
+    "options": [
+      {
+        "text": "Mend a card in the clear water",
+        "outcomes": [
+          {"do": "mend_card"}
+        ]
+      },
+      {
+        "text": "Drink, and heal 8",
+        "outcomes": [
+          {"do": "heal", "amount": 8}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "journal_page",
+    "name": "A Journal Page",
+    "text": "A page from the first expedition's journal is wedged under a stone, its ink run by the damp. \"The lamps burn low here, and the men talk of turning back. I have drawn what we found, in case we do not.\" Three sketches follow.",
+    "options": [
+      {
+        "text": "Study the 3 sketches, and take one",
+        "outcomes": [
+          {"do": "pick_card", "amount": 3}
+        ]
+      },
+      {
+        "text": "Leave the page where it lies"
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+Test project C:/LCPPBBG/WITH AI/pilot/out/build/windows-debug
+    Start 1: tests
+1/2 Test #1: tests ............................   Passed    0.03 sec
+    Start 2: includes
+2/2 Test #2: includes .........................   Passed    0.06 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.11 sec

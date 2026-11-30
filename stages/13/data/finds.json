@@ -1,0 +1,94 @@
+[
+  {
+    "id": "spare_wick",
+    "name": "Spare Wick",
+    "text": "Start each fight with 2 more Light",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "change_light", "amount": 2}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "canary_cage",
+    "name": "Canary Cage",
+    "text": "In the Dim, intentions still show in full",
+    "perks": [
+      {"kind": "see_intentions_in_dim"}
+    ]
+  },
+  {
+    "id": "old_helmet",
+    "name": "Old Helmet",
+    "text": "Start each fight with 6 Guard",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "guard", "amount": 6, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "climbing_gloves",
+    "name": "Climbing Gloves",
+    "text": "Start each fight with 1 Might",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glowstone",
+    "name": "Glowstone",
+    "text": "Whenever the Light drops to 3, gain 5 Guard",
+    "triggers": [
+      {
+        "moment": "light_fell",
+        "effects": [
+          {"do": "guard", "amount": 5, "target": "self",
+           "condition": "light_is", "conditionAmount": 3}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "water_flask",
+    "name": "Water Flask",
+    "text": "Heal 4 health after each fight",
+    "triggers": [
+      {
+        "moment": "fight_end",
+        "effects": [
+          {"do": "heal", "amount": 4, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lucky_carabiner",
+    "name": "Lucky Carabiner",
+    "text":
+      "Once per run, survive a killing blow with 1 health; then it breaks",
+    "perks": [
+      {"kind": "survive_once"}
+    ]
+  },
+  {
+    "id": "brass_compass",
+    "name": "Brass Compass",
+    "text": "The map shows 2 more levels ahead",
+    "perks": [
+      {"kind": "map_sight", "amount": 2}
+    ]
+  }
+]

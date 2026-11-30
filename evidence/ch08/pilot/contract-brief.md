@@ -1,0 +1,16 @@
+Write the contract for Chapter 8: cards and enemies as data. Today every card and enemy is C++ in the rules. From this chapter they live in JSON files that a new part, `content`, loads and checks before the rules see them, so adding a card stops needing code. As before, write the contract only, with no code behind the headers.
+
+First, copy the JSON library from the book's repository, `contracts/third_party/nlohmann`, into `third_party/nlohmann` as it is: `json.hpp` and its license, `LICENSE.MIT`. It's nlohmann/json 3.12.0, and the content part may use it, as `docs/ARCHITECTURE.md` says.
+
+Then read `docs/DESIGN.md` and `docs/ARCHITECTURE.md`. The data's format is part of this contract, as the headers are, so write it down in a new `docs/DATA.md`: every file, every field, and every rule a loader must check. The data must be able to say everything the rules can do so far, and nothing more. This chapter also brings in the Drip Bat, so that a fight can have more than one enemy: 10 health, and a Swoop of 3 damage every turn.
+
+Later chapters build on these names, so your contract must use them:
+- Three files in `data/`: `cards.json`, `enemies.json` and `tuning.json`. A card's fields are `id`, `name`, `kind`, `rarity`, `cost`, `text` and `effects`. An effect's are `do`, `amount`, `times` and `target`. An enemy's are `id`, `name`, `health`, `moves` and `pattern`, and a move's are `id`, `name`, `kind` and `effects`. The words for kinds, rarities, effects and targets are the rules' names in lowercase, with underscores between words, such as `gain_stamina` and `all_enemies`.
+- `tuning.json` holds `startingHealth` and `startingDeck`, the design's numbers that aren't cards or enemies.
+- In a new `src/content/Load.h`, in the namespace `content`: a `Tuning` with `startingHealth` and `startingDeck`; a `Problem` with the `file`, the `entry`'s id and `what` is wrong; and a `Content` with the `catalog`, the `tuning`, the `problems` and a `fingerprint`. The fingerprint is a hash of everything that was loaded, using the rules' own hash, which changes when any name, number or text in the data does, but not with spaces or line breaks. `loadFolder(folder)` reads the three files from a folder, and `loadText(cards, enemies, tuning)` reads them from text, for tests.
+- `starterCatalog()` and `starterDeck()` leave the rules, since the data now holds what they made. The test helpers provide both instead, loading the real data folder, so every earlier test compiles and passes unchanged.
+- The Drip Bat's id is `drip_bat`, and its move's id is `swoop`.
+
+Then write the tests, in `tests/contracts`, with real data: the real data folder loads with no problems; the starting deck, the cards and the two enemies are as the design gives them; two Drip Bats fight at once; and bad data is refused. Test every rule in `docs/DATA.md` that a loader could get wrong, each with its file, its entry and its message. The loader reports every problem it finds, not just the first. Earlier tests must still compile and pass, the golden record included, which must replay to the same hash with its cards loaded from JSON.
+
+When you're done, tell me what you wrote, what you chose that this brief didn't say, what you left for the builder, and anything you think the contract should settle but couldn't.

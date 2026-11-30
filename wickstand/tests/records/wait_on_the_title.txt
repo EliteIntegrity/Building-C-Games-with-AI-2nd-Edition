@@ -1,0 +1,4 @@
+wickstand record
+version 0.6.0
+seed 1
+step 0 0 600

@@ -1,0 +1,2 @@
+tool d3b16fdc221fee949a04f85715f573135511ff05ff330342cbcc20672179e531
+words --runs 1 --first 2 --take quick_hands --cards random

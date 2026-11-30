@@ -1,0 +1,95 @@
+// How the real canvas draws pictures, from the PNG files in its pictures'
+// folder, and a missing one as a labeled box, as SdlCanvas.h says
+#include <algorithm>   // std::min and std::max, for the label's lines
+#include <cstddef>     // std::size_t, for places among the label's lines
+#include <string>      // std::string, for a picture's name and path
+#include <vector>      // std::vector, for a missing picture's label's lines
+#include <SDL3/SDL.h>
+#include "SdlCanvas.h"
+
+namespace screen::draw
+{
+
+namespace
+{
+
+// How a missing picture's box looks: its face, its edge, and its label
+constexpr Color MISSING_FACE = {46, 42, 50};
+constexpr Color MISSING_EDGE = {112, 106, 98};
+constexpr Color MISSING_LABEL = {176, 168, 156};
+
+// The space between a missing picture's edge and its label
+constexpr int MISSING_PADDING = 4;
+
+}
+
+void SdlCanvas::drawPicture(const std::string& name, const Box& box)
+{
+    if (renderer_ == nullptr || box.width <= 0 || box.height <= 0)
+    {
+        return;
+    }
+    SDL_Texture* texture = picture(name);
+    if (texture == nullptr)
+    {
+        drawMissing(name, box);
+        return;
+    }
+    const SDL_FRect where = {static_cast<float>(box.x),
+                             static_cast<float>(box.y),
+                             static_cast<float>(box.width),
+                             static_cast<float>(box.height)};
+    SDL_RenderTexture(renderer_, texture, nullptr, &where);
+}
+
+SDL_Texture* SdlCanvas::picture(const std::string& name)
+{
+    const auto found = pictures_.find(name);
+    if (found != pictures_.end())
+    {
+        return found->second;
+    }
+    if (renderer_ == nullptr)
+    {
+        return nullptr;
+    }
+
+    // A picture that isn't there, or can't be read, is missing from now on
+    const std::string path = pictureFolder_ + "/" + name + ".png";
+    SDL_Surface* surface = SDL_LoadPNG(path.c_str());
+    SDL_Texture* texture = nullptr;
+    if (surface != nullptr)
+    {
+        texture = SDL_CreateTextureFromSurface(renderer_, surface);
+        SDL_DestroySurface(surface);
+    }
+    pictures_[name] = texture;
+    return texture;
+}
+
+void SdlCanvas::drawMissing(const std::string& name, const Box& box)
+{
+    fillBox(box, MISSING_FACE);
+    outlineBox(box, MISSING_EDGE, 1);
+
+    // The label's lines go in the middle of the box, as many as fit in it,
+    // and at least the first
+    const int width = box.width - 2 * MISSING_PADDING;
+    const std::vector<std::string> lines =
+        wrapText(name, width, TextSize::Tiny, Weight::Light);
+    const int step = lineHeight(TextSize::Tiny);
+    const int room = step > 0 ? (box.height - 2 * MISSING_PADDING) / step : 0;
+    const int shown =
+        std::max(1, std::min(room, static_cast<int>(lines.size())));
+    int y = box.y + (box.height - shown * step) / 2;
+    for (int line = 0; line < shown && line < static_cast<int>(lines.size());
+         ++line)
+    {
+        drawText(lines[static_cast<std::size_t>(line)],
+                 {box.x, y, box.width, step}, TextSize::Tiny, Align::Center,
+                 MISSING_LABEL, Weight::Light);
+        y += step;
+    }
+}
+
+}

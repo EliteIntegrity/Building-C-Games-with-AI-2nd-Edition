@@ -1,0 +1,134 @@
+#include <cstddef>   // std::size_t, for places in lists
+#include "Fields.h"
+#include "Read.h"
+#include "Words.h"
+
+namespace content
+{
+
+namespace
+{
+
+// Reads a gear card's triggers and perks, either of which may be left out,
+// for none. Returns whether they're fine, which they are when they're left
+// out
+bool readGear(ObjectReader& card, const std::set<std::string>* cardIds,
+              rules::CardDef& made, std::vector<std::string>& notes)
+{
+    const nlohmann::json* triggers =
+        card.optionalList("triggers", "a list of triggers");
+    const bool triggersFine =
+        card.find("triggers") == nullptr ||
+        readTriggers(triggers, cardIds, made.triggers, notes);
+
+    const nlohmann::json* perks = card.optionalList("perks", "a list of perks");
+    const bool perksFine = card.find("perks") == nullptr ||
+                           readPerks(perks, false, made.perks, notes);
+    return triggersFine && perksFine;
+}
+
+// Checks what a card's kind allows, once its kind is known: Gear stays in
+// play, so it can't be used up, and it needs a trigger or a perk to do
+// anything there; and only Gear has triggers and perks. Returns whether its
+// triggers and perks are fine
+bool checkKind(ObjectReader& card, rules::CardKind kind,
+               const std::set<std::string>* cardIds, rules::CardDef& made,
+               std::vector<std::string>& notes)
+{
+    if (kind == rules::CardKind::Gear)
+    {
+        if (made.usedUp)
+        {
+            card.note("it's gear, so \"usedUp\" must be false, not true");
+        }
+
+        // A list that isn't one is a problem of its own, so then the card
+        // isn't told it has none
+        const bool gearFine = readGear(card, cardIds, made, notes);
+        if (card.leftOutOrEmpty("triggers") && card.leftOutOrEmpty("perks"))
+        {
+            card.note("it's gear with no triggers and no perks, so it would "
+                      "do nothing in play");
+        }
+        return gearFine;
+    }
+
+    bool fine = true;
+    for (const char* field : {"triggers", "perks"})
+    {
+        if (card.find(field) != nullptr)
+        {
+            card.note("\"" + std::string(field) + "\" isn't a field of " +
+                      aOrAn(wordFor(kind, CARD_KINDS)) + " card");
+            fine = false;
+        }
+    }
+    return fine;
+}
+
+// Reads one card, noting what's wrong with it. The usable ids of the cards
+// before it are given, so a repeat can be told, and its own is added
+rules::CardDef readCard(const nlohmann::json& value,
+                        std::set<std::string>& usableIds,
+                        const std::set<std::string>* cardIds,
+                        std::vector<std::string>& notes)
+{
+    rules::CardDef made;
+    ObjectReader card(value, "", notes);
+    if (!card.isObject())
+    {
+        return made;
+    }
+    card.onlyFields({"id", "name", "kind", "rarity", "cost", "text",
+                     "effects", "usedUp", "kept", "triggers", "perks"},
+                    "a card");
+    made.id = card.id(usableIds, "an earlier card has the same id");
+    made.name = card.text("name").value_or("");
+    const std::optional<rules::CardKind> kind = card.word("kind", CARD_KINDS);
+    made.kind = kind.value_or(made.kind);
+    made.rarity = card.word("rarity", RARITIES).value_or(made.rarity);
+    made.cost = card.number("cost", 0, MOST_NUMBER).value_or(0);
+    const std::optional<std::string> text = card.text("text");
+    made.text = text.value_or("");
+    const bool effectsFine =
+        readEffects(card.list("effects", "a list of effects"), "", true,
+                    cardIds, made.effects, notes);
+    made.usedUp = card.flag("usedUp");
+    made.kept = card.flag("kept");
+
+    // With no kind to go by, its triggers and perks aren't checked, not
+    // even for being there, and nor is whether it may be used up. Then the
+    // text can be compared only when it has neither
+    bool gearFine =
+        card.find("triggers") == nullptr && card.find("perks") == nullptr;
+    if (kind.has_value())
+    {
+        gearFine = checkKind(card, *kind, cardIds, made, notes);
+    }
+
+    // A mistake in the text or anything it's compared with would make them
+    // disagree too, so they're compared only when all are otherwise fine
+    if (text.has_value() && effectsFine && gearFine)
+    {
+        checkText(*text, made.effects, made.triggers, made.perks, notes);
+    }
+    return made;
+}
+
+}
+
+void readCards(const Parsed& file, const std::set<std::string>* cardIds,
+               rules::Catalog& catalog, std::vector<Problem>& problems)
+{
+    std::set<std::string> usableIds;
+    for (std::size_t place = 1; place <= file.value.size(); ++place)
+    {
+        std::vector<std::string> notes;
+        const rules::CardDef card =
+            readCard(file.value[place - 1], usableIds, cardIds, notes);
+        catalog.cards[card.id] = card;
+        addProblems(file, "cards.json", place, notes, problems);
+    }
+}
+
+}

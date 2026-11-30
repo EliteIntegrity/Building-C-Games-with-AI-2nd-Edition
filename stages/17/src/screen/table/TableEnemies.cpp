@@ -1,0 +1,356 @@
+#include <string>    // std::string, for an enemy's lines
+#include "Icons.h"
+#include "Palette.h"
+#include "TableDraw.h"
+#include "screen/EnemyName.h"
+#include "screen/PartText.h"
+
+namespace screen::table
+{
+
+namespace
+{
+
+// The step from one Tiny line of an intention's parts to the next
+constexpr int TINY_ROW = 18;
+
+// What the tab on a new arrival's box says
+constexpr const char* ARRIVED_LABEL = "Arrived";
+
+// The text with a capital at its start, as a name on its own is shown
+std::string capitalized(std::string text)
+{
+    if (!text.empty() && text[0] >= 'a' && text[0] <= 'z')
+    {
+        text[0] = static_cast<char>(text[0] - 'a' + 'A');
+    }
+    return text;
+}
+
+// Whether the enemies on the table now are in two rows of short boxes
+bool compactNow(const Scene& scene)
+{
+    return compactRows(onTable(scene.shown, scene.now).size());
+}
+
+// Where an enemy's statuses start in its panel, at its foot
+int statusTop(const EnemyParts& parts)
+{
+    const int rows = parts.compact ? 1 : 2;
+    return parts.panel.y + parts.panel.height - 4 -
+           rows * (CHIP_HEIGHT + 4);
+}
+
+// The color of a piece of an intention's parts: the first, the move's
+// own, plain, a status's in its color, and anything else in brass
+draw::Color pieceColor(const std::string& piece, bool first)
+{
+    if (first)
+    {
+        return TEXT;
+    }
+    for (const rules::Status status : rules::STATUSES)
+    {
+        if (piece.find(statusWord(status)) != std::string::npos)
+        {
+            return colorOf(status);
+        }
+    }
+    return BRASS;
+}
+
+// The word for a kind of move, as an intention shows it
+const char* kindWord(rules::MoveKind kind)
+{
+    switch (kind)
+    {
+    case rules::MoveKind::Attack:
+        return "Attack";
+    case rules::MoveKind::Guard:
+        return "Guard";
+    case rules::MoveKind::Trick:
+        return "Trick";
+    }
+    return "Move";
+}
+
+// Draws an enemy's health as a bar, with its numbers on it, and its Guard
+// to the right of its name, when it has any
+void drawHealth(draw::Canvas& canvas, const EnemyParts& parts,
+                const ShownEnemy& enemy, int strength)
+{
+    const draw::Box& bar = parts.health;
+    canvas.fillBox(bar, faded(HEALTH_LOST, strength));
+    const int most = enemy.maxHealth > 0 ? enemy.maxHealth : 1;
+    const int left = enemy.health > 0 ? enemy.health : 0;
+    canvas.fillBox({bar.x, bar.y, bar.width * left / most, bar.height},
+                   faded(HEALTH, strength));
+    canvas.drawText(std::to_string(left) + " / " +
+                        std::to_string(enemy.maxHealth),
+                    bar, draw::TextSize::Tiny, draw::Align::Center,
+                    faded(TEXT, strength), draw::Weight::SemiBold);
+    if (enemy.guard > 0)
+    {
+        const draw::Box& name = parts.name;
+        const draw::Box shield = {name.x + name.width - 58, name.y + 2,
+                                  22, 22};
+        drawGuardIcon(canvas, shield);
+        canvas.drawText(std::to_string(enemy.guard),
+                        {shield.x + 26, name.y, 32, name.height},
+                        draw::TextSize::Small, draw::Align::Left,
+                        faded(GUARD, strength), draw::Weight::SemiBold);
+    }
+}
+
+// Draws what the lamp shows of what an enemy will do: its icon, its kind
+// and number, and under them its move's name and parts, in Tiny spans,
+// and how many times an attack lands
+void drawIntention(draw::Canvas& canvas, const Scene& scene,
+                   const EnemyParts& parts, std::size_t place, int strength)
+{
+    const ShownEnemy& enemy = scene.shown.enemies[place];
+    const rules::Intention& intention = enemy.intention;
+    const draw::Box& row = parts.intention;
+    const int size = row.height - 6;
+    const draw::Box iconBox = {row.x, row.y + 3, size, size};
+    const draw::Box words = {row.x + size + 10, row.y,
+                             row.width - size - 10, row.height};
+    const draw::TextSize textSize =
+        parts.compact ? draw::TextSize::Small : draw::TextSize::Medium;
+
+    if (enemy.moved || !intention.acts)
+    {
+        drawIntentionIcon(canvas, iconBox, IntentionIcon::WontAct,
+                          strength);
+        canvas.drawText(enemy.moved ? "Done" : "Won't act", words, textSize,
+                        draw::Align::Left, faded(HIDDEN, strength),
+                        draw::Weight::Light);
+        return;
+    }
+    if (!intention.kind.has_value())
+    {
+        drawIntentionIcon(canvas, iconBox, IntentionIcon::Hidden, strength);
+        canvas.drawText("Hidden", words, textSize, draw::Align::Left,
+                        faded(HIDDEN, strength), draw::Weight::Light);
+        return;
+    }
+    const rules::MoveKind kind = *intention.kind;
+    drawIntentionIcon(canvas, iconBox, iconOf(kind), strength);
+    std::string text = kindWord(kind);
+    if (intention.amount.has_value())
+    {
+        text += " " + std::to_string(*intention.amount);
+    }
+    canvas.drawText(text, words, textSize, draw::Align::Left,
+                    faded(colorOf(kind), strength), draw::Weight::SemiBold);
+
+    // The move's name and parts, packed into Tiny lines of spans
+    const rules::EnemyView seen = {enemy.id, enemy.health, enemy.maxHealth,
+                                   enemy.guard, intention, enemy.statuses};
+    const std::vector<std::string> pieces =
+        intentionParts(seen, scene.view, scene.catalog);
+    std::vector<draw::Span> spans;
+    for (std::size_t piece = 0; piece < pieces.size(); ++piece)
+    {
+        spans.push_back({(piece == 0 ? "" : " ") + pieces[piece],
+                         faded(pieceColor(pieces[piece], piece == 0),
+                               strength)});
+    }
+    int y = parts.partsTop;
+    for (const std::vector<draw::Span>& line :
+         canvas.wrapSpans(spans, parts.width, draw::TextSize::Tiny))
+    {
+        canvas.drawSpans(line, {parts.left, y, parts.width, TINY_ROW},
+                         draw::TextSize::Tiny, draw::Align::Left);
+        y += TINY_ROW;
+    }
+    if (intention.hits.has_value() && *intention.hits > 1)
+    {
+        const std::string hits =
+            *intention.hits == 2
+                ? "hits twice"
+                : "hits " + std::to_string(*intention.hits) + " times";
+        canvas.drawText(hits, {parts.left, y, parts.width, TINY_ROW},
+                        draw::TextSize::Tiny, draw::Align::Left,
+                        faded(DAMAGE, strength), draw::Weight::SemiBold);
+    }
+}
+
+// Draws the tab on the top edge of a new arrival's panel
+void drawArrivedTab(draw::Canvas& canvas, const draw::Box& panel)
+{
+    const int width = canvas.lineWidth(ARRIVED_LABEL, draw::TextSize::Tiny,
+                                       draw::Weight::SemiBold) +
+                      12;
+    const draw::Box tab = {panel.x + panel.width - width - 8, panel.y - 12,
+                           width, 22};
+    canvas.fillBox(tab, LEATHER_LIFTED);
+    canvas.outlineBox(tab, BRASS, 1);
+    canvas.drawText(ARRIVED_LABEL, tab, draw::TextSize::Tiny,
+                    draw::Align::Center, TEXT, draw::Weight::SemiBold);
+}
+
+}
+
+EnemyParts enemyPartsNow(const Scene& scene, std::size_t place)
+{
+    const draw::Point offset = enemyOffset(scene, place);
+    const draw::Box box = moved(enemyBox(scene.shown, place, scene.now),
+                                offset.x, offset.y);
+    return enemyParts(box, compactNow(scene));
+}
+
+draw::Point enemyOffset(const Scene& scene, std::size_t place)
+{
+    draw::Point offset;
+    for (const Beat& beat : scene.beats)
+    {
+        const int p = progressOf(beat, scene.now);
+        if (p < 0 || beat.event.who != static_cast<int>(place))
+        {
+            continue;
+        }
+        const Ms since = scene.now - beat.start;
+        switch (beat.event.kind)
+        {
+        case rules::EventKind::Damaged:
+            if (since < SHAKE && beat.event.amount + beat.event.blocked > 0)
+            {
+                const int left = static_cast<int>(SHAKE - since);
+                const int side = (since / 45) % 2 == 0 ? 1 : -1;
+                offset.x +=
+                    side * SHAKE_DISTANCE * left / static_cast<int>(SHAKE);
+            }
+            break;
+        case rules::EventKind::EnemyMoved:
+            offset.y += LUNGE * (p < 500 ? p : 1000 - p) * 2 / 1000;
+            break;
+        case rules::EventKind::Arrived:
+            offset.y -= ARRIVE_DROP * (1000 - p) / 1000;
+            break;
+        default:
+            break;
+        }
+    }
+    return offset;
+}
+
+int enemyStrength(const Scene& scene, std::size_t place)
+{
+    int strength = 1000;
+    for (const Beat& beat : scene.beats)
+    {
+        const int p = progressOf(beat, scene.now);
+        if (p < 0 || beat.event.who != static_cast<int>(place))
+        {
+            continue;
+        }
+        if (beat.event.kind == rules::EventKind::Arrived)
+        {
+            strength = p;
+        }
+        else if (beat.event.kind == rules::EventKind::Died)
+        {
+            strength = 1000 - p;
+        }
+    }
+    const ShownEnemy& enemy = scene.shown.enemies[place];
+    if (!alive(enemy) && strength == 1000)
+    {
+        strength = 0;   // fallen, once its beat is done
+    }
+    return strength;
+}
+
+void drawFigures(draw::Canvas& canvas, const Scene& scene)
+{
+    for (const std::size_t place : onTable(scene.shown, scene.now))
+    {
+        const EnemyParts parts = enemyPartsNow(scene, place);
+        draw::Box figure = parts.figure;
+
+        // A falling enemy sinks into the floor
+        const int strength = enemyStrength(scene, place);
+        if (!alive(scene.shown.enemies[place]))
+        {
+            const int height = figure.height * strength / 1000;
+            figure.y += figure.height - height;
+            figure.height = height;
+        }
+        if (figure.height > 0)
+        {
+            canvas.drawPicture("enemies/" + scene.shown.enemies[place].id,
+                               figure);
+        }
+    }
+}
+
+void drawEnemyPanels(draw::Canvas& canvas, const Scene& scene)
+{
+    for (const std::size_t place : onTable(scene.shown, scene.now))
+    {
+        const ShownEnemy& enemy = scene.shown.enemies[place];
+        const EnemyParts parts = enemyPartsNow(scene, place);
+        const int strength = enemyStrength(scene, place);
+        const bool target =
+            place < scene.targets.size() && scene.targets[place];
+        canvas.fillBox(parts.panel, faded(PANEL, strength));
+        canvas.outlineBox(parts.panel,
+                          faded(target ? BRASS : PANEL_EDGE, strength),
+                          target ? 3 : 1);
+        if (enemy.arrived && alive(enemy) && strength == 1000)
+        {
+            drawArrivedTab(canvas, parts.panel);
+        }
+        canvas.drawText(
+            capitalized(enemyName(scene.view, static_cast<int>(place),
+                                  scene.catalog)),
+            parts.name, draw::TextSize::Small, draw::Align::Left,
+            faded(TEXT, strength), draw::Weight::SemiBold);
+        drawHealth(canvas, parts, enemy, strength);
+        if (!scene.shown.over && alive(enemy))
+        {
+            drawIntention(canvas, scene, parts, place, strength);
+        }
+        for (const Chip& chip :
+             statusChips(enemy.statuses, {parts.left, statusTop(parts)},
+                         parts.width))
+        {
+            drawStatusChip(canvas, chip.box, chip.status,
+                           enemy.statuses[chip.status]);
+        }
+    }
+}
+
+std::vector<Tip> enemyTips(const Scene& scene)
+{
+    std::vector<Tip> tips;
+    for (const std::size_t place : onTable(scene.shown, scene.now))
+    {
+        const ShownEnemy& enemy = scene.shown.enemies[place];
+        if (!alive(enemy))
+        {
+            continue;
+        }
+        const EnemyParts parts = enemyPartsNow(scene, place);
+        const int at = static_cast<int>(place);
+        if (!scene.shown.over)
+        {
+            const draw::Box area = {parts.intention.x, parts.intention.y,
+                                    parts.intention.width,
+                                    statusTop(parts) - parts.intention.y};
+            tips.push_back({Tip::Kind::Intention, at, rules::Status::Might,
+                            area, parts.panel});
+        }
+        for (const Chip& chip :
+             statusChips(enemy.statuses, {parts.left, statusTop(parts)},
+                         parts.width))
+        {
+            tips.push_back({Tip::Kind::Status, at, chip.status, chip.box,
+                            parts.panel});
+        }
+    }
+    return tips;
+}
+
+}

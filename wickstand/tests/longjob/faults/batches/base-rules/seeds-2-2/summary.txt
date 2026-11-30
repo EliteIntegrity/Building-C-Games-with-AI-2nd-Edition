@@ -1,0 +1,7 @@
+# 1 runs from seed 2, played by bot, leaning toward no upgrade, by version 0.5.0
+seed 2: fell at 4:05 (29411 steps), level 7, hurt most by elder crawlers, 55% of 60, took nothing
+# 1 runs: won 0, fell 1, still going 0, crashed 0
+# 1 runs: won 0, fell 1, still going 0, crashed 0
+# lasted 6:00 on average
+# hurt by pale crawlers 80%, elder crawlers 20%, drip bats 0%, 90 a run
+# level 9.0 on average

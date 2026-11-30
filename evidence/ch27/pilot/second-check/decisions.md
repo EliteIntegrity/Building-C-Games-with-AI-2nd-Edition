@@ -1,0 +1,3 @@
+# The Lead's Decision on a Second Check, Chapter 27
+
+28 November 2026. The routine runs the first build's own tests for each chapter as a second check. The first build's Chapter 27, in `C:\LCPPBBG\WITH AI\contracts\ch27`, has no tests: only its rules, in `docs/BALANCE.md` with the bot's, the data's and the design's documents, and two headers, `Tuning.h` and `Record.h`. So there's nothing to run, and no second check for this chapter. The two games' balance rules were compared where it matters by the contract writer and the balance rounds, which took the first build's ideas: judging a card by always and never taking it, the targets, and trying each change on a copy.

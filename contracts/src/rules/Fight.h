@@ -1,0 +1,180 @@
+#pragma once
+#include <cstdint>   // std::uint32_t and std::uint64_t, for the seed and hash
+#include <string>    // std::string, for ids and describe()
+#include <vector>    // std::vector, for the piles, enemies and events
+#include "Card.h"
+#include "Catalog.h"
+#include "Choice.h"
+#include "Event.h"
+#include "Record.h"
+#include "Rng.h"
+
+namespace rules
+{
+
+// The fight's fixed numbers
+constexpr int STAMINA_PER_TURN = 3;
+constexpr int HAND_SIZE = 5;       // the cards drawn at the start of a turn
+constexpr int MAX_LIGHT = 10;
+constexpr int BRIGHT_LIGHT = 4;    // this much Light or more is Bright
+
+// How much of the enemies' intentions the player can see
+enum class Visibility
+{
+    Bright,   // everything: Light 4 to 10
+    Dim,      // only the kind of each move: Light 1 to 3
+    Dark,     // nothing: Light 0
+};
+
+// What the hero brings into a fight, and what it's against
+struct FightSetup
+{
+    std::vector<std::string> deck;      // card ids
+    std::vector<std::string> enemies;   // enemy ids, from left to right
+    int health = 50;
+    int maxHealth = 50;
+    int light = 6;
+    std::uint32_t seed = 0;
+    bool shuffleDeck = true;   // false keeps the deck's order, for tests
+};
+
+// An enemy in a fight
+struct Enemy
+{
+    std::string id;
+    int health = 0;
+    int maxHealth = 0;
+    int guard = 0;
+    int nextMove = 0;   // its place in its pattern
+};
+
+// Everything about a fight that can change. The screen reads it, and
+// describe() writes all of it out
+struct FightState
+{
+    int health = 0;
+    int maxHealth = 0;
+    int guard = 0;
+    int stamina = 0;
+    int light = 0;
+    int turn = 0;
+    bool over = false;
+    bool won = false;
+    std::vector<Card> drawPile;   // the first card is the next one drawn
+    std::vector<Card> hand;
+    std::vector<Card> discardPile;
+    std::vector<Enemy> enemies;
+};
+
+// What the player can see of an enemy's next move. In the Dim, amount and
+// times are 0, and in the Dark only seen means anything
+struct Intention
+{
+    Visibility seen = Visibility::Bright;
+    MoveKind kind = MoveKind::Attack;
+    int amount = 0;   // the damage of each hit, or the Guard it gains
+    int times = 0;
+};
+
+// What the player can see of an enemy
+struct EnemyView
+{
+    std::string id;
+    int health = 0;
+    int maxHealth = 0;
+    int guard = 0;
+    Intention intention;   // only as much as the Light allows
+};
+
+// Everything the player can see of a fight, and nothing more. The screen
+// and the bot see a fight only through this, so neither can learn the draw
+// pile's order or what the lamp hides, even by mistake
+struct FightView
+{
+    int health = 0;
+    int maxHealth = 0;
+    int guard = 0;
+    int stamina = 0;
+    int light = 0;
+    int turn = 0;
+    bool over = false;
+    bool won = false;
+    Visibility visibility = Visibility::Bright;
+    std::vector<Card> hand;
+    std::vector<Card> drawPile;      // sorted by id, then number
+    std::vector<Card> discardPile;
+    std::vector<EnemyView> enemies;
+};
+
+// One fight, from the first hand to a win or a loss
+class Fight
+{
+public:
+    // Starts the fight: shuffles the deck, unless the setup says not to,
+    // and starts the first turn. The catalog must outlive the fight, and
+    // the setup must only name what the catalog has
+    Fight(const Catalog& catalog, const FightSetup& setup);
+
+    // A temporary catalog would be gone before the fight is, so the
+    // compiler refuses one
+    Fight(Catalog&& catalog, const FightSetup& setup) = delete;
+
+    // Whether a choice is allowed now
+    bool canApply(const Choice& choice) const;
+
+    // The one door in: makes a choice. Returns false, and changes nothing,
+    // if the choice isn't allowed
+    bool apply(const Choice& choice);
+
+    // Everything that can change. The tests read it; the screen and the
+    // bot read view() instead
+    const FightState& state() const;
+
+    // Everything the player can see now, and nothing more
+    FightView view() const;
+
+    // How much of the enemies' intentions the player can see now
+    Visibility visibility() const;
+
+    // What the player can see of an enemy's next move. The screen and the
+    // bot both ask this, so neither sees more than the player does
+    Intention seenIntention(int enemy) const;
+
+    // Everything that's happened, in order
+    const std::vector<Event>& events() const;
+
+    // Every choice that was allowed, in order
+    const std::vector<Choice>& choices() const;
+
+    // The seed the fight started with
+    std::uint32_t seed() const;
+
+    // A text dump of the whole fight, including how many random numbers
+    // each stream has used, for finding where two computers disagree
+    std::string describe() const;
+
+    // A 64-bit hash of describe()'s text
+    std::uint64_t hash() const;
+
+private:
+    // Yours to add to: your implementation may add private members, but
+    // the public part above is the contract, and doesn't change
+    const Catalog* catalog_ = nullptr;
+    std::uint32_t seed_ = 0;
+    Rng shuffles_;   // the Shuffles stream
+    Rng chances_;    // the Fights stream
+    FightState state_;
+    std::vector<Event> events_;
+    std::vector<Choice> choices_;
+};
+
+// Empty if the setup only names cards and enemies the catalog has, and
+// has at least one enemy. Otherwise, what's wrong
+std::string checkSetup(const Catalog& catalog, const FightSetup& setup);
+
+// Makes each of a record's choices, in order. Returns false if the record
+// comes from another version of the rules or a different seed, or if one
+// of its choices is refused
+bool replay(Fight& fight, const Record& record);
+
+}

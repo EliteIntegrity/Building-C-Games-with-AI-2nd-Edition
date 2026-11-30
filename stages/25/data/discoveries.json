@@ -1,0 +1,160 @@
+[
+  {
+    "id": "old_camp",
+    "name": "The Old Camp",
+    "text": "Cold ashes ring a dented stove, and a canvas pack sits against the wall, its straps still buckled. Chalked beside it, in a steady hand: \"Camp 3. All well. Going on at first light.\"",
+    "options": [
+      {
+        "text": "Search the pack",
+        "outcomes": [
+          {"do": "gain_find"}
+        ]
+      },
+      {
+        "text": "Take the 40 silver from the tin",
+        "outcomes": [
+          {"do": "gain_silver", "amount": 40}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "narrow_squeeze",
+    "name": "The Narrow Squeeze",
+    "text": "The passage pinches to a slot no wider than a man's chest. The rock is worn smooth where others forced their way through, and a torn sleeve hangs from a spur of stone. Below it runs a crawl too low for a full pack.",
+    "options": [
+      {
+        "text": "Squeeze through, and lose 6 health",
+        "outcomes": [
+          {"do": "lose_health", "amount": 6}
+        ]
+      },
+      {
+        "text": "Lighten your pack, and leave a card behind",
+        "outcomes": [
+          {"do": "leave_card"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "still_water",
+    "name": "Still Water",
+    "text": "A pool lies so still that it holds your lamp's flame like a second wick. Someone laid their tools along its stone lip, cleaned and set in a row, as if they meant to come back for them.",
+    "options": [
+      {
+        "text": "Mend a card in the clear water",
+        "outcomes": [
+          {"do": "mend_card"}
+        ]
+      },
+      {
+        "text": "Drink, and heal 8",
+        "outcomes": [
+          {"do": "heal", "amount": 8}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "journal_page",
+    "name": "A Journal Page",
+    "text": "A page from the first expedition's journal is wedged under a stone, its ink run by the damp. \"The lamps burn low here, and the men talk of turning back. I have drawn what we found, in case we do not.\" Three sketches follow.",
+    "options": [
+      {
+        "text": "Study the 3 sketches, and take one",
+        "outcomes": [
+          {"do": "pick_card", "amount": 3}
+        ]
+      },
+      {
+        "text": "Leave the page where it lies"
+      }
+    ]
+  },
+  {
+    "id": "hanging_lamp",
+    "name": "The Hanging Lamp",
+    "text": "A brass lamp hangs from an iron spike, still lit, though no one has passed this way in years. Its oil is clean and its wick freshly trimmed. Scratched into the rock beneath it: \"Leave it burning for the next ones.\"",
+    "options": [
+      {
+        "text": "Pour its oil into yours, and trim the lamp",
+        "outcomes": [
+          {"do": "trim_lamp", "amount": 1}
+        ]
+      },
+      {
+        "text": "Take the flask of oil beside it",
+        "outcomes": [
+          {"do": "add_card", "card": "lamp_oil"}
+        ]
+      },
+      {
+        "text": "Leave it burning, as they asked"
+      }
+    ]
+  },
+  {
+    "id": "tool_roll",
+    "name": "A Roll of Tools",
+    "text": "A leather roll lies on a ledge, tied with a bootlace and dry inside. Every tool in it is cleaned and oiled, and each slot has a name inked above it. Two names have been crossed out.",
+    "options": [
+      {
+        "text": "Take the hammer",
+        "outcomes": [
+          {"do": "add_card", "card": "heavy_hammer"}
+        ]
+      },
+      {
+        "text": "Take the chisel",
+        "outcomes": [
+          {"do": "add_card", "card": "chisel_strike"}
+        ]
+      },
+      {
+        "text": "Tie it up again, and leave it for its owners"
+      }
+    ]
+  },
+  {
+    "id": "the_sump",
+    "name": "The Sump",
+    "text": "The passage ends in black water. Something glints on the bottom, an arm's length further down than you can see. A rope is tied off at the edge, its other end lost in the water. It doesn't move when you pull it.",
+    "options": [
+      {
+        "text": "Dive for it, and lose 7 health in the cold",
+        "outcomes": [
+          {"do": "lose_health", "amount": 7},
+          {"do": "gain_find"}
+        ]
+      },
+      {
+        "text": "Leave it to the water"
+      }
+    ]
+  },
+  {
+    "id": "coin_ledge",
+    "name": "The Coin Ledge",
+    "text": "Coins are laid out along a ledge in neat rows, every one of them heads up, before a face someone carved into the rock. The oldest are green with age. A few are this year's.",
+    "options": [
+      {
+        "text": "Leave 20 silver with theirs, and rest a while to heal 12",
+        "outcomes": [
+          {"do": "pay_silver", "amount": 20},
+          {"do": "heal", "amount": 12}
+        ]
+      },
+      {
+        "text": "Pocket 35 silver, and lose 5 health on the way out",
+        "outcomes": [
+          {"do": "gain_silver", "amount": 35},
+          {"do": "lose_health", "amount": 5}
+        ]
+      },
+      {
+        "text": "Leave the ledge as it is"
+      }
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+#pragma once
+#include "Card.h"
+#include "Effect.h"   // Pile, for where an added card went
+#include "Status.h"
+
+namespace rules
+{
+
+// Who an event is about, when it isn't an enemy. The enemies are numbered
+// from 0, from left to right
+constexpr int HERO = -1;
+
+// The things that can happen in a fight. Each chapter adds more, at the end,
+// so the earlier ones keep their numbers. StaminaChanged, LightChanged,
+// GuardGained, GuardLost, DrawPileRefilled, Shuffled, Healed and
+// StatusChanged are never for 0
+enum class EventKind
+{
+    FightStarted,
+    TurnStarted,      // amount: the turn's number
+    TurnEnded,
+    Drew,             // card: the card drawn into the hand
+    Played,           // card; who: the enemy it was played at, or HERO
+    Discarded,        // card: the card put on the discard pile
+    DrawPileRefilled, // amount: how many cards came from the discard pile
+    Shuffled,         // amount: how many cards the draw pile holds, which
+                      // are now in a new order
+    StaminaChanged,   // amount: the change, such as -1 or 3
+    LightChanged,     // amount: the change, such as -1 or 3
+    GuardGained,      // who; amount: how much
+    GuardLost,        // who; amount: how much ran out as their turn started
+    Damaged,          // who; amount: the health lost; blocked: Guard lost.
+                      // A hit, or a Bleed, whose blocked is always 0
+    Died,             // who: the enemy. The hero has none: that's FightLost
+    EnemyMoved,       // who: the enemy; amount: the move's place in its
+                      // definition's moves, from 0
+    FightWon,
+    FightLost,
+
+    // From Chapter 11
+    UsedUp,           // card: the card put on the used-up pile, once played
+    PutInPlay,        // card: the Gear card put in play, once played
+    CardAdded,        // card: the new card; pile: where it went
+    Healed,           // who; amount: the health gained
+    StatusChanged,    // who; status; amount: the change, such as 3 or -1
+    FindWoke,         // amount: the place in the hero's finds, from 0, of
+                      // the find whose trigger acts
+    FindBroke,        // amount: the place in the hero's finds of the find
+                      // that breaks
+};
+
+// One thing that happened
+struct Event
+{
+    EventKind kind = EventKind::FightStarted;
+    int who = HERO;
+    int amount = 0;
+    int blocked = 0;                 // for Damaged: how much of the hit Guard
+                                     // stopped
+    Card card;                       // for Drew, Played, Discarded, UsedUp,
+                                     // PutInPlay and CardAdded: which card
+    Status status = Status::Might;   // for StatusChanged: which status
+    Pile pile = Pile::Hand;          // for CardAdded: where the card went
+};
+
+}

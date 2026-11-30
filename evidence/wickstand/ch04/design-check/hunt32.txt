@@ -1,0 +1,55 @@
+﻿== hunting, random upgrades, 32 runs ==
+won 20; lasted 8.86 min on average (4.94 to 10.00)
+level 13.6, sparks 526 on average
+damage taken: bats 64%, crawlers 27%, elders 8% (175 in all a run)
+bat hits while approaching 0%, hovering 0%, swooping 70%, wheeling 30%
+bats made 202, killed 197 (98%); most alive at once 18
+minute:             1     2     3     4     5     6     7     8     9
+runs there:        32    32    32    32    30    28    27    23    21
+bats alive:         0     1     2     5     8     5     4     2     1
+crawlers alive:     6    17    46    91   160   206   250   282   287
+
+== hunting, Quick Hands first, 32 runs ==
+won 12; lasted 7.91 min on average (4.58 to 10.00)
+level 13.4, sparks 500 on average
+damage taken: bats 61%, crawlers 31%, elders 8% (144 in all a run)
+bat hits while approaching 0%, hovering 0%, swooping 75%, wheeling 25%
+bats made 186, killed 174 (94%); most alive at once 21
+minute:             1     2     3     4     5     6     7     8     9
+runs there:        32    32    32    32    28    24    20    17    13
+bats alive:         0     1     2     5     7     7     6     4     2
+crawlers alive:     5    13    43    84   157   212   250   278   298
+
+== hunting, Wide Swing, then Heavy Pick, first, 32 runs ==
+won 7; lasted 7.57 min on average (4.53 to 10.00)
+level 11.3, sparks 324 on average
+damage taken: bats 56%, crawlers 37%, elders 7% (112 in all a run)
+bat hits while approaching 0%, hovering 1%, swooping 66%, wheeling 33%
+bats made 138, killed 129 (94%); most alive at once 18
+minute:             1     2     3     4     5     6     7     8     9
+runs there:        32    32    32    32    27    22    20    16    11
+bats alive:         0     1     2     7    12     4     2     1     2
+crawlers alive:     6    23    66   132   228   267   287   297   298
+
+== hunting, Wide Swing first, 32 runs ==
+won 12; lasted 8.27 min on average (4.57 to 10.00)
+level 12.9, sparks 445 on average
+damage taken: bats 58%, crawlers 32%, elders 10% (145 in all a run)
+bat hits while approaching 0%, hovering 0%, swooping 69%, wheeling 31%
+bats made 178, killed 168 (94%); most alive at once 21
+minute:             1     2     3     4     5     6     7     8     9
+runs there:        32    32    32    32    29    26    21    20    18
+bats alive:         0     1     2     6     9     5     5     3     1
+crawlers alive:     6    17    51    98   181   240   269   294   299
+
+== hunting, Heavy Pick first, 32 runs ==
+won 6; lasted 7.46 min on average (4.44 to 10.00)
+level 12.2, sparks 399 on average
+damage taken: bats 58%, crawlers 35%, elders 6% (133 in all a run)
+bat hits while approaching 0%, hovering 1%, swooping 69%, wheeling 30%
+bats made 162, killed 149 (92%); most alive at once 21
+minute:             1     2     3     4     5     6     7     8     9
+runs there:        32    32    32    32    30    22    18    14     9
+bats alive:         0     1     2     7    13     7     4     1     1
+crawlers alive:     6    20    59   118   199   240   272   299   299
+

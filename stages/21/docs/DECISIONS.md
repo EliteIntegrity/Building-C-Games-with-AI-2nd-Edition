@@ -1,0 +1,237 @@
+# Wickdown: The Decisions
+
+Each decision about how the game is built, with the date it was made and the reason for it. The map these decisions shape is in `docs/ARCHITECTURE.md`.
+
+## 2026-11-10: Start again from main
+
+The real game starts again from `main`. The prototype stays on the `prototype` branch, to be looked at, not built on.
+
+**Why:** the prototype proved the fight is fun, but its code was written to find that out, not to last.
+
+## 2026-11-10: A rules library at the center
+
+The game is built as `docs/ARCHITECTURE.md` describes. The rules are plain C++ that knows nothing about SDL, files or the clock. Everything else uses them by sending Choices and getting back Events and the View, and one Choice is resolved completely in one call.
+
+**Why:** in the prototype, the screen worked out what had happened by comparing before and after, ran the enemies' turn one enemy at a time, and had to remember what the lamp hides. Keeping the rules apart lets the tests, the bot and the runner use them without a window, and it makes the design's one kind of record work.
+
+## 2026-11-10: Our own random numbers
+
+The rules use our own small random number generator and shuffle, with one stream for each of the design's five, each made from the run's seed and the place where it's used.
+
+**Why:** the standard library's shuffle and number distributions give different results in Visual C++ and in the browser, which would break replays. In the prototype, one generator also served both the fights and the card offers.
+
+## 2026-11-10: The View
+
+The screens and the bot see a fight only through the View, and what the lamp hides isn't in it at all. The tests may read the whole state.
+
+**Why:** the design says the bot sees only what you see. In the prototype, the screen had to remember to hide intentions, and the screenshot script's player read them in the Dark. The tests check the rules themselves, including what the lamp hides.
+
+## 2026-11-10: The screen and the bot may read the catalog
+
+The catalog is every card, enemy, find and discovery, as `content` loaded them. The screen and the bot may read it. The View carries ids, and anything printed on a card or known about an enemy comes from the catalog. What's off limits is the fight beyond its View. This replaces the View carrying names, costs and texts, as first written.
+
+**Why:** a card's name, cost and text are printed on it, so they're no secret.
+
+## 2026-11-10: Small Events
+
+Each Event says what changed and by how much, and the screen reads the View once a Choice is done. Events don't carry a copy of the View, as first proposed.
+
+**Why:** what changed and by how much is enough to animate, and it keeps Events small.
+
+## 2026-11-10: Content in data files
+
+Cards, enemies, finds and discoveries go in JSON files in `data/`, which `content` loads and checks, rather than in C++ tables, as first proposed.
+
+**Why:** the balance runs can change numbers without a rebuild, and an AI writing content fails a clear check rather than breaking the build.
+
+## 2026-11-10: Cards keep their own text
+
+Each card's text is written in its data file, and a check makes sure the numbers in the text match the card's effects. The text isn't made from the effects, as first proposed.
+
+**Why:** a card's words can be written to read well, and the check stops them drifting from what the card does.
+
+## 2026-11-10: nlohmann/json reads the data files
+
+The owner adds nlohmann/json when the data files arrive in Chapter 8.
+
+**Why:** it's one header.
+
+## 2026-11-10: doctest for the tests
+
+The tests use doctest, in `third_party/doctest`, rather than a home-made harness, as first proposed.
+
+**Why:** the contracts are already written with it.
+
+## 2026-11-10: SDL_ttf for text
+
+The card table draws its text with SDL_ttf, from Chapter 17. Until then, the dev screen can use SDL's built-in debug text. Pictures need no new library, because SDL 3.4 loads PNG files.
+
+**Why:** the prototype's line font has capitals only, and card text and discoveries need a real font.
+
+## 2026-11-10: Four additions to the fixed lists
+
+The design's fixed lists gain a heal effect, an effect that calls enemies into the fight, a fixed list of perks, and a fixed list of outcomes for places. Their wording, drafted on this date, is in "Rules for the Rules" in `docs/DESIGN.md`.
+
+**Why:** the design's own examples need them. The Water Flask heals; the Swarm Mother calls Drip Bats; Night Eyes, Canary Cage, Brass Compass and Lucky Carabiner change a rule rather than act at a moment; and camps, traders, caches and discoveries need a fixed set of things they can do.
+
+## 2026-11-10: One tuning table
+
+Every number the design doesn't give goes in one tuning table, `data/tuning.json`, with placeholders until Chapter 27's balance runs. The caver starts with 50 health.
+
+**Why:** the numbers are in one place, and being in `data/`, the balance runs can change them without a rebuild. 50 health is the prototype's number.
+
+## 2026-11-10: Names
+
+The parts are `rules`, `content`, `screen`, `sound` and `platform`, each with its own namespace. The drawing layer lives inside the screen part, as `screen/draw`, in the namespace `screen::draw`. The bot is its own small library, `bot`. The programs are `game`, `tests` and `runner`, which replays records and runs the bot and the balance batches.
+
+**Why:** short names that match the folders and namespaces show which part any piece of code belongs to. Only the screen draws, so the drawing lives inside it.
+
+## 2026-11-10: Shared headers and contracts
+
+The shared headers listed in `docs/ARCHITECTURE.md` change only with the owner's OK, and no one edits a contract to make it pass.
+
+**Why:** the shared headers are where the parts meet, so a change there reaches every part. The contracts are the design's rules written as tests, so changing one changes the game.
+
+## 2026-11-10: Code style
+
+Braces go on their own lines. Types are PascalCase, functions and variables are camelCase, and private members end with an underscore. Files stay under 500 lines. The style is in `AGENTS.md`, with the other standing orders.
+
+**Why:** with one style, code from every instance reads alike, and files that small let an AI instance read a whole file before it changes one.
+
+## 2026-11-10: The game program may use SDL directly, for now
+
+Until the screen part arrives in Chapter 14, the game program draws each fight itself, in SDL's own debug text, so the include check lets it include SDL.
+
+**Why:** every chapter should have something to play, and there's no screen part yet to draw it. When the screen part arrives, the game program goes back to only wiring the parts together.
+
+## 2026-11-19: A save says how its fight began, before its record
+
+Each fight the game saves starts with three lines that say how it began, its foe, its deck and its finds, and then holds its record, just as `Record::toText()` writes it. The runner begins the fight as those lines say. A record on its own, such as the golden record, still replays, with the starting deck and no find. The lines stay before the record until Chapter 16's record holds how the run began.
+
+**Why:** since Chapter 11, a fight can begin with either deck and with a find, and the runner must still replay every save. Keeping the lines outside the record leaves the shared `Record.h`, and the contracts that test its text, as they are.
+
+## 2026-11-19: One of every card follows cards.json
+
+The deck the game offers as one of every card is every card in `data/cards.json`, once each, in the order of their ids, and a save names it as `deck every_card` rather than listing its cards. So adding a card, as Chapter 18 will, changes what an old save with that deck replays. It stays so until the data's fingerprint joins the record.
+
+**Why:** a retuned card already changes what an old save replays, and the fingerprint is what will make such a save say so. Until it joins the record, naming the deck keeps a save short and readable.
+
+## 2026-11-19: Gear has a trigger or a perk
+
+A gear card must have at least one trigger or perk, and `content` refuses one with neither, in the words `docs/DATA.md` gives. The rule was adopted from the first build's tests, in `tests/book`, after the second check found that ours loaded such a card and theirs refused it.
+
+**Why:** a gear card stays in play for the rest of the fight, so one with nothing to do while it's there is a mistake in the data, and Chapter 18's content will want that caught.
+
+## 2026-11-19: The most enemies alive at once is a constant, for now
+
+`MOST_ENEMIES`, the most enemies that can be alive in a fight at once, is a constant in the vocabulary, in `src/rules/Effect.h`, and it's 5. It isn't in `tuning.json`, where `docs/ARCHITECTURE.md` lists the most enemies a fight can hold. It may move to the tuning when the run's numbers do.
+
+**Why:** Chapter 12's contract names it as a constant, and `content` checks a `summon` effect's amount against it, as it checks the Light's effects against `MAX_LIGHT`. The tuning table holds only the starting health and deck so far, and the limit can join it with the run's numbers.
+
+## 2026-11-19: An intention shows how many times an attack lands
+
+Where the lamp shows an attack's number, the intention also shows how many times that hit lands, which is the times of the Damage effect the number comes from. It's `hits` in the `Intention` in `src/rules/View.h`, 1 for an attack that lands once, and the screen says it under the number, as in "hits twice". So the Tunnel Worm's Lash shows its 6, landing twice.
+
+**Why:** the number is what one hit deals, so Lash, which deals 6 twice, looked like half a Crush, though both deal 12, and a player who braced for the 6 took the second hit. Playing the Worm with the starting deck in Chapter 12 found it.
+
+## 2026-11-19: Below half health goes by half rounded down
+
+An enemy's `health_below_half` rule holds when its health is less than half its most health, rounded down, so at 12 of 25 it doesn't, and at 11 it does. It held when twice its health was less than its most, which counted 12 of 25 as below half. The rule was adopted from the first build's tests, in `tests/book`, after the second check found that ours and theirs planned different moves for an enemy at 12 of 25.
+
+**Why:** the design rounds every half down, as Bleed's halving does, so below half should go by the same half. Every enemy in the data with the rule has an even most health, so no fight in the game changes.
+
+## 2026-11-19: A chance has at least two picks, weighted 1 to 99
+
+A chance in `enemies.json` has at least two picks, each with a weight from 1 to 99, and `content` refuses one with fewer, or with a weight above 99, in the words `docs/DATA.md` gives. It allowed a single pick, and weights up to 999. The rule was adopted from the first build's tests, in `tests/book`, after the second check found that ours loaded such chances and theirs refused them.
+
+**Why:** a chance with one pick always makes the same move, which is that move written the long way round, so it's a mistake in the data, as Gear with nothing to do is. A chance's weights only compare its picks with each other, and 1 to 99 says that as well as 999 does.
+
+## 2026-11-19: The dev screen saves the record so far, and the runner's events command replays it
+
+The dev screen's Save button saves the fight as the game saves a finished one, saying how it began, in a file named after its foe, its seed and how many choices it holds, such as `crawler-7-dev-12.txt`. `runner replay` still prints a hash only for a fight that's over, and `runner events` replays any save as far as its choices go and prints every event, with each hit's and Guard's parts, and then how the fight stands.
+
+**Why:** the record so far is usually of a fight still going, and a hash of that would prove nothing, as the runner check says. A bug found on the dev screen needs its events to be seen, and the choice count in the name keeps two saves of the same fight apart.
+
+## 2026-11-19: An intention names its move where the lamp shows it in full
+
+An intention carries the id of the move its enemy has planned, `move` in the `Intention` in `src/rules/View.h`, where the lamp shows the move in full: in the Bright, and in the Dim with SeeIntentionsInDim, where its number shows, a Trick's too, though it has no number. Elsewhere it's empty, as the number is. Under the number, the enemy's box shows the move's name, from the catalog, and the number's parts, as in "Swoop 3 + Might 2".
+
+**Why:** the design's example names the move, and the screen shouldn't guess which move is planned, which the View didn't say. The name would give the move away, so it's hidden where the number is. The Canary Cage shows intentions in full in the Dim, so it shows the move there too.
+
+## 2026-11-20: One canvas that every screen draws through
+
+From Chapter 15, every screen draws through one drawing layer, `screen::draw::Canvas` in `src/screen/draw/Canvas.h`, and never with SDL itself. It's a shared header, held to its hash as the rules' ones are, and the tests may include it, since it holds nothing from the rules or SDL. The game hands a screen the real canvas, which draws in the window with SDL and SDL_ttf, and a test hands it the recording canvas in `tests/contracts/RecordingCanvas.h`, which records each call as it was made. Each canvas measures and wraps text itself, by the rules `Canvas.h` states, and the checks in `tests/contracts/TextCheck.h` hold any canvas to them, with its own widths. Text with SDL_ttf arrives with the canvas, in Chapter 15, rather than with the card table in Chapter 17, as first written.
+
+**Why:** from Chapter 16, three builders work at once, each in a working copy of its own, and two of them draw on the screen, so they need one drawing layer, frozen, before they start, or each would write its own. A screen that draws only through an interface can be tested without a window.
+
+## 2026-11-20: The canvas works in whole game units, with five sizes of one font
+
+A box and a point on the canvas are in whole game units. Text is Roboto Mono, in Light or SemiBold, at five sizes, Tiny, Small, Medium, Large and Huge, which are fonts of 15, 20, 25, 35 and 50 units. A picture is named by the path of its file among the game's pictures, without `.png`, as in `enemies/pale_crawler`. The recording canvas measures every character as 3/5 of its font's size wide, and a line as 4/3 of it tall, rounded down.
+
+**Why:** whole numbers let a test compare what was drawn exactly. A few fixed sizes keep two builders' screens alike, and let the real canvas open each font once. Every character of Roboto Mono, in both weights, is 1229/2048 of its size wide, with no kerning, and a line is 2701/2048 of it tall, so the recording canvas measures text as the real one will, near enough that a screen laid out in a test is laid out the same in the game.
+
+## 2026-11-20: The screen part's folders keep two builders apart
+
+The screen part has a folder for each set of screens, with a namespace of its own: `src/screen/debug`, `screen::debug`, for the game's debug screens; `src/screen/run`, `screen::run`, for the run's screens; and `src/screen/table`, `screen::table`, for the card table. Each folder lists its own files in its own `CMakeLists.txt`, with `target_sources()`, and so do their tests' folders, `tests/screen/run` and `tests/screen/table`. What every screen shares, the words for a fight, is at the top of the part, in `screen`.
+
+**Why:** from Chapter 16, one builder works on the run's screens while another works on the card table. With their own folders, lists and namespaces, neither touches a file of the other's, and their names can't clash when the two are merged.
+
+## 2026-11-20: The game hands the screens what only the rules' own headers say
+
+The screens may include only the rules' shared headers, as `docs/ARCHITECTURE.md` has it, so what the debug screens took from the rules' own headers, the game program now hands them: the choice of fight's options, and the fight they start, from `rules/StarterFight.h`, which `src/game/FightOffer.cpp` puts into the choice's words; the line saying how a fight began; and `rules::eventLine()`, from `rules/Describe.h`, with which the dev screen writes each event as the runner prints it. The screens turn clicks into what they ask, and the game program's `game::DebugFight` keeps the fight, makes its Choices, starts fights and saves them, as the wiring between the parts. It still uses SDL, for its events, its seeds and its log, but it draws nothing.
+
+**Why:** the screens see the rules only where the parts meet, so a change to the rules' own files never reaches them, and the choice of fight and its saves are the game's until the run arrives, in Chapter 16. A dev screen whose lines differed from the runner's would make a bug found there harder to follow in the runner.
+
+## 2026-11-20: Naming an enemy is the screens' job
+
+What the player calls an enemy, as in "left Drip Bat", is `screen::enemyName()`, in `src/screen/EnemyName.h`, made from the View and the catalog, and its tests are in `tests/screen/EnemyNameTests.cpp`. It was `rules::enemyName()`, in the rules' own `rules/EnemyName.h`, which the screens may not include, so the screens took a copy of it, and with the owner's OK the rules' copy, and its header, went, and its tests moved to the screens' copy, every check of them kept.
+
+**Why:** only the screens name enemies, and every screen that shows a fight needs to, the card table's too. The rules' copy was there only so the tests could reach it, before they could include the screens, and two copies would drift apart.
+
+## 2026-11-20: The tests may draw the screens, and the real canvas has a harness of its own
+
+The tests may include the screen part, so a screen's test draws it on the recording canvas, as `tests/screen/FightScreenTests.cpp` does, though nothing of the drawing layer but `Canvas.h`. A screen's header names SDL's event as `union SDL_Event;` rather than including SDL, and the fight's screen takes presses and releases at points too, so its test needs nothing of SDL. The real canvas is checked by a program of its own, `canvas_tests.exe`, in `tests/canvas`, which the include check treats as a part of its own, allowed the drawing layer and SDL, and the contract's checks in `tests/contracts/TextCheck.h`.
+
+**Why:** a screen can be tested without a window only if the tests can reach it, and the tests stay console programs that see nothing of SDL. The real canvas wraps text its own way, as `Canvas.h` lets it, so the contract's checks must hold it to the rules too, and only a program that may use SDL can open its font.
+
+## 2026-11-20: The real canvas
+
+The real canvas, `SdlCanvas`, draws with SDL's renderer in game units, which the platform's window scales to fit, and its text with SDL_ttf, measuring with Roboto Mono's own widths, which are exactly the recording canvas's, and its lines, which are within a unit of the recording canvas's. Each line of text it draws once, in white, and keeps ready to draw in any color, until it's gone undrawn for 120 frames. It finds a picture as a PNG file in `assets/pictures`, by its name, looks for each once, and draws a missing one as a dark box with a dim edge and its name in the middle. Its lamplight is black, laid over the screen as a grid of triangles, each corner as see-through as the lamp leaves it lit: at 10 the screen is as it was, and as the Light falls the whole screen dims, by up to a third, and the dark closes in from the edges, to near black at the corners in the Dark. The game's apps are `CanvasApp`s, from the drawing layer, which hand each frame the real canvas, so only the drawing layer and the platform's window draw with SDL. Text is drawn at the game's own sizes, and scaled with everything else when the window is bigger.
+
+**Why:** drawing text afresh every frame is slow, and a screen draws the same lines frame after frame. Measuring with the font's own widths keeps the real canvas's wrapping true to what it draws, and since they're the recording canvas's widths, a screen laid out in a test is laid out the same in the game. The lamplight follows the design's screen that "dims and closes in at the edges", and no Light lights any point more than a higher one, as `Canvas.h` asks. Text drawn at the window's own size would be sharper in a big window, and can come later, behind the same header.
+
+## 2026-11-20: The fight's debug screen shows the lamplight on the cave behind it
+
+The fight's debug screen fills the screen with the cave, a warm, dark brown, and lights it by the fight's Light before it draws anything else, so the cave dims and closes in as the lamp burns down, while the numbers, cards and buttons stay clear.
+
+**Why:** every chapter should have something to play, and the lamplight is part of Chapter 15's drawing layer, though the screen that dims with the Light is the card table's, in Chapter 17. Lighting only the cave shows it without making the debug screen hard to read in the Dark.
+
+## 2026-11-26: One Sound that every screen plays through
+
+From Chapter 20, every screen plays its sounds through one interface, `sound::Sound` in `src/sound/Sound.h`, as it draws through the Canvas. The game hands a screen the real sound, the `MixerSound` in `src/sound/MixerSound.h`, which plays through SDL3_mixer, and a test hands it the recording sound in `tests/contracts/RecordingSound.h`, which keeps each request in order. A Sound only plays: it returns nothing, so no screen can act on it, and nothing in `rules`, `content` or `bot` can see it. Its four headers, with `Cues.h` and `Mood.h`, are shared headers, held to their hashes, and the tests may include them, since none holds anything from SDL. The real sound can mix into memory, with no audio device, so the tests play it there and read back what it played.
+
+**Why:** a screen that plays only through an interface can be tested without speakers, just as one that draws only through the canvas can be tested without a window. Sound never changes a game, so it mustn't be able to answer anything back. Mixing into memory is how a test can show that a missing file stays silent, not just that nothing failed.
+
+## 2026-11-26: Every cue is named as its file is
+
+Each of the Sound Engineer's 57 cues is a `sound::Cue`, its folder and its name together, as `Cue::UiClick` for `ui.click`, and `CUES` gives each one's name and its file, from the assets folder, as `sounds/ui/click_01.wav`. The music isn't cues: each place's four layers are `music/<place>/<layer>.ogg`, as the Composer named them, and `Mood.h` names them. What plays each cue is said beside it in `Cues.h`, in the words of the events: each event's cue is played by the screen that shows it, as the event's beat starts. Where the deliveries were silent, these were decided: a hit on an enemy is heavy from `HEAVY_HIT`, 10, all its parts together; a hit that cost no health is `combat.hit_blocked` on an enemy and `combat.blocked` on the hero; an enemy's move plays the cue of its kind, and the Guard it gives plays nothing more; a Gear card's play is carried by `cards.gear`, a refill by the shuffle after it, and a fall in the Light to 0 by `lamp.out` in place of `lamp.down`; a status plays only as it's gained; a Bleed's damage is `status.bleed_tick`; the run's silver, health and lamp play their cues by which way they change; and an event that no cue names, such as StaminaChanged or Discovered, plays nothing.
+
+**Why:** the brief and the deliveries name each cue by its file, so a cue and its file can't drift apart, and the tests can check every file against its name. The screens play the events, since only they see them, and the sound part knows nothing about cards.
+
+## 2026-11-26: The mood follows the Light the player sees
+
+`moodAt()` makes what plays beneath everything, at a place and a Light: the music's layers, as the Composer's brief gives them, the base alone in the Dark, the pulse from 1, the harmony from 4 and the melody from 7; the zone's ambience at every Light, the deep's for the boss, and none for the title; the lamp's hiss, at 100 percent of its level from 7, 71 in the rest of the Bright, 50 at 2 and 3, 32 at 1, and stopped at 0; and the flicker in the Dim. In a fight the Light is the one the card table shows as it plays out the events, and elsewhere the lamp's level. The title, in no run, has no ambience or hiss, and plays at full Light until Chapter 21 lights its lamp layer by layer. Each layer plays at the Composer's own level, on or off, fading over a second, and the hiss steps at once, under the lamp's own cue. The game starts with the effects at 80 and the music at 60.
+
+**Why:** the brief's table says which layers play at each Light, and the Sound Engineer's scenes step the hiss down 3, 6 and 10 dB as the lamp burns, and stop it as `lamp.out` starts, whose flare covers the join. The Composer made the Dark's base quiet in its own mix, and the boss's louder on purpose, so the game adds no level of its own. The cave doesn't change as the lamp dims, so the ambience stays, and in the Dark it's most of what's left. Following the shown Light keeps the music in step with the lamp the player sees burn down.
+
+## 2026-11-26: Every picture is named as its file is, and drawn at its own shape
+
+From Chapter 21, the game's pictures are the paintings Codex made to five orders, kept in the book's evidence: 46 of the first build's, as they were, and the 57 of the fifth delivery. They're in `assets/pictures`, named as the Canvas names them: `caver`, `title`, `caves/<cave>`, `cards/<card's id>` and `enemies/<enemy's id>`, the orders' `art/creatures` being `enemies`, as the data and the screens name them. `src/screen/Pictures.h`, a shared header, lists all 103, each with its size, as the orders give it, and whether it has a background: the caver and the enemies are cut out, standing on their bottom edges, and the cards, the caves and the title are painted to their edges. A mended card shows its card's picture, and a mended form that two cards name shows the first's, by id. The flooded middle's cave is `middle`, as the orders name it, and the boss's fight has `boss` behind it, whatever its zone. Every Canvas draws a picture at its own shape, fitted inside the box it's given, as `fittedBox()` in `Canvas.h` says: as big as fits, in the middle across, and on the box's bottom edge, so a figure stands on the floor its box's bottom is. A missing picture is still the whole box, labeled with its name, since a canvas that doesn't have it doesn't know its shape.
+
+**Why:** the orders and the data name every picture, so the list, the files and the tests can't drift apart, and the picture check holds the files to the orders even if the list is wrong. Stretching a painting spoils it, and the card table drew every picture stretched into boxes of other shapes, so fitting is the canvas's job, once, and a screen that wants a picture to fill a box gives it a box of that picture's shape, from its size in the list. Standing a fitted picture on its box's bottom keeps every cut-out figure on the floor, and changes nothing for a painted picture in a box of its own shape.
+
+## 2026-11-26: A picture's pixels are checked with SDL, in the real canvas's harness
+
+The picture check is a CMake script, like the other checks, and CMake can read a PNG's header but not unpack its pixels. So it checks every file's name, its size, and that a cut-out figure's PNG can be transparent, and the real canvas's harness, which may use SDL, reads every picture in the list pixel by pixel: a cut-out one has fully transparent corners and a fully opaque pixel on its bottom row, and a painted one no pixel that isn't fully opaque, as the orders define them. The tests, which may not use SDL, read each file's header.
+
+**Why:** the orders define a background by its pixels, and only SDL, of what the project has, can read them. The harness already reads back pixels with SDL, so it's where pixels are checked, and every build runs it.

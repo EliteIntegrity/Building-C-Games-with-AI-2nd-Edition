@@ -1,0 +1,480 @@
+0.4 watching at 844,390,3,mobile
+0.4 request 
+0.4 request data/cards.json
+0.4 request data/discoveries.json
+0.4 request data/encounters.json
+0.4 request data/enemies.json
+0.4 request data/finds.json
+0.4 request data/tuning.json
+0.4 request font/RobotoMono-Light.ttf
+0.4 request font/RobotoMono-SemiBold.ttf
+0.4 request pictures/title.webp
+0.4 request Wickdown.js
+0.4 request Wickdown.wasm
+0.6 request later/music/title/base.ogg
+0.6 request later/music/title/harmony.ogg
+0.6 request later/music/title/melody.ogg
+0.6 request later/music/title/pulse.ogg
+3.4 memory {"frames":171,"tex":{"bytes":5203360,"count":8,"peak":5203360},"heap":21294895} jsHeapTotal=9699328
+6.4 memory {"frames":352,"tex":{"bytes":5203360,"count":8,"peak":5203360},"heap":21032343} jsHeapTotal=9699328
+9.4 memory {"frames":533,"tex":{"bytes":5203360,"count":8,"peak":5203360},"heap":21629367} jsHeapTotal=9699328
+12.4 memory {"frames":714,"tex":{"bytes":5203360,"count":8,"peak":5203360},"heap":21300663} jsHeapTotal=9699328
+14.7 request later/sounds/ui/click_01.wav
+14.7 request later/sounds/ui/pick_up_01.wav
+14.7 request later/sounds/ui/put_back_01.wav
+14.7 request later/sounds/ui/page_01.wav
+14.7 request later/sounds/cards/draw_01.wav
+14.7 request later/sounds/cards/shuffle_01.wav
+14.7 request later/sounds/cards/play_attack_01.wav
+14.7 request later/sounds/cards/play_skill_01.wav
+14.7 request later/sounds/cards/gear_01.wav
+14.7 request later/sounds/cards/discard_01.wav
+14.7 request later/sounds/cards/used_up_01.wav
+14.7 request later/sounds/cards/added_01.wav
+14.7 request later/sounds/combat/hit_01.wav
+14.7 request later/sounds/combat/hit_heavy_01.wav
+14.7 request later/sounds/combat/hit_blocked_01.wav
+14.7 request later/sounds/combat/hurt_01.wav
+14.7 request later/sounds/combat/blocked_01.wav
+14.7 request later/sounds/combat/guard_01.wav
+14.8 request later/sounds/combat/guard_lost_01.wav
+14.8 request later/sounds/combat/heal_01.wav
+14.8 request later/sounds/combat/turn_01.wav
+14.8 request later/sounds/combat/enemies_turn_01.wav
+14.8 request later/sounds/combat/won_01.wav
+14.8 request later/sounds/combat/lost_01.wav
+14.8 request later/sounds/status/might_01.wav
+14.8 request later/sounds/status/footing_01.wav
+14.8 request later/sounds/status/bleed_01.wav
+14.8 request later/sounds/status/bleed_tick_01.wav
+14.8 request later/sounds/status/shaken_01.wav
+14.8 request later/sounds/status/exposed_01.wav
+14.9 request later/sounds/enemies/attack_01.wav
+14.9 request later/sounds/enemies/guard_01.wav
+14.9 request later/sounds/enemies/trick_01.wav
+14.9 request later/sounds/enemies/arrive_01.wav
+14.9 request later/sounds/enemies/die_01.wav
+14.9 request later/sounds/finds/wake_01.wav
+14.9 request later/sounds/finds/break_01.wav
+14.9 request later/sounds/lamp/up_01.wav
+14.9 request later/sounds/lamp/down_01.wav
+14.9 request later/sounds/lamp/out_01.wav
+14.9 request later/sounds/lamp/flicker_01.wav
+14.9 request later/sounds/lamp/hiss_01.ogg
+15.0 request later/sounds/run/step_01.wav
+15.0 request later/sounds/run/coins_in_01.wav
+15.0 request later/sounds/run/coins_out_01.wav
+15.0 request later/sounds/run/card_gained_01.wav
+15.0 request later/sounds/run/card_removed_01.wav
+15.0 request later/sounds/run/mend_01.wav
+15.0 request later/sounds/run/find_01.wav
+15.0 request later/sounds/run/trim_01.wav
+15.0 request later/sounds/run/rest_01.wav
+15.0 request later/sounds/run/hurt_01.wav
+15.0 request later/sounds/run/won_01.wav
+15.0 request later/sounds/run/lost_01.wav
+15.1 request later/sounds/ambience/upper_01.ogg
+15.1 request later/sounds/ambience/middle_01.ogg
+15.1 request later/sounds/ambience/deep_01.ogg
+15.1 request later/music/upper/base.ogg
+15.1 request later/music/upper/pulse.ogg
+15.1 request later/music/upper/harmony.ogg
+15.1 request later/music/upper/melody.ogg
+15.5 memory {"frames":894,"tex":{"bytes":6039164,"count":21,"peak":6039164},"heap":23664191} jsHeapTotal=8650752
+16.3 request later/music/middle/base.ogg
+16.3 request later/music/middle/pulse.ogg
+16.3 request later/music/middle/harmony.ogg
+16.3 request later/music/middle/melody.ogg
+18.5 memory {"frames":1075,"tex":{"bytes":6577032,"count":57,"peak":6697992},"heap":31486888} jsHeapTotal=8650752
+21.5 memory {"frames":1256,"tex":{"bytes":5572748,"count":43,"peak":6697992},"heap":30482452} jsHeapTotal=8650752
+24.5 memory {"frames":1437,"tex":{"bytes":5572748,"count":43,"peak":6697992},"heap":31445608} jsHeapTotal=8650752
+27.5 memory {"frames":1619,"tex":{"bytes":658828,"count":37,"peak":6697992},"heap":31174816} jsHeapTotal=8650752
+30.6 memory {"frames":1801,"tex":{"bytes":658828,"count":37,"peak":6697992},"heap":31767200} jsHeapTotal=8650752
+33.6 memory {"frames":1982,"tex":{"bytes":658828,"count":37,"peak":6697992},"heap":30683256} jsHeapTotal=8650752
+36.6 memory {"frames":2163,"tex":{"bytes":658828,"count":37,"peak":6697992},"heap":30139288} jsHeapTotal=8650752
+39.6 memory {"frames":2344,"tex":{"bytes":658828,"count":37,"peak":6697992},"heap":30796624} jsHeapTotal=8650752
+42.6 memory {"frames":2525,"tex":{"bytes":658828,"count":37,"peak":6697992},"heap":30750304} jsHeapTotal=8650752
+--- monitor restarted, to hold the phone's size and scale
+0.1 watching at 844,390,3,mobile
+0.2 request 
+0.2 request data/cards.json
+0.2 request data/discoveries.json
+0.2 request data/encounters.json
+0.2 request data/enemies.json
+0.2 request data/finds.json
+0.2 request data/tuning.json
+0.2 request font/RobotoMono-Light.ttf
+0.2 request font/RobotoMono-SemiBold.ttf
+0.2 request pictures/title.webp
+0.2 request Wickdown.js
+0.2 request Wickdown.wasm
+0.3 request later/music/title/base.ogg
+0.3 request later/music/title/harmony.ogg
+0.3 request later/music/title/melody.ogg
+0.3 request later/music/title/pulse.ogg
+3.2 memory {"frames":173,"tex":{"bytes":5203360,"count":8,"peak":5203360},"heap":39091233} jsHeapTotal=8912896
+4.2 request later/sounds/ui/click_01.wav
+4.2 request later/sounds/ui/pick_up_01.wav
+4.2 request later/sounds/ui/put_back_01.wav
+4.2 request later/sounds/ui/page_01.wav
+4.2 request later/sounds/cards/draw_01.wav
+4.2 request later/sounds/cards/shuffle_01.wav
+4.2 request later/sounds/cards/play_attack_01.wav
+4.2 request later/sounds/cards/play_skill_01.wav
+4.2 request later/sounds/cards/gear_01.wav
+4.2 request later/sounds/cards/discard_01.wav
+4.2 request later/sounds/cards/used_up_01.wav
+4.2 request later/sounds/cards/added_01.wav
+4.3 request later/sounds/combat/hit_01.wav
+4.3 request later/sounds/combat/hit_heavy_01.wav
+4.3 request later/sounds/combat/hit_blocked_01.wav
+4.3 request later/sounds/combat/hurt_01.wav
+4.3 request later/sounds/combat/blocked_01.wav
+4.3 request later/sounds/combat/guard_01.wav
+4.3 request later/sounds/combat/guard_lost_01.wav
+4.3 request later/sounds/combat/heal_01.wav
+4.3 request later/sounds/combat/turn_01.wav
+4.3 request later/sounds/combat/enemies_turn_01.wav
+4.3 request later/sounds/combat/won_01.wav
+4.3 request later/sounds/combat/lost_01.wav
+4.4 request later/sounds/status/might_01.wav
+4.4 request later/sounds/status/footing_01.wav
+4.4 request later/sounds/status/bleed_01.wav
+4.4 request later/sounds/status/bleed_tick_01.wav
+4.4 request later/sounds/status/shaken_01.wav
+4.4 request later/sounds/status/exposed_01.wav
+4.4 request later/sounds/enemies/attack_01.wav
+4.4 request later/sounds/enemies/guard_01.wav
+4.4 request later/sounds/enemies/trick_01.wav
+4.4 request later/sounds/enemies/arrive_01.wav
+4.4 request later/sounds/enemies/die_01.wav
+4.4 request later/sounds/finds/wake_01.wav
+4.5 request later/sounds/finds/break_01.wav
+4.5 request later/sounds/lamp/up_01.wav
+4.5 request later/sounds/lamp/down_01.wav
+4.5 request later/sounds/lamp/out_01.wav
+4.5 request later/sounds/lamp/flicker_01.wav
+4.5 request later/sounds/lamp/hiss_01.ogg
+4.5 request later/sounds/run/step_01.wav
+4.5 request later/sounds/run/coins_in_01.wav
+4.5 request later/sounds/run/coins_out_01.wav
+4.5 request later/sounds/run/card_gained_01.wav
+4.5 request later/sounds/run/card_removed_01.wav
+4.5 request later/sounds/run/mend_01.wav
+4.6 request later/sounds/run/find_01.wav
+4.6 request later/sounds/run/trim_01.wav
+4.6 request later/sounds/run/rest_01.wav
+4.6 request later/sounds/run/hurt_01.wav
+4.6 request later/sounds/run/won_01.wav
+4.6 request later/sounds/run/lost_01.wav
+4.6 request later/sounds/ambience/upper_01.ogg
+4.6 request later/sounds/ambience/middle_01.ogg
+4.6 request later/sounds/ambience/deep_01.ogg
+4.6 request later/music/upper/base.ogg
+4.6 request later/music/upper/pulse.ogg
+4.6 request later/music/upper/harmony.ogg
+4.7 request later/music/upper/melody.ogg
+5.5 request later/music/middle/base.ogg
+5.5 request later/music/middle/pulse.ogg
+5.5 request later/music/middle/harmony.ogg
+5.5 request later/music/middle/melody.ogg
+6.2 memory {"frames":354,"tex":{"bytes":6779040,"count":59,"peak":6779040},"heap":25324866} jsHeapTotal=8126464
+9.2 memory {"frames":535,"tex":{"bytes":5572748,"count":43,"peak":6779040},"heap":25599018} jsHeapTotal=8126464
+12.2 memory {"frames":716,"tex":{"bytes":5572748,"count":43,"peak":6779040},"heap":24915422} jsHeapTotal=8126464
+15.0 request later/pictures/caves/upper.webp
+15.0 request later/pictures/caver.webp
+15.0 request later/pictures/enemies/drip_bat.webp
+15.0 request later/pictures/cards/pick_swing.webp
+15.0 request later/pictures/cards/brace.webp
+15.3 memory {"frames":897,"tex":{"bytes":17040804,"count":110,"peak":17040804},"heap":26158823} jsHeapTotal=7602176
+18.3 memory {"frames":1078,"tex":{"bytes":11354536,"count":61,"peak":17040804},"heap":26229131} jsHeapTotal=7602176
+21.3 memory {"frames":1259,"tex":{"bytes":11354536,"count":61,"peak":17040804},"heap":26414287} jsHeapTotal=7602176
+24.3 memory {"frames":1440,"tex":{"bytes":11354536,"count":61,"peak":17040804},"heap":26209535} jsHeapTotal=7602176
+27.3 memory {"frames":1621,"tex":{"bytes":11354536,"count":61,"peak":17040804},"heap":26396143} jsHeapTotal=7602176
+30.4 memory {"frames":1803,"tex":{"bytes":11649544,"count":77,"peak":17040804},"heap":25834262} jsHeapTotal=7602176
+33.4 memory {"frames":1984,"tex":{"bytes":11792236,"count":74,"peak":17040804},"heap":25189418} jsHeapTotal=7602176
+33.5 request later/pictures/cards/trim_the_wick.webp
+36.4 memory {"frames":2166,"tex":{"bytes":12503068,"count":73,"peak":17040804},"heap":27509941} jsHeapTotal=7864320
+39.4 memory {"frames":2347,"tex":{"bytes":12503068,"count":73,"peak":17040804},"heap":26987709} jsHeapTotal=7864320
+42.4 memory {"frames":2528,"tex":{"bytes":12951420,"count":86,"peak":17040804},"heap":26637957} jsHeapTotal=7864320
+45.5 memory {"frames":2709,"tex":{"bytes":12503148,"count":62,"peak":17040804},"heap":27104489} jsHeapTotal=7864320
+48.5 memory {"frames":2890,"tex":{"bytes":13337888,"count":81,"peak":17040804},"heap":27276693} jsHeapTotal=7864320
+51.5 memory {"frames":3071,"tex":{"bytes":9982524,"count":42,"peak":17040804},"heap":27638069} jsHeapTotal=7864320
+54.5 memory {"frames":3253,"tex":{"bytes":9982524,"count":42,"peak":17040804},"heap":26674801} jsHeapTotal=7864320
+55.1 request later/pictures/cards/catch_your_breath.webp
+55.1 request later/pictures/cards/lights_out.webp
+55.1 request later/pictures/cards/heavy_hammer.webp
+57.5 memory {"frames":3434,"tex":{"bytes":14030436,"count":70,"peak":17040804},"heap":28965643} jsHeapTotal=7864320
+60.6 memory {"frames":3615,"tex":{"bytes":4924772,"count":48,"peak":17040804},"heap":28135731} jsHeapTotal=7864320
+63.6 memory {"frames":3796,"tex":{"bytes":5551064,"count":85,"peak":17040804},"heap":28356099} jsHeapTotal=7864320
+66.6 memory {"frames":3977,"tex":{"bytes":4025584,"count":62,"peak":17040804},"heap":28223471} jsHeapTotal=7864320
+69.6 memory {"frames":4158,"tex":{"bytes":5280152,"count":70,"peak":17040804},"heap":28874351} jsHeapTotal=7864320
+72.6 memory {"frames":4339,"tex":{"bytes":1427440,"count":18,"peak":17040804},"heap":29430567} jsHeapTotal=7864320
+75.6 memory {"frames":4520,"tex":{"bytes":1427440,"count":18,"peak":17040804},"heap":29468567} jsHeapTotal=7864320
+78.7 memory {"frames":4701,"tex":{"bytes":811780,"count":43,"peak":17040804},"heap":28330399} jsHeapTotal=7864320
+81.7 memory {"frames":4882,"tex":{"bytes":811780,"count":43,"peak":17040804},"heap":29074447} jsHeapTotal=7864320
+84.7 memory {"frames":5063,"tex":{"bytes":14594836,"count":131,"peak":17040804},"heap":31753896} jsHeapTotal=7340032
+87.7 memory {"frames":5244,"tex":{"bytes":13621488,"count":79,"peak":17040804},"heap":30046120} jsHeapTotal=7340032
+90.7 memory {"frames":5425,"tex":{"bytes":13621488,"count":79,"peak":17040804},"heap":31687540} jsHeapTotal=7340032
+93.7 memory {"frames":5606,"tex":{"bytes":13772304,"count":88,"peak":17040804},"heap":30317679} jsHeapTotal=7340032
+96.8 memory {"frames":5787,"tex":{"bytes":14115160,"count":105,"peak":17040804},"heap":31688575} jsHeapTotal=7340032
+99.8 memory {"frames":5968,"tex":{"bytes":13428532,"count":73,"peak":17040804},"heap":31117655} jsHeapTotal=7340032
+102.8 memory {"frames":6149,"tex":{"bytes":13899496,"count":85,"peak":17040804},"heap":30064619} jsHeapTotal=7602176
+105.8 memory {"frames":6330,"tex":{"bytes":13597112,"count":80,"peak":17040804},"heap":30482603} jsHeapTotal=11796480
+108.8 memory {"frames":6511,"tex":{"bytes":13597112,"count":80,"peak":17040804},"heap":31420579} jsHeapTotal=11796480
+111.8 memory {"frames":6692,"tex":{"bytes":14045464,"count":93,"peak":17040804},"heap":30937387} jsHeapTotal=12058624
+114.9 memory {"frames":6873,"tex":{"bytes":14466940,"count":91,"peak":17040804},"heap":34007531} jsHeapTotal=12320768
+115.3 request later/pictures/cards/chip_away.webp
+115.3 request later/pictures/cards/hook_and_line.webp
+117.9 memory {"frames":7054,"tex":{"bytes":17594712,"count":89,"peak":18128608},"heap":36237473} jsHeapTotal=12320768
+120.9 memory {"frames":7235,"tex":{"bytes":15083928,"count":76,"peak":18128608},"heap":36499125} jsHeapTotal=12320768
+123.9 memory {"frames":7416,"tex":{"bytes":5543540,"count":86,"peak":18128608},"heap":35795205} jsHeapTotal=12320768
+126.9 memory {"frames":7597,"tex":{"bytes":4012120,"count":62,"peak":18128608},"heap":34432789} jsHeapTotal=12320768
+129.6 request later/pictures/cards/thrown_rock.webp
+129.6 request later/pictures/cards/barbed_hook.webp
+129.6 request later/pictures/cards/smoked_goggles.webp
+129.6 request later/pictures/cards/unseen_hooks.webp
+129.9 memory {"frames":7778,"tex":{"bytes":10823296,"count":134,"peak":18128608},"heap":37513431} jsHeapTotal=12320768
+133.0 memory {"frames":7959,"tex":{"bytes":6814956,"count":73,"peak":18128608},"heap":36836359} jsHeapTotal=12320768
+136.0 memory {"frames":8140,"tex":{"bytes":6814956,"count":73,"peak":18128608},"heap":39974067} jsHeapTotal=12320768
+139.0 memory {"frames":8321,"tex":{"bytes":7413324,"count":110,"peak":18128608},"heap":37532615} jsHeapTotal=12320768
+142.0 memory {"frames":8502,"tex":{"bytes":6072640,"count":70,"peak":18128608},"heap":39879143} jsHeapTotal=12320768
+145.0 memory {"frames":8683,"tex":{"bytes":6072640,"count":70,"peak":18128608},"heap":40582907} jsHeapTotal=12320768
+146.7 request later/pictures/caves/middle.webp
+146.7 request later/pictures/enemies/glowworm_swarm.webp
+146.7 request later/music/deep/base.ogg
+146.7 request later/music/deep/pulse.ogg
+146.7 request later/music/deep/harmony.ogg
+146.7 request later/music/deep/melody.ogg
+148.0 memory {"frames":8864,"tex":{"bytes":18717432,"count":149,"peak":18717432},"heap":37898582} jsHeapTotal=11534336
+151.1 memory {"frames":9045,"tex":{"bytes":12489032,"count":70,"peak":18717432},"heap":36463990} jsHeapTotal=11534336
+154.1 memory {"frames":9226,"tex":{"bytes":12489032,"count":70,"peak":18717432},"heap":35330662} jsHeapTotal=11534336
+157.1 memory {"frames":9407,"tex":{"bytes":12489032,"count":70,"peak":18717432},"heap":37931158} jsHeapTotal=11534336
+160.1 memory {"frames":9588,"tex":{"bytes":12842472,"count":85,"peak":18717432},"heap":37316365} jsHeapTotal=11534336
+163.1 memory {"frames":9769,"tex":{"bytes":13157036,"count":102,"peak":18717432},"heap":36513365} jsHeapTotal=11534336
+166.1 memory {"frames":9950,"tex":{"bytes":16663160,"count":133,"peak":18717432},"heap":37255313} jsHeapTotal=11534336
+169.2 memory {"frames":10131,"tex":{"bytes":15694928,"count":90,"peak":18717432},"heap":40235357} jsHeapTotal=11534336
+172.2 memory {"frames":10312,"tex":{"bytes":14798192,"count":94,"peak":18717432},"heap":39588789} jsHeapTotal=11534336
+175.2 memory {"frames":10493,"tex":{"bytes":14294384,"count":103,"peak":18717432},"heap":37995157} jsHeapTotal=11534336
+178.2 memory {"frames":10674,"tex":{"bytes":13550700,"count":67,"peak":18717432},"heap":37361677} jsHeapTotal=11534336
+181.2 memory {"frames":10855,"tex":{"bytes":14395588,"count":86,"peak":18717432},"heap":40456277} jsHeapTotal=11796480
+183.3 request later/pictures/cards/sledgehammer.webp
+183.3 request later/pictures/cards/feel_the_way.webp
+183.3 request later/pictures/cards/abseil.webp
+184.2 memory {"frames":11036,"tex":{"bytes":14589960,"count":77,"peak":18717432},"heap":43487036} jsHeapTotal=12058624
+187.3 memory {"frames":11217,"tex":{"bytes":14007752,"count":69,"peak":18717432},"heap":39713364} jsHeapTotal=12058624
+190.3 memory {"frames":11398,"tex":{"bytes":14007752,"count":69,"peak":18717432},"heap":42519436} jsHeapTotal=12058624
+193.3 memory {"frames":11579,"tex":{"bytes":4056852,"count":64,"peak":18717432},"heap":40614340} jsHeapTotal=12058624
+196.3 memory {"frames":11760,"tex":{"bytes":4056852,"count":64,"peak":18717432},"heap":42099932} jsHeapTotal=12058624
+199.3 memory {"frames":11941,"tex":{"bytes":4243232,"count":33,"peak":18717432},"heap":41086192} jsHeapTotal=12058624
+202.3 memory {"frames":12122,"tex":{"bytes":1100576,"count":18,"peak":18717432},"heap":40722500} jsHeapTotal=12058624
+205.4 memory {"frames":12303,"tex":{"bytes":1100576,"count":18,"peak":18717432},"heap":43594556} jsHeapTotal=12058624
+208.4 memory {"frames":12484,"tex":{"bytes":1673960,"count":52,"peak":18717432},"heap":42693248} jsHeapTotal=12058624
+209.8 request 
+209.8 request data/cards.json
+209.8 request data/discoveries.json
+209.8 request data/encounters.json
+209.8 request data/enemies.json
+209.8 request data/finds.json
+209.8 request data/tuning.json
+209.8 request font/RobotoMono-Light.ttf
+209.8 request font/RobotoMono-SemiBold.ttf
+209.8 request pictures/title.webp
+209.8 request Wickdown.js
+209.8 request Wickdown.wasm
+210.0 request later/music/title/base.ogg
+210.0 request later/music/title/harmony.ogg
+210.0 request later/music/title/melody.ogg
+210.0 request later/music/title/pulse.ogg
+211.4 memory {"frames":87,"tex":{"bytes":5203360,"count":8,"peak":5203360},"heap":45241905} jsHeapTotal=13107200
+213.0 request later/sounds/ui/click_01.wav
+213.0 request later/sounds/ui/pick_up_01.wav
+213.0 request later/sounds/ui/put_back_01.wav
+213.0 request later/sounds/ui/page_01.wav
+213.0 request later/sounds/cards/draw_01.wav
+213.0 request later/sounds/cards/shuffle_01.wav
+213.1 request later/sounds/cards/play_attack_01.wav
+213.1 request later/sounds/cards/play_skill_01.wav
+213.1 request later/sounds/cards/gear_01.wav
+213.1 request later/sounds/cards/discard_01.wav
+213.1 request later/sounds/cards/used_up_01.wav
+213.1 request later/sounds/cards/added_01.wav
+213.1 request later/sounds/combat/hit_01.wav
+213.1 request later/sounds/combat/hit_heavy_01.wav
+213.1 request later/sounds/combat/hit_blocked_01.wav
+213.1 request later/sounds/combat/hurt_01.wav
+213.1 request later/sounds/combat/blocked_01.wav
+213.1 request later/sounds/combat/guard_01.wav
+213.2 request later/sounds/combat/guard_lost_01.wav
+213.2 request later/sounds/combat/heal_01.wav
+213.2 request later/sounds/combat/turn_01.wav
+213.2 request later/sounds/combat/enemies_turn_01.wav
+213.2 request later/sounds/combat/won_01.wav
+213.2 request later/sounds/combat/lost_01.wav
+213.2 request later/sounds/status/might_01.wav
+213.2 request later/sounds/status/footing_01.wav
+213.2 request later/sounds/status/bleed_01.wav
+213.2 request later/sounds/status/bleed_tick_01.wav
+213.2 request later/sounds/status/shaken_01.wav
+213.2 request later/sounds/status/exposed_01.wav
+213.3 request later/sounds/enemies/attack_01.wav
+213.3 request later/sounds/enemies/guard_01.wav
+213.3 request later/sounds/enemies/trick_01.wav
+213.3 request later/sounds/enemies/arrive_01.wav
+213.3 request later/sounds/enemies/die_01.wav
+213.3 request later/sounds/finds/wake_01.wav
+213.3 request later/sounds/finds/break_01.wav
+213.3 request later/sounds/lamp/up_01.wav
+213.3 request later/sounds/lamp/down_01.wav
+213.3 request later/sounds/lamp/out_01.wav
+213.3 request later/sounds/lamp/flicker_01.wav
+213.3 request later/sounds/lamp/hiss_01.ogg
+213.4 request later/sounds/run/step_01.wav
+213.4 request later/sounds/run/coins_in_01.wav
+213.4 request later/sounds/run/coins_out_01.wav
+213.4 request later/sounds/run/card_gained_01.wav
+213.4 request later/sounds/run/card_removed_01.wav
+213.4 request later/sounds/run/mend_01.wav
+213.4 request later/sounds/run/find_01.wav
+213.4 request later/sounds/run/trim_01.wav
+213.4 request later/sounds/run/rest_01.wav
+213.4 request later/sounds/run/hurt_01.wav
+213.4 request later/sounds/run/won_01.wav
+213.4 request later/sounds/run/lost_01.wav
+213.5 request later/sounds/ambience/upper_01.ogg
+213.5 request later/sounds/ambience/middle_01.ogg
+213.5 request later/sounds/ambience/deep_01.ogg
+213.5 request later/music/upper/base.ogg
+213.5 request later/music/upper/pulse.ogg
+213.5 request later/music/upper/harmony.ogg
+213.5 request later/music/upper/melody.ogg
+214.4 memory {"frames":268,"tex":{"bytes":6145292,"count":22,"peak":6145292},"heap":26834753} jsHeapTotal=12320768
+215.8 request later/music/middle/base.ogg
+215.8 request later/music/middle/pulse.ogg
+215.8 request later/music/middle/harmony.ogg
+215.8 request later/music/middle/melody.ogg
+215.8 request later/music/deep/base.ogg
+215.8 request later/music/deep/pulse.ogg
+215.8 request later/music/deep/harmony.ogg
+215.8 request later/music/deep/melody.ogg
+217.4 memory {"frames":450,"tex":{"bytes":6898476,"count":67,"peak":7019436},"heap":44739595} jsHeapTotal=12320768
+220.5 memory {"frames":631,"tex":{"bytes":5778088,"count":51,"peak":7019436},"heap":43242266} jsHeapTotal=12320768
+223.5 memory {"frames":812,"tex":{"bytes":5778088,"count":51,"peak":7019436},"heap":43566434} jsHeapTotal=12320768
+223.8 request later/pictures/caves/middle.webp
+223.8 request later/pictures/caver.webp
+223.8 request later/pictures/enemies/glowworm_swarm.webp
+223.8 request later/pictures/cards/trim_the_wick.webp
+223.8 request later/pictures/cards/sledgehammer.webp
+223.8 request later/pictures/cards/heavy_hammer.webp
+223.8 request later/pictures/cards/brace.webp
+223.8 request later/pictures/cards/pick_swing.webp
+226.5 memory {"frames":993,"tex":{"bytes":14765048,"count":87,"peak":20768196},"heap":35076655} jsHeapTotal=12845056
+229.5 memory {"frames":1174,"tex":{"bytes":14765048,"count":87,"peak":20768196},"heap":35187323} jsHeapTotal=12845056
+232.5 memory {"frames":1355,"tex":{"bytes":15009980,"count":104,"peak":20768196},"heap":36020198} jsHeapTotal=12845056
+234.1 request later/pictures/cards/barbed_hook.webp
+235.5 memory {"frames":1536,"tex":{"bytes":16772728,"count":145,"peak":20768196},"heap":37607488} jsHeapTotal=12845056
+237.7 request later/pictures/cards/chip_away.webp
+238.6 memory {"frames":1717,"tex":{"bytes":17767008,"count":135,"peak":20768196},"heap":36627889} jsHeapTotal=12845056
+241.6 memory {"frames":1898,"tex":{"bytes":16842864,"count":95,"peak":20768196},"heap":38250801} jsHeapTotal=12845056
+244.6 memory {"frames":2079,"tex":{"bytes":15949256,"count":100,"peak":20768196},"heap":39864509} jsHeapTotal=12845056
+247.6 memory {"frames":2260,"tex":{"bytes":14272960,"count":96,"peak":20768196},"heap":36655949} jsHeapTotal=12845056
+250.6 memory {"frames":2441,"tex":{"bytes":14573392,"count":91,"peak":20768196},"heap":39162649} jsHeapTotal=12845056
+251.2 request later/pictures/cards/knife_in_the_dark.webp
+251.2 request later/pictures/cards/gaff_hook.webp
+253.6 memory {"frames":2622,"tex":{"bytes":18125548,"count":94,"peak":20768196},"heap":39233473} jsHeapTotal=12845056
+256.7 memory {"frames":2803,"tex":{"bytes":15082716,"count":74,"peak":20768196},"heap":40252965} jsHeapTotal=12845056
+259.7 memory {"frames":2984,"tex":{"bytes":5569256,"count":85,"peak":20768196},"heap":39407669} jsHeapTotal=12845056
+262.7 memory {"frames":3165,"tex":{"bytes":4066488,"count":63,"peak":20768196},"heap":41940677} jsHeapTotal=12845056
+265.7 memory {"frames":3346,"tex":{"bytes":4066488,"count":63,"peak":20768196},"heap":39512153} jsHeapTotal=12845056
+265.8 request later/pictures/enemies/pale_leech.webp
+268.7 memory {"frames":3527,"tex":{"bytes":14759688,"count":87,"peak":20768196},"heap":36449793} jsHeapTotal=12320768
+271.7 memory {"frames":3708,"tex":{"bytes":14759688,"count":87,"peak":20768196},"heap":34936413} jsHeapTotal=12320768
+274.8 memory {"frames":3890,"tex":{"bytes":14817240,"count":92,"peak":20768196},"heap":36979544} jsHeapTotal=12320768
+277.8 memory {"frames":4071,"tex":{"bytes":15193388,"count":106,"peak":20768196},"heap":35977620} jsHeapTotal=12320768
+280.8 memory {"frames":4252,"tex":{"bytes":14706344,"count":88,"peak":20768196},"heap":35789044} jsHeapTotal=12320768
+283.8 memory {"frames":4433,"tex":{"bytes":14991068,"count":95,"peak":20768196},"heap":34498412} jsHeapTotal=12320768
+286.9 memory {"frames":4615,"tex":{"bytes":16237208,"count":108,"peak":20768196},"heap":38129444} jsHeapTotal=12320768
+289.9 memory {"frames":4796,"tex":{"bytes":14577896,"count":81,"peak":20768196},"heap":37486788} jsHeapTotal=12320768
+292.9 memory {"frames":4977,"tex":{"bytes":14069684,"count":96,"peak":20768196},"heap":36322396} jsHeapTotal=12320768
+295.9 memory {"frames":5158,"tex":{"bytes":14530716,"count":93,"peak":20768196},"heap":37431904} jsHeapTotal=12320768
+297.5 request later/pictures/cards/feel_the_way.webp
+297.5 request later/pictures/cards/abseil.webp
+297.5 request later/pictures/cards/thrown_rock.webp
+298.9 memory {"frames":5339,"tex":{"bytes":18110140,"count":93,"peak":20768196},"heap":42290766} jsHeapTotal=12320768
+301.9 memory {"frames":5520,"tex":{"bytes":17529912,"count":85,"peak":20768196},"heap":38727806} jsHeapTotal=12320768
+305.0 memory {"frames":5701,"tex":{"bytes":5521928,"count":83,"peak":20768196},"heap":40011062} jsHeapTotal=12320768
+308.0 memory {"frames":5882,"tex":{"bytes":4023984,"count":62,"peak":20768196},"heap":39778406} jsHeapTotal=12320768
+311.0 memory {"frames":6063,"tex":{"bytes":4023984,"count":62,"peak":20768196},"heap":38396606} jsHeapTotal=12320768
+313.4 request later/pictures/cards/sure_footing.webp
+313.4 request later/pictures/cards/padded_harness.webp
+313.4 request later/pictures/cards/flare.webp
+313.4 request later/pictures/cards/leather_apron.webp
+313.4 request later/pictures/cards/chalk_the_wall.webp
+313.4 request later/music/boss/base.ogg
+313.5 request later/music/boss/pulse.ogg
+313.5 request later/music/boss/harmony.ogg
+313.5 request later/music/boss/melody.ogg
+314.0 memory {"frames":6244,"tex":{"bytes":10740264,"count":132,"peak":20768196},"heap":32960583} jsHeapTotal=12320768
+317.0 memory {"frames":6425,"tex":{"bytes":6737220,"count":71,"peak":20768196},"heap":32692603} jsHeapTotal=12320768
+320.0 memory {"frames":6606,"tex":{"bytes":6737220,"count":71,"peak":20768196},"heap":33972695} jsHeapTotal=12320768
+323.1 memory {"frames":6787,"tex":{"bytes":7352880,"count":109,"peak":20768196},"heap":35907714} jsHeapTotal=12320768
+326.1 memory {"frames":6968,"tex":{"bytes":6110760,"count":72,"peak":20768196},"heap":34156162} jsHeapTotal=12320768
+329.1 memory {"frames":7149,"tex":{"bytes":6110760,"count":72,"peak":20768196},"heap":36275718} jsHeapTotal=12320768
+330.1 request later/pictures/caves/deep.webp
+330.1 request later/pictures/enemies/cave_shade.webp
+332.1 memory {"frames":7330,"tex":{"bytes":18787860,"count":151,"peak":20768196},"heap":43465307} jsHeapTotal=12320768
+335.1 memory {"frames":7511,"tex":{"bytes":13595688,"count":77,"peak":20768196},"heap":43562731} jsHeapTotal=12320768
+338.1 memory {"frames":7692,"tex":{"bytes":13595688,"count":77,"peak":20768196},"heap":43271019} jsHeapTotal=12320768
+341.2 memory {"frames":7873,"tex":{"bytes":14287880,"count":114,"peak":20768196},"heap":42950579} jsHeapTotal=12320768
+344.2 memory {"frames":8055,"tex":{"bytes":14961036,"count":96,"peak":20768196},"heap":43734771} jsHeapTotal=12320768
+347.2 memory {"frames":8236,"tex":{"bytes":14552676,"count":80,"peak":20768196},"heap":42232747} jsHeapTotal=12320768
+350.2 memory {"frames":8417,"tex":{"bytes":14786124,"count":96,"peak":20768196},"heap":44721571} jsHeapTotal=12320768
+353.2 memory {"frames":8598,"tex":{"bytes":13563140,"count":95,"peak":20768196},"heap":43277183} jsHeapTotal=12320768
+355.7 request later/pictures/cards/boulder_wall.webp
+355.7 request later/pictures/cards/catch_your_breath.webp
+356.3 memory {"frames":8780,"tex":{"bytes":17032592,"count":89,"peak":20768196},"heap":31026807} jsHeapTotal=12058624
+359.3 memory {"frames":8961,"tex":{"bytes":16442860,"count":80,"peak":20768196},"heap":30556135} jsHeapTotal=12058624
+362.3 memory {"frames":9143,"tex":{"bytes":13997548,"count":69,"peak":20768196},"heap":29945099} jsHeapTotal=12058624
+365.3 memory {"frames":9324,"tex":{"bytes":5537448,"count":85,"peak":20768196},"heap":28830138} jsHeapTotal=12058624
+368.4 memory {"frames":9505,"tex":{"bytes":4042024,"count":63,"peak":20768196},"heap":27798822} jsHeapTotal=12058624
+371.2 request later/pictures/enemies/blind_eel.webp
+371.4 memory {"frames":9686,"tex":{"bytes":16671368,"count":140,"peak":20768196},"heap":37222475} jsHeapTotal=12058624
+374.4 memory {"frames":9867,"tex":{"bytes":12481240,"count":69,"peak":20768196},"heap":39591803} jsHeapTotal=12058624
+377.4 memory {"frames":10048,"tex":{"bytes":12481240,"count":69,"peak":20768196},"heap":39045675} jsHeapTotal=12058624
+380.4 memory {"frames":10229,"tex":{"bytes":12481240,"count":69,"peak":20768196},"heap":40461891} jsHeapTotal=12058624
+383.4 memory {"frames":10410,"tex":{"bytes":14563400,"count":116,"peak":20768196},"heap":38521210} jsHeapTotal=12058624
+386.5 memory {"frames":10591,"tex":{"bytes":15756676,"count":130,"peak":20768196},"heap":36687224} jsHeapTotal=12058624
+389.5 memory {"frames":10772,"tex":{"bytes":12481240,"count":69,"peak":20768196},"heap":38898316} jsHeapTotal=12058624
+392.5 memory {"frames":10953,"tex":{"bytes":12634036,"count":78,"peak":20768196},"heap":39358360} jsHeapTotal=12058624
+395.5 memory {"frames":11134,"tex":{"bytes":12836708,"count":89,"peak":20768196},"heap":36708424} jsHeapTotal=12058624
+398.5 memory {"frames":11315,"tex":{"bytes":18173116,"count":157,"peak":20768196},"heap":28974867} jsHeapTotal=12058624
+401.6 memory {"frames":11497,"tex":{"bytes":16917360,"count":101,"peak":20768196},"heap":29090027} jsHeapTotal=12058624
+404.6 memory {"frames":11678,"tex":{"bytes":16998012,"count":108,"peak":20768196},"heap":30469330} jsHeapTotal=12058624
+407.6 memory {"frames":11859,"tex":{"bytes":15740488,"count":140,"peak":20768196},"heap":30616310} jsHeapTotal=12058624
+410.6 memory {"frames":12040,"tex":{"bytes":19001768,"count":156,"peak":20768196},"heap":33928346} jsHeapTotal=12058624
+413.6 memory {"frames":12221,"tex":{"bytes":17934128,"count":104,"peak":20768196},"heap":33723514} jsHeapTotal=12058624
+416.6 memory {"frames":12402,"tex":{"bytes":17934128,"count":104,"peak":20768196},"heap":33366430} jsHeapTotal=12058624
+419.7 memory {"frames":12583,"tex":{"bytes":15241720,"count":101,"peak":20768196},"heap":29955490} jsHeapTotal=12058624
+422.6 request later/pictures/cards/tin_whistle.webp
+422.6 request later/pictures/cards/close_the_shutter.webp
+422.7 memory {"frames":12764,"tex":{"bytes":20357384,"count":139,"peak":20768196},"heap":36509253} jsHeapTotal=12058624
+425.7 memory {"frames":12945,"tex":{"bytes":19161016,"count":127,"peak":20768196},"heap":34161661} jsHeapTotal=12058624
+428.7 memory {"frames":13126,"tex":{"bytes":15196460,"count":94,"peak":20768196},"heap":34895461} jsHeapTotal=12058624
+431.7 memory {"frames":13307,"tex":{"bytes":3995692,"count":62,"peak":20768196},"heap":34092109} jsHeapTotal=12058624
+434.7 memory {"frames":13488,"tex":{"bytes":4757200,"count":72,"peak":20768196},"heap":33598489} jsHeapTotal=12058624
+437.8 memory {"frames":13669,"tex":{"bytes":951672,"count":20,"peak":20768196},"heap":35881013} jsHeapTotal=12058624
+440.8 memory {"frames":13850,"tex":{"bytes":1514680,"count":54,"peak":20768196},"heap":34523641} jsHeapTotal=12058624
+442.9 request later/pictures/caves/boss.webp
+442.9 request later/pictures/enemies/last_lamplighter.webp
+443.8 memory {"frames":14031,"tex":{"bytes":13516996,"count":124,"peak":20768196},"heap":34628194} jsHeapTotal=12058624
+446.8 memory {"frames":14212,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":34672089} jsHeapTotal=12058624
+449.8 memory {"frames":14393,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":36039657} jsHeapTotal=12058624
+452.8 memory {"frames":14574,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":34198269} jsHeapTotal=12058624
+455.9 memory {"frames":14755,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":35132813} jsHeapTotal=12058624
+458.9 memory {"frames":14937,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":34431377} jsHeapTotal=12058624
+461.9 memory {"frames":15118,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":35886637} jsHeapTotal=12058624
+464.9 memory {"frames":15299,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":34064897} jsHeapTotal=12058624
+467.9 memory {"frames":15480,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":35096437} jsHeapTotal=12058624
+471.0 memory {"frames":15661,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":34142169} jsHeapTotal=12058624
+474.0 memory {"frames":15843,"tex":{"bytes":12540936,"count":71,"peak":20768196},"heap":36005533} jsHeapTotal=12058624
+474.0 stopped

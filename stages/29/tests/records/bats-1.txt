@@ -1,0 +1,19 @@
+foe bats
+deck starting
+finds
+version 4
+data d8bfc859b594fc32
+seed 1
+play 3
+play 1
+play 1
+play 0 0
+end
+play 2
+play 1
+play 1
+play 0 0
+end
+play 1
+play 0 1
+play 0 1

@@ -1,0 +1,116 @@
+base: first half won 2118, second 2184
+id | first 10,000: w1 w2 a b verdict z | second 10,000: ... | all 20,000 verdict z
+heavy_hammer | 2142 2078 356 292 worse -2.51 | 2230 2113 370 253 worse -4.69 | worse -5.08
+thrown_rock | 2108 2140 240 272 same 1.41 | 2195 2176 276 257 same -0.82 | same 0.40
+chisel_strike | 2149 2091 320 262 worse -2.40 | 2195 2151 328 284 same -1.78 | worse -2.95
+blind_swing | 2137 2088 185 136 worse -2.73 | 2199 2152 175 128 worse -2.70 | worse -3.84
+rockfall | 2183 2022 229 68 worse -9.34 | 2247 2081 246 80 worse -9.19 | worse -13.10
+rope_line | 2124 1989 322 187 worse -5.98 | 2198 2047 339 188 worse -6.58 | worse -8.89
+lamp_oil | 2118 1872 480 234 worse -9.21 | 2184 1947 487 250 worse -8.73 | worse -12.68
+flare | 2118 1989 217 88 worse -7.39 | 2184 2045 229 90 worse -7.78 | worse -10.73
+douse | 2118 2005 202 89 worse -6.62 | 2184 2058 210 84 worse -7.35 | worse -9.88
+chalk_the_wall | 2112 2279 220 387 better 6.78 | 2172 2323 218 369 better 6.23 | better 9.20
+belay_rig | 2081 2123 152 194 better 2.26 | 2098 2185 139 226 better 4.55 | better 4.84
+night_eyes | 2187 2100 146 59 worse -6.08 | 2225 2160 144 79 worse -4.35 | worse -7.35
+single_jack | 2101 2098 228 225 same -0.14 | 2155 2162 242 249 same 0.32 | same 0.13
+double_jack | 2134 2060 181 107 worse -4.36 | 2204 2135 185 116 worse -3.98 | worse -5.89
+sledgehammer | 2104 2071 179 146 same -1.83 | 2190 2132 185 127 worse -3.28 | worse -3.61
+crowbar | 2122 2053 261 192 worse -3.24 | 2224 2107 301 184 worse -5.31 | worse -6.07
+follow_through | 2149 2048 300 199 worse -4.52 | 2180 2100 302 222 worse -3.49 | worse -5.66
+scree | 2108 2090 249 231 same -0.82 | 2183 2159 272 248 same -1.05 | same -1.33
+spit_and_grip | 2118 2282 123 287 better 8.10 | 2184 2313 129 258 better 6.56 | better 10.38
+blasting_charge | 2103 2108 116 121 same 0.32 | 2192 2155 125 88 worse -2.54 | same -1.51
+shore_up | 2126 2072 299 245 worse -2.32 | 2196 2148 300 252 worse -2.04 | worse -3.08
+sure_footing | 2086 2656 126 696 better 19.88 | 2160 2749 111 700 better 20.68 | better 28.68
+abseil | 2119 1946 341 168 worse -7.67 | 2192 2041 348 197 worse -6.47 | worse -9.98
+boulder_wall | 2118 2145 177 204 same 1.38 | 2182 2228 176 222 better 2.31 | better 2.62
+catch_your_breath | 2116 2169 154 207 better 2.79 | 2184 2246 164 226 better 3.14 | better 4.20
+double_knot | 2116 2119 275 278 same 0.13 | 2191 2197 281 287 same 0.25 | same 0.27
+clove_hitch | 2130 2154 283 307 same 0.99 | 2180 2204 259 283 same 1.03 | same 1.43
+hold_fast | 2083 2549 33 499 better 20.20 | 2158 2627 39 508 better 20.05 | better 28.46
+take_cover | 2116 2147 162 193 same 1.65 | 2180 2187 175 182 same 0.37 | same 1.42
+aimed_blow | 2119 2097 246 224 same -1.01 | 2175 2149 264 238 same -1.16 | same -1.54
+by_lamplight | 2155 2061 211 117 worse -5.19 | 2218 2117 213 112 worse -5.60 | worse -7.63
+lantern_swing | 2139 2070 263 194 worse -3.23 | 2215 2140 259 184 worse -3.56 | worse -4.80
+polish_the_glass | 2101 2306 206 411 better 8.25 | 2162 2388 185 411 better 9.26 | better 12.38
+turn_up_the_wick | 2118 2159 250 291 same 1.76 | 2184 2269 247 332 better 3.53 | better 3.76
+burn_the_oil | 2118 1909 325 116 worse -9.95 | 2184 1996 320 132 worse -8.84 | worse -13.29
+magnesium_flash | 2118 1984 223 89 worse -7.59 | 2184 2010 248 74 worse -9.70 | worse -12.23
+light_the_way | 2118 1996 216 94 worse -6.93 | 2184 2048 220 84 worse -7.80 | worse -10.41
+limelight | 2118 2063 119 64 worse -4.07 | 2184 2093 161 70 worse -5.99 | worse -7.18
+knife_in_the_dark | 2105 2163 233 291 better 2.53 | 2184 2198 236 250 same 0.64 | better 2.27
+strike_unseen | 2117 2101 103 87 same -1.16 | 2163 2147 120 104 same -1.07 | same -1.57
+feel_the_way | 2118 1909 338 129 worse -9.67 | 2184 1968 335 119 worse -10.14 | worse -14.00
+hide_in_the_dark | 2117 2113 255 251 same -0.18 | 2192 2173 257 238 same -0.85 | same -0.73
+eyes_adjust | 2118 2104 171 157 same -0.77 | 2184 2202 178 196 same 0.93 | same 0.15
+night_work | 2118 1903 351 136 worse -9.74 | 2184 1933 357 106 worse -11.66 | worse -15.12
+lights_out | 2163 2040 205 82 worse -7.26 | 2233 2081 229 77 worse -8.69 | worse -11.29
+snuff_the_wick | 2118 1894 328 104 worse -10.78 | 2184 1964 342 122 worse -10.21 | worse -14.83
+close_the_shutter | 2112 2089 275 252 same -1.00 | 2196 2146 334 284 worse -2.01 | worse -2.16
+embrace_the_dark | 2118 1998 163 43 worse -8.36 | 2184 2077 158 51 worse -7.40 | worse -11.14
+point_chisel | 2083 2283 194 394 better 8.25 | 2124 2304 207 387 better 7.39 | better 11.05
+barbed_hook | 2103 2143 139 179 better 2.24 | 2168 2189 143 164 same 1.20 | better 2.44
+splinter | 2114 2022 197 105 worse -5.29 | 2197 2099 203 105 worse -5.58 | worse -7.69
+handful_of_hooks | 2118 2077 259 218 same -1.88 | 2184 2082 295 193 worse -4.62 | worse -4.60
+hook_and_line | 2118 2140 262 284 same 0.94 | 2187 2178 260 251 same -0.40 | same 0.40
+stone_saw | 2123 2115 111 103 same -0.55 | 2184 2163 112 91 same -1.47 | same -1.42
+feather_and_wedge | 2118 2041 210 133 worse -4.16 | 2184 2163 183 162 same -1.13 | worse -3.74
+chip_away | 2102 2159 202 259 better 2.65 | 2163 2171 242 250 same 0.36 | better 2.11
+unseen_hooks | 2118 2005 209 96 worse -6.47 | 2184 2073 210 99 worse -6.31 | worse -9.04
+gaff_hook | 2122 2077 265 220 worse -2.04 | 2176 2136 266 226 same -1.80 | worse -2.72
+open_the_seam | 2118 2114 111 107 same -0.27 | 2184 2135 124 75 worse -3.47 | worse -2.60
+carbide_lamp | 1978 2120 108 250 better 7.50 | 2059 2192 98 231 better 7.33 | better 10.49
+hobnail_boots | 1884 2147 62 325 better 13.37 | 1917 2223 52 358 better 15.11 | better 20.16
+whetstone | 2138 2114 150 126 same -1.44 | 2184 2164 147 127 same -1.21 | same -1.88
+polished_mirror | 1901 2140 106 345 better 11.25 | 1953 2201 110 358 better 11.46 | better 16.06
+smoked_goggles | 2132 2106 185 159 same -1.40 | 2192 2177 189 174 same -0.79 | same -1.54
+ear_trumpet | 2359 2047 433 121 worse -13.26 | 2416 2134 406 124 worse -12.25 | worse -18.04
+rock_sack | 2025 2126 150 251 better 5.04 | 2107 2175 163 231 better 3.43 | better 5.99
+trotline | 2056 2124 160 228 better 3.45 | 2149 2184 172 207 same 1.80 | better 3.72
+padded_harness | 2244 2092 315 163 worse -6.95 | 2267 2159 289 181 worse -4.98 | worse -8.44
+leather_apron | 1738 2182 61 505 better 18.66 | 1746 2248 52 554 better 20.39 | better 27.63
+tin_whistle | 2118 2110 116 108 same -0.53 | 2199 2175 135 111 same -1.53 | same -1.48
+spare_wick | 2118 2066 773 721 same -1.35 | 2184 2148 799 763 same -0.91 | same -1.59
+canary_cage | 2118 2198 668 748 better 2.13 | 2184 2234 697 747 same 1.32 | better 2.43
+old_helmet | 2118 3292 467 1641 better 25.57 | 2184 3346 466 1628 better 25.39 | better 36.04
+climbing_gloves | 2118 3231 483 1596 better 24.41 | 2184 3229 534 1579 better 22.73 | better 33.33
+glowstone | 2118 2271 658 811 better 3.99 | 2184 2299 695 810 better 2.96 | better 4.91
+water_flask | 2118 3149 483 1514 better 23.07 | 2184 3214 514 1544 better 22.70 | better 32.37
+lucky_carabiner | 2118 2983 450 1315 better 20.59 | 2184 3045 462 1323 better 20.38 | better 28.97
+brass_compass | 2118 2192 670 744 same 1.97 | 2184 2225 697 738 same 1.08 | better 2.15
+seep_flask | 2118 4423 268 2573 better 43.24 | 2184 4464 236 2516 better 43.46 | better 61.31
+chalk_bag | 2118 3916 333 2131 better 36.22 | 2184 3968 326 2110 better 36.15 | better 51.17
+blasting_caps | 2118 2604 624 1110 better 11.67 | 2184 2621 639 1076 better 10.55 | better 15.72
+rusty_hooks | 2118 2567 612 1061 better 10.98 | 2184 2576 623 1015 better 9.69 | better 14.62
+oil_can | 2118 1921 952 755 worse -4.77 | 2184 1947 981 744 worse -5.71 | worse -7.41
+leather_sling | 2118 2778 733 1393 better 14.31 | 2184 2804 751 1371 better 13.46 | better 19.64
+oilskin_coat | 2118 2695 550 1127 better 14.09 | 2184 2740 569 1125 better 13.51 | better 19.51
+shuttered_lantern | 2118 2684 531 1097 better 14.03 | 2184 2726 535 1077 better 13.50 | better 19.47
+tin_reflector | 2118 3746 294 1922 better 34.58 | 2184 3820 332 1968 better 34.11 | better 48.57
+field_notebook | 2118 2738 577 1197 better 14.72 | 2184 2744 591 1151 better 13.42 | better 19.90
+smelling_salts | 2118 3196 435 1513 better 24.42 | 2184 3247 435 1498 better 24.18 | better 34.37
+obsidian_charm | 2118 3476 371 1729 better 29.63 | 2184 3493 384 1693 better 28.72 | better 41.27
+knotted_cord | 2118 3861 283 2026 better 36.27 | 2184 3826 312 1954 better 34.49 | better 50.05
+tally_stick | 2118 2478 654 1014 better 8.81 | 2184 2555 676 1047 better 8.94 | better 12.55
+glowworm_jar | 2118 2232 673 787 better 2.98 | 2184 2258 713 787 same 1.91 | better 3.46
+string_of_bells | 2118 2401 606 889 better 7.32 | 2184 2491 609 916 better 7.86 | better 10.74
+echo_whistle | 2118 2661 541 1084 better 13.47 | 2184 2709 581 1106 better 12.78 | better 18.56
+
+verdicts that differ between the halves or the whole: 17
+chisel_strike: worse same -> worse (z -2.95)
+sledgehammer: same worse -> worse (z -3.61)
+blasting_charge: same worse -> same (z -1.51)
+boulder_wall: same better -> better (z 2.62)
+turn_up_the_wick: same better -> better (z 3.76)
+knife_in_the_dark: better same -> better (z 2.27)
+close_the_shutter: same worse -> worse (z -2.16)
+barbed_hook: better same -> better (z 2.44)
+handful_of_hooks: same worse -> worse (z -4.60)
+feather_and_wedge: worse same -> worse (z -3.74)
+chip_away: better same -> better (z 2.11)
+gaff_hook: worse same -> worse (z -2.72)
+open_the_seam: same worse -> worse (z -2.60)
+trotline: better same -> better (z 3.72)
+canary_cage: better same -> better (z 2.43)
+brass_compass: same same -> better (z 2.15)
+glowworm_jar: better same -> better (z 3.46)

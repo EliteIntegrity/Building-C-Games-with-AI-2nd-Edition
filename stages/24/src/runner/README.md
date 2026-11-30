@@ -1,0 +1,119 @@
+# src/runner
+
+## What It Does
+
+The runner, `runner.exe`, plays fights without a window, through the same
+front as the game, with the cards, enemies and finds from the data files,
+and prints every event, or replays a saved fight or run, to its hash or as
+far as it goes. The runner check, `tests/CheckRunner.cmake`, replays every
+golden record with it.
+
+When a fight ends, the game saves it in a `saves` folder next to
+`Wickdown.exe`, in a file named after the fight's foe and its seed, such as
+`crawler-7.txt` or `bats-7.txt`, and the same for the worm and the mother.
+The dev screen's Save button saves the record so far in the same folder,
+in a file named after the foe, the seed and how many choices it holds, such
+as `crawler-7-dev-12.txt`, so a bug found there comes with its replay. A
+save is a `rules::SavedFight`: three lines that say how the fight began,
+and then its record, just as `Record::toText()` writes it, which the shared
+`Record.h` keeps as it was. From Chapter 14, the dev screen's commands are
+lines of the record too: `give heavy_hammer` gives the hero that card,
+`health 20` sets the hero's health to 20, and `health 5 0` sets the enemy
+at place 0 to 5:
+
+```text
+foe bats
+deck every_card
+finds glowstone
+version 2
+seed 7
+play 0 1
+```
+
+The foe is `crawler`, the Pale Crawler; `bats`, two Drip Bats; `worm`, the
+Tunnel Worm; or `mother`, the Swarm Mother. The deck is `starting` or
+`every_card`, and `finds` is followed by each find's id, or by nothing for
+none. The game and the runner both make the fight from
+`rules::starterFight()`, with the deck from the save and the starting deck
+and health from `data/tuning.json`, so the runner can replay any fight the
+game saves. A record on its own, such as the golden record, is a save that
+doesn't say how its fight began, so the runner gives it the starting deck
+and no find. The foe is the one named after the record, if one is, or else
+the one the save says, or else the one the file's name starts with, as the
+game names them. Told nothing, with a name that starts with no foe's, such
+as `first_fight.txt`, it takes the Pale Crawler.
+
+`runner replay` prints the fight's final hash, as 16 hexadecimal digits. A
+fight the game saves as it ends is over, so if a save's choices run out
+while its fight is still going, `runner replay` says so, prints no hash,
+and exits with 1, as it does for the dev screen's record so far.
+`runner events` replays any save as far as its choices go, prints every
+event, with where each hit and Guard came from and its parts, and then the
+hash, or that the fight is still going, and exits with 0 unless the fight
+refuses a choice. With no command, the runner ends three turns of the
+fight against the Pale Crawler from seed 7, with the starting deck and no
+find, and prints every event, and `runner.exe bats`, `runner.exe worm` and
+`runner.exe mother` do the same against the other foes. From Chapter 19,
+it replays a run's save too, `run.txt`, as `RunReplay.h` says.
+
+The golden records are in `tests/records`, each with its hash in the file
+of the same name ending .hash, and the runner check replays every one of
+them to its hash. It fails on a record with no hash, and a hash with no
+record. `first_fight.txt` is the first fight, a record on its own, which
+the contracts replay too. The others are saves, just as the game saves
+them, with the starting deck and no find, one for each of the other foes,
+so the replays cover chance and called enemies:
+
+- `bats-1.txt`, won against two Drip Bats, where the first one's death
+  gives the other 2 Might.
+- `worm-1.txt`, won against the Tunnel Worm, whose chance picks Lash and
+  then Crush, and whose rule acts once it's below half health.
+- `mother-10.txt`, lost to the Swarm Mother, whose chance picks Sting and
+  Shelter, which guards her Drip Bats too. She calls four times: twice two
+  Drip Bats come, once none do, since five enemies are alive, and last two
+  come after two of the others have died.
+- From Chapter 22's review, `run-22.txt`, a run's record, from seed 22
+  with the data files as they are, whose twenty choices go down to a
+  fight, win it, take none of its cards, and come upon two discoveries,
+  the second of which offers cards, so the run's own choices replay to a
+  hash too. The runner check replays a record whose
+  first line is `run` with `runner run`, as the game's `run.txt`.
+
+In `tests/records/old` is `run-22-version-2.txt`, the same run's record as
+version 2 of the rules saved it, kept to show that a record from an older
+version is set aside, never replayed: the runner check and our own tests
+both hold it to that.
+
+When the rules change on purpose, `RULES_VERSION` goes up, and the records
+are made again before their hashes: the first fight as its contract says,
+and each of the others by playing a fight against its foe in the game until
+it covers what the record is there for, and copying the save there. A new
+golden record can be any fight the game saves. A run's record gets the new
+version in its version line, if its choices are still allowed, and the one
+made before is kept in `tests/records/old`. The commands that save each
+hash are in `AGENTS.md`.
+
+The book's Chapter 7 test keeps its own golden record in
+`tests/book/records`, apart from ours: our first fight from seed 42, which
+that test played and saved the first time it ran, with the hash in decimal,
+as the book's test writes it. When `RULES_VERSION` goes up, delete both
+files there and run `book_tests.exe` once to make them again.
+
+## What It May Use
+
+`rules`, `content` and, once it's built, the bot, as the include check
+allows. No SDL and no screens, so it's a console program that runs
+anywhere the tests do.
+
+## Where to Start Reading
+
+`main.cpp`, which reads the command and plays or replays the fight, then
+`RunReplay.h` and `RunReplay.cpp`, which replay a run. What it replays is
+`rules/SavedFight.h` and `rules/Record.h`.
+
+## Its Files
+
+- `CMakeLists.txt`: the runner program, `runner.exe`.
+- `RunReplay.cpp`: replaying a run's save.
+- `RunReplay.h`: replaying a run's save.
+- `main.cpp`: the runner's commands.

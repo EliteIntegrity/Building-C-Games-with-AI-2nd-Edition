@@ -1,0 +1,6 @@
+long_lines.h: line 3 is 81 characters long, more than 80
+long_lines.h: line 4 is 81 characters long, more than 80
+long_file.cmake: is 11 lines long, more than 10
+no_last_newline.ps1: is 11 lines long, more than 10
+deeper/CMakeLists.txt: line 2 is 81 characters long, more than 80
+long_page.html.in: line 2 is 81 characters long, more than 80

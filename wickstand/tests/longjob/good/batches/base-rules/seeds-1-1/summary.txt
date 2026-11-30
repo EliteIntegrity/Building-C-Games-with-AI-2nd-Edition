@@ -1,0 +1,6 @@
+# 1 runs from seed 1, played by bot, leaning toward no upgrade, by version 0.5.0
+seed 1: won at 10:00 (72000 steps), level 11, hurt most by pale crawlers, 70% of 101, took heavy_pick 1, stout_heart 2
+# 1 runs: won 1, fell 0, still going 0, crashed 0
+# lasted 6:00 on average
+# hurt by pale crawlers 80%, elder crawlers 20%, drip bats 0%, 90 a run
+# level 9.0 on average

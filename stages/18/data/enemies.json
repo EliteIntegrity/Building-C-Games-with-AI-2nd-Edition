@@ -1,0 +1,962 @@
+[
+  {
+    "id": "pale_crawler",
+    "name": "Pale Crawler",
+    "health": 24,
+    "moves": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 6, "target": "hero"}
+        ]
+      },
+      {
+        "id": "hunker",
+        "name": "Hunker",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 8, "target": "self"}
+        ]
+      }
+    ],
+    "pattern": ["bite", "bite", "hunker"]
+  },
+  {
+    "id": "drip_bat",
+    "name": "Drip Bat",
+    "health": 10,
+    "moves": [
+      {
+        "id": "swoop",
+        "name": "Swoop",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 3, "target": "hero"}
+        ]
+      }
+    ],
+    "pattern": ["swoop"],
+    "triggers": [
+      {
+        "moment": "enemy_died",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 2,
+           "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tunnel_worm",
+    "name": "Tunnel Worm",
+    "health": 30,
+    "moves": [
+      {
+        "id": "crush",
+        "name": "Crush",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 12, "target": "hero"}
+        ]
+      },
+      {
+        "id": "lash",
+        "name": "Lash",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 6, "times": 2, "target": "hero"}
+        ]
+      },
+      {
+        "id": "burrow",
+        "name": "Burrow",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 14, "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "strike",
+        "picks": [
+          {"move": "crush", "weight": 2},
+          {"move": "lash", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["strike", "burrow"],
+    "rules": [
+      {"when": "health_below_half", "move": "crush"}
+    ]
+  },
+  {
+    "id": "swarm_mother",
+    "name": "Swarm Mother",
+    "health": 50,
+    "moves": [
+      {
+        "id": "sting",
+        "name": "Sting",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 8, "target": "hero"}
+        ]
+      },
+      {
+        "id": "shelter",
+        "name": "Shelter",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 6, "target": "all_enemies"}
+        ]
+      },
+      {
+        "id": "call",
+        "name": "Call the Swarm",
+        "kind": "trick",
+        "effects": [
+          {"do": "summon", "amount": 2, "enemy": "drip_bat"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "brood",
+        "picks": [
+          {"move": "sting", "weight": 2},
+          {"move": "shelter", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["brood", "brood", "call"]
+  },
+  {
+    "id": "wick_moth",
+    "name": "Wick Moth",
+    "health": 12,
+    "moves": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 4, "target": "hero"},
+          {"do": "change_light", "amount": -1}
+        ]
+      }
+    ],
+    "pattern": ["bite"]
+  },
+  {
+    "id": "rock_mimic",
+    "name": "Rock Mimic",
+    "health": 20,
+    "moves": [
+      {
+        "id": "settle",
+        "name": "Settle",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 10, "target": "self"}
+        ]
+      },
+      {
+        "id": "slam",
+        "name": "Slam",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 11, "target": "hero"}
+        ]
+      }
+    ],
+    "pattern": ["settle", "slam"]
+  },
+  {
+    "id": "cave_spider",
+    "name": "Cave Spider",
+    "health": 16,
+    "moves": [
+      {
+        "id": "fang",
+        "name": "Fang",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 3, "target": "hero"},
+          {"do": "apply_status", "status": "bleed", "amount": 2,
+           "target": "hero"}
+        ]
+      },
+      {
+        "id": "spin",
+        "name": "Spin",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 5, "target": "self"}
+        ]
+      }
+    ],
+    "pattern": ["fang", "fang", "spin"]
+  },
+  {
+    "id": "cave_cricket",
+    "name": "Cave Cricket",
+    "health": 16,
+    "moves": [
+      {
+        "id": "kick",
+        "name": "Kick",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 5, "target": "hero"}
+        ]
+      },
+      {
+        "id": "chirp",
+        "name": "Chirp",
+        "kind": "trick",
+        "effects": [
+          {"do": "apply_status", "status": "shaken", "amount": 2,
+           "target": "hero"}
+        ]
+      }
+    ],
+    "pattern": ["kick", "kick", "chirp"]
+  },
+  {
+    "id": "dust_beetle",
+    "name": "Dust Beetle",
+    "health": 9,
+    "moves": [
+      {
+        "id": "nip",
+        "name": "Nip",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 3, "target": "hero"}
+        ]
+      },
+      {
+        "id": "curl",
+        "name": "Curl Up",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 5, "target": "self"}
+        ]
+      }
+    ],
+    "pattern": ["nip", "curl"]
+  },
+  {
+    "id": "glowworm_swarm",
+    "name": "Glowworm Swarm",
+    "health": 28,
+    "moves": [
+      {
+        "id": "nibble",
+        "name": "Nibble",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 2, "times": 4, "target": "hero"}
+        ]
+      },
+      {
+        "id": "cluster",
+        "name": "Cluster",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 7, "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "drift",
+        "picks": [
+          {"move": "nibble", "weight": 3},
+          {"move": "cluster", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["drift"],
+    "triggers": [
+      {
+        "moment": "hurt",
+        "effects": [
+          {"do": "change_light", "amount": 1}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gas_pocket",
+    "name": "Gas Pocket",
+    "health": 18,
+    "moves": [
+      {
+        "id": "swell",
+        "name": "Swell",
+        "kind": "trick",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 3,
+           "target": "self"}
+        ]
+      },
+      {
+        "id": "seep",
+        "name": "Seep",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 8, "target": "self"}
+        ]
+      },
+      {
+        "id": "burst",
+        "name": "Burst",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 10, "target": "hero"},
+          {"do": "set_light", "amount": 0}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "brew",
+        "picks": [
+          {"move": "swell", "weight": 1},
+          {"move": "seep", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["swell", "swell", "brew", "burst"]
+  },
+  {
+    "id": "silt_crab",
+    "name": "Silt Crab",
+    "health": 26,
+    "moves": [
+      {
+        "id": "pinch",
+        "name": "Pinch",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 4, "times": 2, "target": "hero"}
+        ]
+      },
+      {
+        "id": "snap",
+        "name": "Snap",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 9, "target": "hero"}
+        ]
+      },
+      {
+        "id": "bury",
+        "name": "Bury",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 10, "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "claws",
+        "picks": [
+          {"move": "pinch", "weight": 2},
+          {"move": "snap", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["claws", "claws", "bury"]
+  },
+  {
+    "id": "pale_leech",
+    "name": "Pale Leech",
+    "health": 22,
+    "moves": [
+      {
+        "id": "latch",
+        "name": "Latch On",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 7, "target": "hero"},
+          {"do": "heal", "amount": 4, "target": "self"}
+        ]
+      },
+      {
+        "id": "drift",
+        "name": "Drift",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 6, "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "feed",
+        "picks": [
+          {"move": "latch", "weight": 2},
+          {"move": "drift", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["feed"]
+  },
+  {
+    "id": "blind_eel",
+    "name": "Blind Eel",
+    "health": 40,
+    "moves": [
+      {
+        "id": "snap",
+        "name": "Snap",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 8, "target": "hero",
+           "condition": "not_dark"},
+          {"do": "damage", "amount": 12, "target": "hero",
+           "condition": "in_dark"}
+        ]
+      },
+      {
+        "id": "thrash",
+        "name": "Thrash",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 3, "times": 3, "target": "hero",
+           "condition": "not_dark"},
+          {"do": "damage", "amount": 5, "times": 3, "target": "hero",
+           "condition": "in_dark"}
+        ]
+      },
+      {
+        "id": "coil",
+        "name": "Coil",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 9, "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "hunt",
+        "picks": [
+          {"move": "snap", "weight": 2},
+          {"move": "thrash", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["hunt", "hunt", "coil"]
+  },
+  {
+    "id": "lost_prospector",
+    "name": "Lost Prospector",
+    "health": 40,
+    "moves": [
+      {
+        "id": "pick",
+        "name": "Rusted Pick",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 9, "target": "hero"},
+          {"do": "apply_status", "status": "shaken", "amount": 1,
+           "target": "hero"}
+        ]
+      },
+      {
+        "id": "dig_in",
+        "name": "Dig In",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 10, "target": "self"}
+        ]
+      },
+      {
+        "id": "old_song",
+        "name": "Old Song",
+        "kind": "trick",
+        "effects": [
+          {"do": "apply_status", "status": "shaken", "amount": 2,
+           "target": "hero"},
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "habit",
+        "picks": [
+          {"move": "pick", "weight": 2},
+          {"move": "dig_in", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["habit", "habit", "old_song"]
+  },
+  {
+    "id": "stone_eater",
+    "name": "Stone Eater",
+    "health": 48,
+    "moves": [
+      {
+        "id": "grind",
+        "name": "Grind",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 14, "target": "hero"}
+        ]
+      },
+      {
+        "id": "swallow",
+        "name": "Swallow Stones",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 8, "target": "self"},
+          {"do": "apply_status", "status": "footing", "amount": 2,
+           "target": "self"}
+        ]
+      },
+      {
+        "id": "spit",
+        "name": "Spit Gravel",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 3, "times": 3, "target": "hero"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "feed",
+        "picks": [
+          {"move": "swallow", "weight": 2},
+          {"move": "spit", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["feed", "feed", "grind"]
+  },
+  {
+    "id": "pale_listener",
+    "name": "Pale Listener",
+    "health": 32,
+    "moves": [
+      {
+        "id": "lash",
+        "name": "Lash",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 9, "target": "hero"}
+        ]
+      },
+      {
+        "id": "shriek",
+        "name": "Shriek",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 4, "target": "hero"},
+          {"do": "apply_status", "status": "exposed", "amount": 2,
+           "target": "hero"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "hear",
+        "picks": [
+          {"move": "lash", "weight": 2},
+          {"move": "shriek", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["hear"],
+    "triggers": [
+      {
+        "moment": "card_played",
+        "effects": [
+          {"do": "guard", "amount": 2, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cave_shade",
+    "name": "Cave Shade",
+    "health": 36,
+    "moves": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 7, "target": "hero"}
+        ]
+      },
+      {
+        "id": "fade",
+        "name": "Fade",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 8, "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "stalk",
+        "picks": [
+          {"move": "claw", "weight": 2},
+          {"move": "fade", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["stalk"],
+    "triggers": [
+      {
+        "moment": "light_fell",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lamp_thief",
+    "name": "Lamp Thief",
+    "health": 68,
+    "moves": [
+      {
+        "id": "grab",
+        "name": "Grab",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 7, "target": "hero"},
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self", "condition": "not_dark"},
+          {"do": "change_light", "amount": -2}
+        ]
+      },
+      {
+        "id": "slash",
+        "name": "Slash",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 4, "times": 2, "target": "hero"},
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self", "condition": "not_dark"},
+          {"do": "change_light", "amount": -2}
+        ]
+      },
+      {
+        "id": "pocket",
+        "name": "Pocket It",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 10, "target": "self"},
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self", "condition": "not_dark"},
+          {"do": "change_light", "amount": -2}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "thieve",
+        "picks": [
+          {"move": "grab", "weight": 2},
+          {"move": "slash", "weight": 1},
+          {"move": "pocket", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["thieve"]
+  },
+  {
+    "id": "deep_warden",
+    "name": "Deep Warden",
+    "health": 70,
+    "moves": [
+      {
+        "id": "shield",
+        "name": "Shield Wall",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 12, "target": "self"}
+        ]
+      },
+      {
+        "id": "heft",
+        "name": "Heft",
+        "kind": "trick",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 3,
+           "target": "self"}
+        ]
+      },
+      {
+        "id": "cleave",
+        "name": "Cleave",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 18, "target": "hero"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "ready",
+        "picks": [
+          {"move": "shield", "weight": 2},
+          {"move": "heft", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["ready", "ready", "cleave"],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "guard", "amount": 4, "target": "self"}
+        ]
+      }
+    ],
+    "rules": [
+      {"when": "health_below_half", "move": "cleave"}
+    ]
+  },
+  {
+    "id": "moth_queen",
+    "name": "Moth Queen",
+    "health": 60,
+    "moves": [
+      {
+        "id": "wingbeat",
+        "name": "Wingbeat",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 9, "target": "hero"}
+        ]
+      },
+      {
+        "id": "dust",
+        "name": "Wing Dust",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 3, "target": "hero"},
+          {"do": "apply_status", "status": "shaken", "amount": 1,
+           "target": "hero"},
+          {"do": "change_light", "amount": -1}
+        ]
+      },
+      {
+        "id": "call",
+        "name": "Call the Moths",
+        "kind": "trick",
+        "effects": [
+          {"do": "summon", "amount": 1, "enemy": "wick_moth"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "flutter",
+        "picks": [
+          {"move": "wingbeat", "weight": 2},
+          {"move": "dust", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["flutter", "flutter", "call"]
+  },
+  {
+    "id": "pale_twin",
+    "name": "Pale Twin",
+    "health": 36,
+    "moves": [
+      {
+        "id": "reach",
+        "name": "Reach",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 8, "target": "hero"}
+        ]
+      },
+      {
+        "id": "mirror",
+        "name": "Mirror",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 6, "target": "all_enemies"}
+        ]
+      },
+      {
+        "id": "wail",
+        "name": "Wail",
+        "kind": "trick",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 4,
+           "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "echo",
+        "picks": [
+          {"move": "reach", "weight": 2},
+          {"move": "mirror", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["echo"],
+    "rules": [
+      {"when": "alone", "move": "wail"}
+    ]
+  },
+  {
+    "id": "unlit",
+    "name": "Unlit",
+    "health": 150,
+    "moves": [
+      {
+        "id": "grasp",
+        "name": "Grasp",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 10, "target": "hero"}
+        ]
+      },
+      {
+        "id": "engulf",
+        "name": "Engulf",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 6, "times": 2, "target": "hero"}
+        ]
+      },
+      {
+        "id": "shroud",
+        "name": "Shroud",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 15, "target": "self"}
+        ]
+      },
+      {
+        "id": "smother",
+        "name": "Smother",
+        "kind": "trick",
+        "effects": [
+          {"do": "set_light", "amount": 0}
+        ]
+      },
+      {
+        "id": "devour",
+        "name": "Devour",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 24, "target": "hero"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "reach",
+        "picks": [
+          {"move": "grasp", "weight": 2},
+          {"move": "engulf", "weight": 2},
+          {"move": "shroud", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["reach", "reach", "smother"],
+    "triggers": [
+      {
+        "moment": "turn_end",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 2,
+           "target": "self", "condition": "in_dark"}
+        ]
+      }
+    ],
+    "rules": [
+      {"when": "in_dark", "move": "devour"},
+      {"when": "health_below_half", "move": "smother"}
+    ]
+  },
+  {
+    "id": "last_lamplighter",
+    "name": "Last Lamplighter",
+    "health": 140,
+    "moves": [
+      {
+        "id": "brand",
+        "name": "Brand",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 12, "target": "hero"}
+        ]
+      },
+      {
+        "id": "glare",
+        "name": "Glare",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 5, "target": "hero"},
+          {"do": "apply_status", "status": "exposed", "amount": 2,
+           "target": "hero"}
+        ]
+      },
+      {
+        "id": "sparks",
+        "name": "Sparks",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 4, "times": 3, "target": "hero"}
+        ]
+      },
+      {
+        "id": "rekindle",
+        "name": "Rekindle",
+        "kind": "guard",
+        "effects": [
+          {"do": "set_light", "amount": 10},
+          {"do": "guard", "amount": 14, "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "tend",
+        "picks": [
+          {"move": "brand", "weight": 2},
+          {"move": "glare", "weight": 1},
+          {"move": "sparks", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["tend", "tend", "rekindle"],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 2,
+           "target": "self", "condition": "light_at_least",
+           "conditionAmount": 8}
+        ]
+      }
+    ],
+    "rules": [
+      {"when": "health_below_half", "move": "rekindle"}
+    ]
+  }
+]

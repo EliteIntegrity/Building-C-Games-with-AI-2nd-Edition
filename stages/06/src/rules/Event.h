@@ -1,0 +1,40 @@
+#pragma once
+#include "Card.h"
+
+namespace rules
+{
+
+// Who an event is about, when it isn't an enemy. The enemies are numbered
+// from 0, from left to right
+constexpr int HERO = -1;
+
+// The things that can happen in a fight. Each chapter adds more.
+// StaminaChanged, GuardGained, GuardLost and DrawPileRefilled are never for 0
+enum class EventKind
+{
+    FightStarted,
+    TurnStarted,      // amount: the turn's number
+    TurnEnded,
+    Drew,             // card: the card drawn into the hand
+    Played,           // card; who: the enemy it was played at, or HERO
+    Discarded,        // card: the card put on the discard pile
+    DrawPileRefilled, // amount: how many cards came from the discard pile
+    StaminaChanged,   // amount: the change, such as -1 or 3
+    GuardGained,      // who; amount: how much
+    GuardLost,        // who; amount: how much ran out as their turn started
+    Damaged,          // who; amount: the health lost; blocked: Guard lost
+    Died,             // who
+    FightWon,
+};
+
+// One thing that happened
+struct Event
+{
+    EventKind kind = EventKind::FightStarted;
+    int who = HERO;
+    int amount = 0;
+    int blocked = 0;   // for Damaged: how much of the hit Guard stopped
+    Card card;         // for Drew, Played and Discarded: which card
+};
+
+}

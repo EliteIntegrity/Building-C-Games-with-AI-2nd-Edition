@@ -1,0 +1,471 @@
+# The Map of the Code
+
+Each source file, with the first sentence of the comment it opens with.
+The docs check writes this file, so it's never edited by hand.
+
+- `CMakeLists.txt`: Builds Wickdown, a C++20 deckbuilder that uses SDL3: the rules, the content, from Chapter 26 the bot, the platform, the sound, the screens and the drawing layer they draw through, each a library of its own, and the programs that use them, the game, the runner, the two test programs and the real canvas's harness.
+- `check.ps1`: Builds every preset and runs every check, and stops at the first failure, so a failed build can't pass for a good one.
+- `src/bot/Bot.cpp`: The bot's rules of thumb for a fight, as Bot.h's chooseInFight() says: finish, block, ready, hit and light, and the names of all ten.
+- `src/bot/Bot.h`: The bot, from Chapter 26: a player in code, which picks one of the legal Choices from what a player sees, by the rules of thumb in docs/BOT.md.
+- `src/bot/CMakeLists.txt`: The bot, from Chapter 26: a small library that picks one of the legal Choices from a fight's View or a run's, and the catalog, by the rules of thumb in docs/BOT.md.
+- `src/bot/Count.cpp`: How the bot counts, as Count.h says.
+- `src/bot/Count.h`: How the bot counts, as "How It Counts" in docs/BOT.md says: only what the View and the catalog show, with the design's numbers, and no more.
+- `src/bot/RunRules.cpp`: The bot's rules of thumb for a run, outside its fights, as Bot.h's chooseInRun() says: lean, path, suit, camp and option, with the leanings.
+- `src/content/CMakeLists.txt`: The content part: loads the data files in data/ into the catalog, checks them against every rule in docs/DATA.md, and hands over either the catalog or a list of clear problems.
+- `src/content/Cards.cpp`: The reader of cards.json, as docs/DATA.md gives it: each card, its effects, its rarity and its mended form, and a gear card's triggers and perks.
+- `src/content/Discoveries.cpp`: The reader of discoveries.json, from Chapter 16, as docs/DATA.md gives it
+- `src/content/Effects.cpp`: The readers of effects, which cards, enemies and triggers share, as docs/DATA.md gives them: each effect's kind, amount, target, condition and the fields its kind has.
+- `src/content/Encounters.cpp`: The reader of encounters.json, from Chapter 16, as docs/DATA.md gives it
+- `src/content/Enemies.cpp`: The reader of enemies.json, as docs/DATA.md gives it: each enemy, its moves, its pattern and triggers, and from Chapter 12, its chances, with their picks, and its rules
+- `src/content/Fields.cpp`: The helpers every reader of a data file shares, as Fields.h says: whole numbers, ids, the problems' words, and ObjectReader.
+- `src/content/Fields.h`: The helpers every reader of a data file shares: whole numbers within their limits, usable ids, the problems' words, and ObjectReader, which reads one JSON object's fields.
+- `src/content/Finds.cpp`: The reader of finds.json, as docs/DATA.md gives it
+- `src/content/Fingerprint.cpp`: How fingerprintOf() writes everything the data holds as one text, field by field, to take its hash, as Fingerprint.h says.
+- `src/content/Fingerprint.h`: The data's fingerprint, the rules version's second part, which changes with any name, number or text the data files hold.
+- `src/content/Json.cpp`: How parseJson() reads a data file's JSON with nlohmann/json, noting each field named twice and where reading stopped, as Json.h says.
+- `src/content/Json.h`: Reading a data file's JSON: the value it holds, every field named twice in one object, and where the text stopped being JSON.
+- `src/content/Load.cpp`: How the loader reads the data folder's six files, hands each to its reader, and gives back the catalog or every problem, as Load.h says.
+- `src/content/Load.h`: The content part's front: loading the data files into the catalog and the tuning, or into the list of their problems.
+- `src/content/Outcomes.cpp`: The reader of a discovery's options and their outcomes, from Chapter 16, as docs/DATA.md gives them
+- `src/content/ProblemText.cpp`: problemText(), a problem with the data as a line of text, as ProblemText.h says.
+- `src/content/ProblemText.h`: A problem with the data as a line a program shows: its file, its entry and what's wrong.
+- `src/content/Read.h`: The readers of the data files, one for each file and for the pieces they share, which Load.cpp calls file by file.
+- `src/content/Text.cpp`: checkText(), which checks that the numbers in a card's or a find's text match its effects, its triggers' effects and its perks, as "A Card's or a Find's Text" in docs/DATA.md says, and from Chapter 16 checkOptionText(), which checks an option's text against its outcomes' amounts in the same way, as "An Option's Text" says
+- `src/content/Triggers.cpp`: The readers of triggers and perks, which a gear card, an enemy and a find share, as docs/DATA.md gives them
+- `src/content/TuningFile.cpp`: The reader of tuning.json, as docs/DATA.md gives it: the caver's health and starting deck, from Chapter 16 the run's numbers, and from Chapter 27 the finds a run starts with
+- `src/content/Words.h`: The fixed words the data files' fields may take, as docs/DATA.md gives them, and what each means to the rules.
+- `src/game/CMakeLists.txt`: The game, Wickdown.exe, which wires the parts together.
+- `src/game/DebugFight.cpp`: How the practice fights take the player's keys and clicks, start each fight and save it, as DebugFight.h says.
+- `src/game/DebugFight.h`: The practice fights, which the title opens: one fight at a time, on the card table, away from any run.
+- `src/game/DeviceApp.cpp`: How the game's apps do what the device needs, for every screen alike, as DeviceApp.h says.
+- `src/game/DeviceApp.h`: The game's apps on the device they run on, from Chapter 23: what docs/PLATFORM.md says the device changes, done once for every screen.
+- `src/game/FightOffer.cpp`: How the game makes the choice of fight's options from the catalog and the tuning, and starts the fight chosen, as FightOffer.h says.
+- `src/game/FightOffer.h`: What the choice of fight offers, and how the fight chosen begins, put into the choice's words, since the screens may not include rules/StarterFight.h.
+- `src/game/ProblemApp.cpp`: How ProblemApp shows the data's problems until Escape closes it, as ProblemApp.h says.
+- `src/game/ProblemApp.h`: The game when it can't start, as when the data files have problems: it shows them all.
+- `src/game/RunGame.cpp`: How the game plays a whole run: starting it, making the choices its screens ask for, and showing each screen in turn, as RunGame.h says.
+- `src/game/RunGame.h`: The game, from Chapter 16: a whole run, from the title down the map to the boss, or a fall, wiring the parts together.
+- `src/game/RunGameSaves.cpp`: RunGame's saves: reading the saved run, saying what it is on the title, and saving the run after every choice, with its hash in the log.
+- `src/game/RunGameScreens.cpp`: RunGame's screens: which one shows now, as the run's phase and the mode say, and drawing it, with the mood after it, as RunGame.h says.
+- `src/game/RunGameSound.cpp`: RunGame's sound, from Chapter 20: the real sound handed to every screen, the mood set every frame, and the volumes kept.
+- `src/game/RunSave.cpp`: How the game tells a run that's over, as RunSave.h says.
+- `src/game/RunSave.h`: The names of the run's save and the volumes' file in the saves folder, and whether a run is over.
+- `src/game/main.cpp`: The game's start.
+- `src/platform/App.h`: A program that runs in the window, an App, which SDL's main callbacks hand each event and ask to draw each frame.
+- `src/platform/Assets.cpp`: The assets on Windows, as Assets.h says: every one is ready, asking for one does nothing, and a picture is read from its PNG.
+- `src/platform/Assets.h`: The assets, from Chapter 24: the one way the rest of the game reaches its pictures, sounds and music, whether they've arrived, and asking for them.
+- `src/platform/Browser.cpp`: How the game tells whether it runs in a browser, as Browser.h says: on Windows, it never does, and in the browser's build, from Chapter 24, it always does.
+- `src/platform/Browser.h`: Whether the game runs in a browser, from Chapter 23: the only place in the game that knows.
+- `src/platform/BrowserAssets.cpp`: The assets in the browser's build, from Chapter 24, as Assets.h says: an asset is ready once the page has fetched it, and a picture comes from its copy, which the browser decoded.
+- `src/platform/BrowserPage.cpp`: How the platform reaches the page it runs in, in the browser's build, as BrowserPage.h says: through the page's own script, and its local storage.
+- `src/platform/BrowserPage.h`: The page the game runs in, in the browser's build, from Chapter 24: what the platform's own files ask of it, which only the browser's build has.
+- `src/platform/CMakeLists.txt`: The platform: SDL's main callbacks, the letterboxed window, from Chapter 23 the pointer and where the game runs, the saves folder, and from Chapter 24 the assets.
+- `src/platform/MainCallbacks.cpp`: SDL's main callbacks.
+- `src/platform/MakePage.cmake`: Makes the browser's page folder around the program, as Page.cmake says, from Chapter 24.
+- `src/platform/Page.cmake`: The browser's page, from Chapter 24, as docs/WEB.md says: where the game finds its files in the page's own, and wickdown_page(), which makes the game the page.
+- `src/platform/Pointer.cpp`: How the platform tells that the pointer has left, and from Part 4's review, a finger's release from its touch being called off, as Pointer.h says.
+- `src/platform/Pointer.h`: The pointer, from Chapter 23: a mouse and a finger as one, and when it leaves the window; and from Part 4's review, a finger's release told from its touch being called off.
+- `src/platform/Saves.cpp`: How the platform saves, reads and renames text in the saves folder, in the program's own folder, as Saves.h says, and from Chapter 24, in the browser's build, in the page's local storage.
+- `src/platform/Saves.h`: The saves folder, in the program's own folder, and saving, reading and setting aside a file of text in it.
+- `src/platform/Window.cpp`: How the window opens, letterboxes the game's 1280 by 720 units and turns the pointer's place into them, as Window.h says.
+- `src/platform/Window.h`: The game's window and its renderer, which draws at 1280 by 720 game units and scales that to fit the window, with bars at the edges.
+- `src/rules/Allowed.cpp`: Every choice a fight or a run allows now, from Chapter 26, as Fight.h's and Run.h's allowed() say: each made from canApply(), in their order.
+- `src/rules/Amounts.cpp`: How Amounts.h works out what an effect comes to: whether its condition holds, and the parts of a hit and a Guard.
+- `src/rules/Amounts.h`: What an effect comes to as things are now, as the parts of a hit or a Guard, worked out once for the steps and the intentions alike.
+- `src/rules/CMakeLists.txt`: The rules: a fight, and from Chapter 16 a whole run, in plain C++, with no SDL, no files and no clock.
+- `src/rules/Card.cpp`: needsTarget(), whether a card is played at an enemy, as Card.h says.
+- `src/rules/Card.h`: The vocabulary's cards: their kinds and rarities, a card's definition, as the data files give it, and a card as a fight holds it.
+- `src/rules/Catalog.cpp`: How the catalog finds a card, an enemy, a find, an encounter or a discovery by its id, as Catalog.h says.
+- `src/rules/Catalog.h`: The catalog: every definition in the game, by id, as content loads them from the data files.
+- `src/rules/Choice.h`: The choices: everything a player can do, each a short line of text, and the functions that make each kind.
+- `src/rules/Describe.cpp`: A fight as text: FightState::describe(), and the events as hash() reads them.
+- `src/rules/Describe.h`: A fight's events as text: every field of every event, for the hash, and each event as a line, for the runner and the dev screen.
+- `src/rules/Effect.h`: The vocabulary's effects: the design's fixed list of what a card, a find or an enemy can do, with their targets, conditions and piles.
+- `src/rules/Enemy.cpp`: EnemyDef::findMove(), which finds one of an enemy's moves by its id, as Enemy.h says.
+- `src/rules/Enemy.h`: The vocabulary's enemies: an enemy's definition, its moves, and the chances and rules it plans them by.
+- `src/rules/Event.h`: The events: what changed in a fight or a run, and by how much, which the fronts return for each choice.
+- `src/rules/Fight.cpp`: The front of a fight, as Fight.h says: which choices it allows, making each one through FightSteps, and its state, View and record.
+- `src/rules/Fight.h`: The front of a fight: its choices, its events, its View and its record.
+- `src/rules/FightEffects.cpp`: What each effect does in a fight, as Effect.h and Fight.h say: the parts of FightSteps that carry effects out, and the changes they make.
+- `src/rules/FightSteps.cpp`: The steps a fight is made of, as FightSteps.h says: its start, playing a card, the turns, the enemies' moves, and the dev screen's commands.
+- `src/rules/FightSteps.h`: The steps a fight is made of, each changing the fight's state and adding the events that say what changed.
+- `src/rules/Find.h`: The vocabulary's finds: a find's definition, and a find as the hero holds it in a fight.
+- `src/rules/Hash.h`: The hash: the FNV-1a hash of text, which proves that a replay reached the same end, and takes the data's fingerprint.
+- `src/rules/Map.cpp`: How makeMap() makes a run's map, from Chapter 16, as Map.h says.
+- `src/rules/Map.h`: The vocabulary's map, from Chapter 16: the cave's levels, zones and places, and makeMap(), which makes a run's map.
+- `src/rules/Moments.cpp`: The moments of a fight, and the triggers that act at them, as Fight.h says: the parts of FightSteps that decide whose triggers act at each moment, in what order, and when one passes a trigger by.
+- `src/rules/Outcome.h`: The vocabulary's outcomes, from Chapter 16: what the rewards, camps, traders, caches and discoveries can do, and the encounters.
+- `src/rules/Part.h`: The parts a number is made of, from Chapter 14, so that every number the rules work out explains itself.
+- `src/rules/Perk.h`: The vocabulary's perks: the rules a find or a piece of Gear changes while the hero has it.
+- `src/rules/PerkRules.cpp`: What each perk changes, as PerkRules.h says: the amounts of the hero's perks, the Dark's extra damage, what the Dim shows, and the saving find.
+- `src/rules/PerkRules.h`: The five perks' rules, each in this one place, as Perk.h and Fight.h give them.
+- `src/rules/Plans.cpp`: How each enemy plans its move as the hero's turn starts, as Fight.h says: the parts of FightSteps that ask an enemy's rules, follow its pattern and pick its chances' moves.
+- `src/rules/Record.cpp`: How a record writes itself as text and reads itself back, as Record.h says.
+- `src/rules/Record.h`: The record of a fight: its rules version, its seed and its choices, which it writes and reads as text, and replays.
+- `src/rules/Rng.cpp`: How Rng draws its numbers, the same on every computer, and how each of a run's streams gets its seed, as Rng.h says.
+- `src/rules/Rng.h`: Our own random numbers, which come out the same on every computer and in every browser, and the run's streams of them.
+- `src/rules/Run.cpp`: The front of a run, from Chapter 16, as Run.h says: its choices, handed to RunSteps, and its state, View and fight.
+- `src/rules/Run.h`: The front of a run, from Chapter 16: the choices it allows, and its events, View and record, from the top of the cave to the boss.
+- `src/rules/RunAllows.cpp`: Which choices a run allows, from Chapter 16, as RunSteps.h says.
+- `src/rules/RunOutcomes.cpp`: What each of the design's outcomes does at a place, from Chapter 16, and the offers, finds and wares drawn from a place's stream.
+- `src/rules/RunSetup.cpp`: The setups a run starts from, from Chapter 16, the checks they must pass, and a run's state as text.
+- `src/rules/RunSteps.cpp`: The steps of a run's choices, from Chapter 16: going down the map, the run's fights and what their ends bring, and the choices at each place.
+- `src/rules/RunSteps.h`: The rules a run's choices follow, from Chapter 16: which choices it allows, RunAllows, and the steps that make them, RunSteps.
+- `src/rules/RunView.h`: The run's View, from Chapter 26: what the caver can see of a run, as far as the lamplight reaches, in a header of its own beside the fight's.
+- `src/rules/SavedFight.cpp`: How a saved fight writes itself as text and reads itself back, as SavedFight.h says.
+- `src/rules/SavedFight.h`: A fight as the game saves it: three lines saying how it began, then its record.
+- `src/rules/StarterFight.cpp`: The practice fights' foes and decks, by name, and the setup of each fight, as StarterFight.h says.
+- `src/rules/StarterFight.h`: The practice fights: their foes and decks, their names in a save, and the setup each fight starts from.
+- `src/rules/Status.cpp`: StatusPoints' points of each status, as Status.h says.
+- `src/rules/Status.h`: The vocabulary's statuses: the five the hero and every enemy can have, and their points.
+- `src/rules/StatusRules.cpp`: What each status does to a hit or a Guard, and how it changes as a turn ends, as StatusRules.h says.
+- `src/rules/StatusRules.h`: The five statuses' rules, each in this one place, as Status.h and Fight.h give them.
+- `src/rules/TakeBack.cpp`: Taking back the last choice that stands, from Chapter 16, as Fight.h says.
+- `src/rules/Trigger.h`: The vocabulary's moments and triggers: when a find, a piece of Gear or an enemy acts, and what it does then.
+- `src/rules/Tuning.h`: The run's tuning, from Chapter 16: the numbers a run plays by, as tuning.json gives them.
+- `src/rules/View.h`: The View: what the caver can see of a fight, as far as the lamp allows.
+- `src/runner/Batch.cpp`: The runner's batch command, as Batch.h says.
+- `src/runner/Batch.h`: The runner's batch command, from Chapter 26: runs played by the bot with no window, one after another from a first seed, as docs/BOT.md says.
+- `src/runner/BotRun.cpp`: A run played by the bot, as BotRun.h says.
+- `src/runner/BotRun.h`: A run played by the bot, from Chapter 26, as a batch plays each one: to its end, or until it's stopped, as docs/BOT.md says, and from Chapter 27, stalling, as docs/BALANCE.md says.
+- `src/runner/CMakeLists.txt`: The runner, runner.exe: plays fights without a window.
+- `src/runner/Compare.cpp`: The runner's compare command, carried out, as Compare.h says.
+- `src/runner/Compare.h`: The runner's compare command, from Chapter 27: two batches over the same seeds judged against each other, run by run, as "Judging One Card or One Find" in docs/BALANCE.md says.
+- `src/runner/Data.cpp`: Loading the data files, as Data.h says.
+- `src/runner/Data.h`: Loading the data files, from Chapter 26, as every one of the runner's commands does: from the project's data/, or from the folder --data names.
+- `src/runner/Numbers.cpp`: The runner's numbers command, carried out, as Numbers.h says.
+- `src/runner/Numbers.h`: The runner's numbers command, from Chapter 27: a finished batch's numbers, counted from its files and written as numbers.txt in its folder, as "The Numbers" in docs/BALANCE.md says.
+- `src/runner/RunReplay.cpp`: How the runner replays a run's save, as RunReplay.h says.
+- `src/runner/RunReplay.h`: Replaying a run's save, from Chapter 19, as the runner's replay command does.
+- `src/runner/RunsFile.cpp`: How a batch's runs.txt is read back, as RunsFile.h says.
+- `src/runner/RunsFile.h`: A batch's runs.txt read back, from Chapter 27, as runner numbers and runner compare read it: a line for each run, as docs/BOT.md gives it.
+- `src/runner/Show.cpp`: The runner's show command, carried out, as Show.h says.
+- `src/runner/Show.h`: The runner's show command, from the end of Chapter 26: a run as a player sees it at the end of its record, and the choices it allows there.
+- `src/runner/ShowChoices.cpp`: The choices the show command lists, as ShowChoices.h says.
+- `src/runner/ShowChoices.h`: The choices the runner's show command lists, from the end of Chapter 26: each as the record writes it, and what it does.
+- `src/runner/ShowWords.cpp`: The words the show command gives each thing, as ShowWords.h says, made as the screens make theirs.
+- `src/runner/ShowWords.h`: The words the runner's show command gives each thing it shows, from the end of Chapter 26: the words the screens' tips and cards give it.
+- `src/runner/Tally.cpp`: How a batch's numbers are counted, run by run, and written as the lines of numbers.txt, as Tally.h says.
+- `src/runner/Tally.h`: A batch's numbers, from Chapter 27, as runner numbers counts them: each run's record replayed in the run's front, choice by choice, and the lines of numbers.txt written from what was counted, as "The Numbers" in docs/BALANCE.md says.
+- `src/runner/TallyLines.cpp`: How a tally's numbers are written as the lines of numbers.txt, from where runs end to the targets, as Tally.h's lines() says.
+- `src/runner/main.cpp`: The runner: plays fights without a window, through the same front as the game, with the cards, enemies and finds from the data files in data/.
+- `src/screen/Audible.cpp`: How a screen plays through its Sound, or through silence until it's handed one, as Audible.h says.
+- `src/screen/Audible.h`: A screen that plays sounds, from Chapter 20, only through a Sound, as it draws only through a Canvas.
+- `src/screen/Buttons.cpp`: How every screen draws a button in the state it's in, as Buttons.h says.
+- `src/screen/Buttons.h`: How every screen draws a button, from playtest 4: one look, in the palette, with a look of its own for each state a button can be in.
+- `src/screen/CMakeLists.txt`: The screen part: every screen the game shows, each of which draws only through the canvas in draw/Canvas.h, never with SDL itself, so a test can hand it the recording canvas.
+- `src/screen/Device.cpp`: When a window shows only the note to turn a phone sideways, and how the note is drawn, as Device.h says.
+- `src/screen/Device.h`: What the screens learn of the device the game runs on, from Chapter 23, with the pointer, which every screen shares, and the note to turn a phone sideways, or widen the window.
+- `src/screen/EnemyName.cpp`: How the screens name an enemy, alone and in a sentence, as EnemyName.h says.
+- `src/screen/EnemyName.h`: What the player calls each enemy in a fight, on its box and in a sentence, as in "the left Drip Bat".
+- `src/screen/EventCue.cpp`: How eventCue() picks each event's cue, as Cues.h says beside each cue.
+- `src/screen/EventCue.h`: Which cue an event plays, from Chapter 20, said once for every screen.
+- `src/screen/EventText.cpp`: How eventText() says each event in words, with the names from the catalog, as EventText.h says.
+- `src/screen/EventText.h`: What an event says in the list of what happened, in words, with the names from the catalog.
+- `src/screen/LogText.cpp`: How logEntries() makes the fight's log from its events, as LogText.h says.
+- `src/screen/LogText.h`: The fight's log as entries: everything that's happened, the oldest first, with every hit's and Guard's number explained.
+- `src/screen/Palette.h`: The palette every screen draws with: one color for each meaning, the same on every screen.
+- `src/screen/PartText.cpp`: How the screens name statuses, an intention's parts and each hit's and Guard's number in words, as PartText.h says.
+- `src/screen/PartText.h`: How the screens put numbers into words: statuses, the parts of an intention's number, and the log's words for each hit and Guard.
+- `src/screen/Pictures.cpp`: Finding a picture in the list by its name, and which picture a card, an enemy and a fight's cave show, as Pictures.h says.
+- `src/screen/Pictures.h`: The list of pictures, from Chapter 21: every picture the game draws, with its size and whether it has a background.
+- `src/screen/Pressable.h`: A screen whose press can be called off, from Part 4's review, as when a browser takes a finger's touch for a gesture of its own.
+- `src/screen/debug/CMakeLists.txt`: The debug screens, in the namespace screen::debug: the choice of a practice fight, the fight's door to the card table, its log, the dev screen and the list of the data's problems, with the drawing they share.
+- `src/screen/debug/DebugDraw.cpp`: How the debug screens draw their boxes, buttons and lines of text, as DebugDraw.h says.
+- `src/screen/debug/DebugDraw.h`: The drawing the debug screens share, through a Canvas: where their pieces go, and the boxes, buttons and lines of text they're made of.
+- `src/screen/debug/DevScreen.cpp`: How the dev screen draws the seed, the events and its commands, and turns clicks into the commands, as DevScreen.h says.
+- `src/screen/debug/DevScreen.h`: The dev screen, which F1 opens over a fight, for us rather than the player: the seed, every event, and commands that are choices.
+- `src/screen/debug/FightChoice.cpp`: How the choice of a practice fight lays out and draws its options, and takes clicks on them, as FightChoice.h says.
+- `src/screen/debug/FightChoice.h`: The choice of a practice fight: the foe, the deck and the find to start it with, and Start.
+- `src/screen/debug/FightLog.cpp`: How the fight's log draws a page of its entries and turns its pages, as FightLog.h says.
+- `src/screen/debug/FightLog.h`: The fight's log, which the player can open at any time: everything that's happened, a page at a time.
+- `src/screen/debug/FightScreen.cpp`: How the fight screen hands the card table its fight, its clicks and the time, as FightScreen.h says.
+- `src/screen/debug/FightScreen.h`: A fight on the card table, which this is the door to, so the game and the run's screens show a fight through it.
+- `src/screen/debug/ProblemList.cpp`: How the list of problems wraps, draws and scrolls them, as ProblemList.h says.
+- `src/screen/debug/ProblemList.h`: The list of problems, shown in place of a fight when the game can't start one, as when the data files have problems.
+- `src/screen/debug/ScrollList.cpp`: How a ScrollList wraps its lines and scrolls them, as ScrollList.h says.
+- `src/screen/debug/ScrollList.h`: A list of lines of text that shows a page of them at a time, for the fight's log and the dev screen.
+- `src/screen/draw/CMakeLists.txt`: The drawing layer, screen/draw: the canvas that every screen draws through, Canvas.h, which is a shared header, and behind it the real canvas, which draws with SDL, and text with SDL_ttf in Roboto Mono.
+- `src/screen/draw/Canvas.h`: The canvas, from Chapter 15: the drawing layer every screen draws through, in whole game units.
+- `src/screen/draw/CanvasApp.cpp`: How a CanvasApp hands the real canvas each frame's renderer, as CanvasApp.h says.
+- `src/screen/draw/CanvasApp.h`: An app that draws every frame through the real canvas, so the game's apps never draw with SDL themselves.
+- `src/screen/draw/Fonts.cpp`: How Fonts opens Roboto Mono with SDL_ttf, and measures text with it, as Fonts.h says
+- `src/screen/draw/Fonts.h`: Roboto Mono, opened with SDL_ttf at the canvas's five sizes in both weights, and the widths it measures text by, and again to draw text at the window's own scale.
+- `src/screen/draw/Lamplight.cpp`: How dark the lamplight leaves each point of the screen, and the mesh that lays it over the screen, as Lamplight.h says
+- `src/screen/draw/Lamplight.h`: The lamplight: how dark it leaves each point of the screen at each Light, and the mesh the real canvas lays over the screen.
+- `src/screen/draw/SdlCanvas.cpp`: How the real canvas draws boxes, lines and text with SDL and SDL_ttf, and measures and wraps text, as SdlCanvas.h says.
+- `src/screen/draw/SdlCanvas.h`: The real canvas, which the game hands its screens: it draws with SDL's renderer, its text with SDL_ttf and its pictures as the assets give them.
+- `src/screen/draw/SdlLight.cpp`: How the real canvas lights the screen by the lamp's Light, laying the lamplight that Lamplight.h works out over everything drawn before it
+- `src/screen/draw/SdlPictures.cpp`: How the real canvas draws pictures, as the assets give them, from playtest 4 from the halving nearest their size, and a missing one as a labeled box, as SdlCanvas.h says.
+- `src/screen/draw/TextWrap.cpp`: How a canvas wraps spans, by the rules in Canvas.h, with its own widths, as TextWrap.h says.
+- `src/screen/draw/TextWrap.h`: Wrapping text and spans to a width, by the rules Canvas.h gives, with the widths of the canvas that's wrapping.
+- `src/screen/run/ButtonScreen.cpp`: How a ButtonScreen takes presses and releases on its buttons, and how the deck picker lays out and draws the deck, as ButtonScreen.h says.
+- `src/screen/run/ButtonScreen.h`: What the run's screens share, from Chapter 16: a screen made of buttons, what a click on one asks of the game, and the deck picker.
+- `src/screen/run/CMakeLists.txt`: The run's screens, from Chapter 16, in the namespace screen::run: the map, the rewards after a fight, the camp, the trader, the cache, the discoveries and the run's end.
+- `src/screen/run/EndScreens.cpp`: How a cache, a fight's end and the run's end draw themselves and take clicks, as EndScreens.h says, with the title's in TitleScreen.cpp.
+- `src/screen/run/EndScreens.h`: The screens around the places, from Chapter 16: the title, a cache, what a fight's end did, and the run's end, with its expedition log.
+- `src/screen/run/MapScreen.cpp`: How the map lays out and draws its places and passages, and takes clicks on the places the hero can go to, as MapScreen.h says.
+- `src/screen/run/MapScreen.h`: The map, from Chapter 16: a side view of the cave, from level 1 at the top down to the boss at the bottom.
+- `src/screen/run/PlaceScreens.h`: The screens of the places on the map, from Chapter 16: the cards offered, the camp, the trader and the discoveries.
+- `src/screen/run/RewardCamp.cpp`: How the cards offered and the camp draw themselves and take clicks, as PlaceScreens.h says.
+- `src/screen/run/RunDraw.cpp`: How the run's screens draw their shared pieces: the bar, buttons, cards and the lines that say what an outcome did, as RunDraw.h says.
+- `src/screen/run/RunDraw.h`: The drawing the run's screens share, from Chapter 16, through a Canvas: the bar along the top, buttons, cards and an outcome's lines.
+- `src/screen/run/RunSound.cpp`: Which place's music plays where the hero is, its mood, and the cues of the run's own events, as RunSound.h says.
+- `src/screen/run/RunSound.h`: What the run's screens play, from Chapter 20: the mood of the hero's place beneath them, and the cue of each of the run's own events.
+- `src/screen/run/TitleScreen.cpp`: How the title draws itself and takes clicks and keys, on the device it's told of, as EndScreens.h says.
+- `src/screen/run/TraderDiscovery.cpp`: How the trader and the discoveries draw themselves and take clicks, as PlaceScreens.h says.
+- `src/screen/run/Volumes.cpp`: How the two volumes change, and are written and read as text, as Volumes.h says.
+- `src/screen/run/Volumes.h`: The two volumes, from Chapter 20, the effects' and the music's, which the title changes and the game keeps between runs.
+- `src/screen/table/BlowKinds.cpp`: From playtest 4: which kind of blow each card and each enemy's move strikes, by its id, as Blows.h says.
+- `src/screen/table/BlowShapes.cpp`: From playtest 4: how each kind of blow is drawn as it crosses the table, and the mark it leaves where it lands, with the canvas's lines and boxes, as Blows.h says.
+- `src/screen/table/Blows.h`: From playtest 4: the kinds of blow that cross the card table, each drawn as what it is, from the card or the move that struck it.
+- `src/screen/table/CMakeLists.txt`: The card table, from Chapter 17, in the namespace screen::table: the fight as the player sees it, with the lamplight, which takes the place of the debug screen's fight in ../debug, behind FightScreen.h.
+- `src/screen/table/CardTable.cpp`: How the card table follows the fight, plays out each choice's events at their beats, with their cues, and draws each frame, as CardTable.h says.
+- `src/screen/table/CardTable.h`: The card table, from Chapter 17: a fight as the player sees it, drawn in the lamplight, and played with a mouse or a finger alike.
+- `src/screen/table/CardTableInput.cpp`: How the card table takes a mouse, a finger and Ctrl+Z, as CardTable.h says.
+- `src/screen/table/Cards.cpp`: How the card table draws a card, with its picture, and a pile looked through, as Cards.h says.
+- `src/screen/table/Cards.h`: How the card table draws a card, wherever it is, and a pile looked through.
+- `src/screen/table/Icons.cpp`: How the card table draws its icons with lines and boxes, as Icons.h says.
+- `src/screen/table/Icons.h`: The card table's icons, drawn with the canvas's lines and boxes: the intentions', the Guard's and a chip for each status.
+- `src/screen/table/Playback.cpp`: How the card table plays out a choice's events, beat by beat, and where a card flies from and to, as Playback.h says.
+- `src/screen/table/Playback.h`: The playing out of what a choice did, one event's beat at a time, at the times Timings.h gives.
+- `src/screen/table/Shown.cpp`: How the fight as the table shows it takes each event as its beat comes, as Shown.h says.
+- `src/screen/table/Shown.h`: The fight as the table shows it: its View, or while a choice plays out, the View before it, with each event applied as its beat comes.
+- `src/screen/table/TableBlows.cpp`: From Chapter 21: the caver on the card table, and the blows that cross it, from the one who strikes to what's struck, as TableDraw.h says
+- `src/screen/table/TableDraw.h`: How the card table draws each of its pieces, through a Canvas, from the fight as it's shown and the animations still running.
+- `src/screen/table/TableEffects.cpp`: The card table's effects: the numbers that float up, the cards that fly and the banners, as TableDraw.h says.
+- `src/screen/table/TableEnemies.cpp`: How the card table draws the enemies: their panels, health, statuses, intentions and arrivals, as TableDraw.h says.
+- `src/screen/table/TableHero.cpp`: How the card table draws the caver's side: the bar along the top, the caver's panel, the piles and the buttons, as TableDraw.h says.
+- `src/screen/table/TableLayout.cpp`: Where the card table's enemies, cards and statuses go, as TableLayout.h says.
+- `src/screen/table/TableLayout.h`: Where everything on the card table goes, in game units, so that drawing it and finding what a point is on agree.
+- `src/screen/table/Timings.h`: Every timing of the card table, in one place, so they can be judged and tuned together.
+- `src/screen/table/Tips.cpp`: What each tip on the card table says, and how it's drawn, as Tips.h says.
+- `src/screen/table/Tips.h`: What pointing at something on the table explains, or a long press on it.
+- `src/sound/CMakeLists.txt`: From Chapter 20, the sound part, sound: what the screens tell to play, a Sound, Sound.h, as they tell a Canvas what to draw; every cue, named as its file is, Cues.h; and how each place's music and ambience follow the Light, Mood.h.
+- `src/sound/Cues.h`: The cues, from Chapter 20: every sound the game plays, each named as its file is.
+- `src/sound/MixerFiles.cpp`: The real sound's files, from Chapter 24: each reached through the assets, asked for ahead, opened once it's ready, and started as the mood wants, as MixerParts.h says.
+- `src/sound/MixerParts.cpp`: The pieces of the real sound, as MixerParts.h says: its tracks, its fades and the lamp's flicker, whose files, from Chapter 24, MixerFiles.cpp reaches through the assets.
+- `src/sound/MixerParts.h`: The pieces of the real sound, from Chapter 20, which hold SDL3_mixer's own types, so MixerSound.h keeps them out of sight.
+- `src/sound/MixerSound.cpp`: How the real sound plays cues and sets the mood through SDL3_mixer, and mixes into memory, as MixerSound.h says, from Chapter 24 opening its files as they become ready.
+- `src/sound/MixerSound.h`: The real sound, from Chapter 20, which plays the game's sounds and music through SDL3_mixer.
+- `src/sound/Mood.cpp`: Which layers, ambience and hiss play at each Light, as Mood.h says.
+- `src/sound/Mood.h`: The mood, from Chapter 20: what plays beneath everything, and how it follows the Light.
+- `src/sound/Sound.h`: The Sound, from Chapter 20, which every screen plays through, as it draws through the Canvas.
+- `tests/CMakeLists.txt`: The tests: a console program of doctest tests, the contracts among them; a second, of the book's own Chapter 6, 7, 8, 11, 12, 14, 16, 20, 23, 24, 25 and 26 tests; a third, from Chapter 15, the real canvas's harness; the runner check, which replays the records; and a check of each standing order in AGENTS.md that a machine can check: the include check, the length check, the test file check, the whole numbers check, the contract check, the drawing check, from Chapter 21, the picture check, from Chapter 22, the docs check, with its own tests, and from Chapter 22's review, the views and saves check, and from Chapter 25, the same-order check.
+- `tests/CheckContracts.cmake`: The contract check.
+- `tests/CheckDecoderSeen.cmake`: The no-decoder check's own control, from Part 4's review.
+- `tests/CheckDocs.cmake`: The docs check, from Chapter 22.
+- `tests/CheckDownload.cmake`: The download check, the measuring script of docs/WEB.md, from Chapter 24: how much of the browser's page a web server sends before the title shows, held to 15 MB.
+- `tests/CheckDrawing.cmake`: The drawing check, from Chapter 15.
+- `tests/CheckIncludes.cmake`: The include check.
+- `tests/CheckLengths.cmake`: The length check.
+- `tests/CheckNoDecoder.cmake`: The no-decoder check, from Chapter 25.
+- `tests/CheckPageLicenses.cmake`: The page's licenses, from Part 4's review.
+- `tests/CheckPictures.cmake`: The picture check, from Chapter 21.
+- `tests/CheckRunner.cmake`: The runner check.
+- `tests/CheckSameOrder.cmake`: The same-order check, from Chapter 25.
+- `tests/CheckTestFiles.cmake`: The test file check.
+- `tests/CheckViews.cmake`: The views and saves check, from Chapter 22's review.
+- `tests/CheckWebPictures.cmake`: The pictures' copies check, from Chapter 24, as docs/WEB.md says: the copies for the browser in assets/web/pictures are the pictures' script's, made from the pictures as they are now.
+- `tests/CheckWholeNumbers.cmake`: The whole numbers check.
+- `tests/CodeOnly.cmake`: C++ code without its comments, strings and characters, for the checks that look for words in the code itself, the whole numbers check and the drawing check, so that "double quotes" or SDL_RenderClear in a comment is no problem.
+- `tests/DocsCheckTests.cmake`: The docs check's own tests, from Chapter 22: cases that each make a small tree, with every rule in docs/DOCS.md kept or with faults planted in it, run the docs check on it, and say what the check must report.
+- `tests/DocsCheckTree.cmake`: The tree with every rule in docs/DOCS.md kept, from Chapter 22, which the docs check's own tests, in DocsCheckTests.cmake, make afresh for each case and plant their faults in.
+- `tests/SharedHeaders.cmake`: The shared headers: the headers in src/rules that docs/ARCHITECTURE.md lists under "Where the Parts Meet", by kind, which change only with the owner's OK.
+- `tests/WebChecks.cmake`: The tests' settings and checks in the browser's build, from Chapter 24, which from Part 4's review are a file of their own, included by the tests' CMakeLists.txt, which grew past 500 lines.
+- `tests/book/Chapter06Tests.cpp`: Chapter 6's tests: the first two cards, Stamina, targets and turns
+- `tests/book/Chapter07Tests.cpp`: Chapter 7's tests: random numbers, the whole fight, the lamp, and records
+- `tests/book/Chapter08Tests.cpp`: Chapter 8's tests: the data files, and the loader that checks them
+- `tests/book/Chapter11DataTests.cpp`: Chapter 11's tests of what the data files hold: the eight finds and the Drip Bats' frenzy in a fight, then the loader reading the new fields and refusing what the format doesn't allow
+- `tests/book/Chapter11Tests.cpp`: Chapter 11's tests: statuses, conditions, Gear, finds and their hooks, each in a fight
+- `tests/book/Chapter12DataTests.cpp`: Chapter 12's tests of what the data files hold: the upper caves' enemies, then the loader reading chances, rules and calls, and refusing what the format doesn't allow
+- `tests/book/Chapter12Tests.cpp`: Chapter 12's tests: enemies that choose by chance, react by rules, and call others into the fight
+- `tests/book/Chapter12UndoTests.cpp`: Chapter 12's tests of taking a card back, which John asked for after his second playtest.
+- `tests/book/Chapter14Tests.cpp`: Chapter 14's tests: every number explains itself in its parts, and the dev screen's commands are choices that records keep
+- `tests/book/Chapter16DataTests.cpp`: Chapter 16's tests of what the data files hold for a run: encounters, discoveries, mended cards and the run's tuning, and what the loader refuses
+- `tests/book/Chapter16MapTests.cpp`: Chapter 16's tests of the map: the design's rules hold on a thousand seeds, whatever way an implementation draws its passages
+- `tests/book/Chapter16PlaceTests.cpp`: Chapter 16's tests of the places on the way down: camps, the trader, caches and discoveries, and what the lamplight shows of the map
+- `tests/book/Chapter16RunTests.cpp`: Chapter 16's tests of a run: starting it, its fights and rewards, the boss, records, and what each phase takes
+- `tests/book/Chapter20SoundTests.cpp`: Chapter 20's tests of the sound part's promises: the music's layers and the lamp following the Light, and names that make files
+- `tests/book/Chapter23Tests.cpp`: Chapter 23's tests: the screens' side of the platform layer, as docs/PLATFORM.md says.
+- `tests/book/Chapter24Tests.cpp`: Chapter 24's tests: what the browser build showed the screens must do, as docs/PLATFORM.md says.
+- `tests/book/Chapter25Tests.cpp`: Chapter 25's tests: the same seed gives the same game, as the book's docs/WEB.md says.
+- `tests/book/Chapter26Tests.cpp`: Chapter 26's tests: the bot, as docs/BOT.md says.
+- `tests/book/ScreenHelpers.cpp`: The book's fronts of its title, its card table and its dev screen, made from ours, as ScreenHelpers.h says.
+- `tests/book/ScreenHelpers.h`: The book's fronts of its title, its card table and its dev screen that its Chapter 23, 24 and 25 tests ask, made from ours, which take the same things in other words.
+- `tests/book/SoundHelpers.cpp`: The book's sound functions, made from our moodAt(), as SoundHelpers.h says.
+- `tests/book/SoundHelpers.h`: The book's sound functions that its Chapter 20 tests ask, made from ours, which say the same things in other words.
+- `tests/book/TestHelpers.cpp`: The helpers the book's tests need that ours lack, as TestHelpers.h says.
+- `tests/book/TestHelpers.h`: The helpers for the book's tests: those in tests/contracts, and the book's own that they lack.
+- `tests/canvas/CanvasAssetTests.cpp`: Chapter 24's tests of the assets with SDL, in the real canvas's harness, as docs/WEB.md says: a picture decoded through platform/Assets.h, at its file's size, for its caller to free; a picture the canvas couldn't load, tried again the next time it's drawn, so one that comes later is drawn from then on; and a picture not drawn in 600 frames, let go, and read again through the assets the next time it's drawn.
+- `tests/canvas/CanvasDrawTests.cpp`: The real canvas's drawing, checked in its own harness: it draws on a surface with SDL's software renderer, with no window, and each test reads back what was drawn, unit by unit, as Canvas.h says each call draws
+- `tests/canvas/CanvasHelpers.cpp`: The real canvas's harness's helpers, as CanvasHelpers.h says
+- `tests/canvas/CanvasHelpers.h`: The helpers for the real canvas's harness: Roboto Mono, and a screen on a surface, which SDL's software renderer draws on.
+- `tests/canvas/CanvasKeptTests.cpp`: Our own tests of how the real canvas keeps its pictures, from Chapter 24, of what the contract's tests in CanvasAssetTests.cpp leave to it: a picture it couldn't load is tried again once a frame, however often it's drawn in it, and one drawn in every frame is never let go
+- `tests/canvas/CanvasPictureFileTests.cpp`: From Chapter 21: every picture in the list in src/screen/Pictures.h has its file among the game's pictures, at its size, and with or without its background, as the list says, read pixel by pixel with SDL, as the real canvas reads it.
+- `tests/canvas/CanvasScaleTests.cpp`: From playtest 4: the real canvas's text in a window that scales the game up, checked in its own harness: it's drawn from the font at the size it takes in the window's pixels, never a small size scaled up, so large words are as crisp as small ones, and it measures as it always did; and a picture shrunk a long way is smooth
+- `tests/canvas/CanvasTextTests.cpp`: The real canvas's text, checked in its own harness: that it measures and wraps by the rules in Canvas.h, with the contract's own checks in TextCheck.h, which measure only with the canvas's widths, since its wrapping is its own, as TextWrap.h has it; and that it measures Roboto Mono as the recording canvas does, so a screen laid out in a test is laid out the same in the game
+- `tests/contracts/CallText.cpp`: The recording canvas's calls, and what they're given, as short text, for callText() and the StringMakers in RecordingCanvas.h, so a failed check of what a screen drew is easy to read
+- `tests/contracts/Chapter05Tests.cpp`: Chapter 5's tests: a fight that does nothing yet but take turns
+- `tests/contracts/Chapter06Tests.cpp`: Chapter 6's tests: Pick Swing and Brace, and everything a card needs: Stamina, Guard, the hand and the piles, targets, and winning the fight.
+- `tests/contracts/Chapter06TurnTests.cpp`: Chapter 6's tests across turns: Stamina and Guard from one turn to the next, the hand and the piles, the draw pile running dry, and the events of a whole fight
+- `tests/contracts/Chapter07EffectTests.cpp`: Chapter 7's tests of the new effects and targets: drawing, Stamina and the Light, and every enemy or a random one, with the made-up cards in testCatalog()
+- `tests/contracts/Chapter07EnemyTests.cpp`: Chapter 7's tests of the enemies: the Pale Crawler's moves and pattern, the enemies' turn between the hero's, and losing the fight
+- `tests/contracts/Chapter07LampTests.cpp`: Chapter 7's tests of the lamp and the View: the Light burning down, the Bright, the Dim and the Dark, and what the player can see in each.
+- `tests/contracts/Chapter07RecordTests.cpp`: Chapter 7's tests of records: a fight as its seed and its choices, written and read back, replayed to the same end, and proved by its hash; the simple player; and the golden record.
+- `tests/contracts/Chapter07Tests.cpp`: Chapter 7's tests: chance that can be tested.
+- `tests/contracts/Chapter08CardTests.cpp`: Chapter 8's tests of cards.json: a card's fields, its id, its words and its cost, the list of its effects, and its text, each broken in Test Card, which is put first in the real cards.json, so the problems are all Test Card's.
+- `tests/contracts/Chapter08EffectTests.cpp`: Chapter 8's tests of a card's effects: their fields, what they may do, their amounts and times, and who they're aimed at, each broken in Test Card's one effect, with Test Card first in the real cards.json.
+- `tests/contracts/Chapter08EnemyTests.cpp`: Chapter 8's tests of enemies.json: an enemy's fields, its id and health, its moves and their kinds, and its pattern, each broken in Test Enemy, which is put first in the real enemies.json, so the problems are all Test Enemy's.
+- `tests/contracts/Chapter08FileTests.cpp`: Chapter 8's tests of the data files as a whole: reading them, JSON, each file's shape, a field named twice, tuning.json, and the order of the problems.
+- `tests/contracts/Chapter08FingerprintTests.cpp`: Chapter 8's tests of the fingerprint: a hash of everything that was loaded, which changes when any name, number or text does, but not with spaces, line breaks or anything else that isn't loaded
+- `tests/contracts/Chapter08Tests.cpp`: Chapter 8's tests of the real data in data/: it loads with no problems, holds the design's starting deck, cards and enemies, lets two Drip Bats fight at once, and replays the golden record to its hash with every card loaded from JSON.
+- `tests/contracts/Chapter11CardFieldTests.cpp`: Chapter 11's tests of a card's new fields: gear, used up and Kept, and a gear card's triggers and perks, whose own fields are tested here for finds and enemies too.
+- `tests/contracts/Chapter11CardTests.cpp`: Chapter 11's tests of the cards that don't go on the discard pile, or don't go there as the turn ends: used-up cards, Kept cards, and Gear, which stays in play
+- `tests/contracts/Chapter11Catalog.cpp`: chapter11Catalog(), which makes Chapter 11's made-up cards, enemies and finds, as Chapter11Helpers.h lists them.
+- `tests/contracts/Chapter11DamageTests.cpp`: Chapter 11's tests of what a hit comes to, with everyone's statuses, the Dark's extra damage and the perks counted, and of what an intention's number counts.
+- `tests/contracts/Chapter11EffectFieldTests.cpp`: Chapter 11's tests of an effect's new fields: apply_status, add_card and heal, and a condition on any effect; and an enemy's triggers.
+- `tests/contracts/Chapter11EffectTests.cpp`: Chapter 11's tests of the new effects, Heal and AddCard, and of conditions on effects: when each holds, and that it's checked once, as its effect starts.
+- `tests/contracts/Chapter11FindFileTests.cpp`: Chapter 11's tests of finds.json: the file, a find's fields, its id and its text, and what the loader hands over.
+- `tests/contracts/Chapter11FindTests.cpp`: Chapter 11's tests of the real data's new things: the design's first eight finds, exactly, and in fights; the Drip Bats' frenzy; and a record of a fight with finds and Gear, which replays to the same hash
+- `tests/contracts/Chapter11FingerprintTests.cpp`: Chapter 11's tests of the fingerprint: it changes with each of Chapter 11's fields, and not with what isn't loaded, such as the order of the finds in finds.json, or a field written out with the value it has when it's left out
+- `tests/contracts/Chapter11Helpers.cpp`: The helpers for Chapter 11's tests, as Chapter11Helpers.h gives them.
+- `tests/contracts/Chapter11Helpers.h`: The helpers for Chapter 11's tests of statuses, Gear and finds: the made-up things in their catalog, and events as text.
+- `tests/contracts/Chapter11MomentTests.cpp`: Chapter 11's tests of the moments and the triggers that act at them: when each moment comes, whose triggers act and in what order, moments inside moments, and a fight won or lost in the middle of a step.
+- `tests/contracts/Chapter11StatusTests.cpp`: Chapter 11's tests of the five statuses: what each one does, when each one changes, and what the View and describe() show of them.
+- `tests/contracts/Chapter12CallTests.cpp`: Chapter 12's tests of calling enemies into the fight: they arrive at the right-hand end, with Arrived, while fewer than MOST_ENEMIES are alive, and first plan as the next turn starts.
+- `tests/contracts/Chapter12Catalog.cpp`: chapter12Catalog(), which makes Chapter 12's made-up enemies, cards and finds, as Chapter12Helpers.h lists them.
+- `tests/contracts/Chapter12ChanceTests.cpp`: Chapter 12's tests of chances: a pattern names a chance as it names a move, and the move is picked as the enemy plans, from the Fights stream, so it repeats from a seed and never touches the shuffles.
+- `tests/contracts/Chapter12EffectFieldTests.cpp`: Chapter 12's tests of the summon effect in the data: its enemy, its amount, and the fields it has and hasn't, on a card, a move or a trigger.
+- `tests/contracts/Chapter12EnemyTests.cpp`: Chapter 12's tests of the two new enemies in the data, as the design gives them: the Tunnel Worm, which hits hard and then burrows behind a big Guard, in turn, and the Swarm Mother, which calls two Drip Bats every third turn.
+- `tests/contracts/Chapter12FileTests.cpp`: Chapter 12's tests of an enemy's new fields in enemies.json: its chances, with their picks, and its rules, and a pattern that names chances.
+- `tests/contracts/Chapter12FingerprintTests.cpp`: Chapter 12's tests of the fingerprint: it changes with each of Chapter 12's fields, an enemy's chances and rules and a summon's enemy and amount, and not with what isn't loaded, such as their fields' order, or chances and rules written out as []
+- `tests/contracts/Chapter12Helpers.cpp`: The helpers for Chapter 12's tests, as Chapter12Helpers.h gives them.
+- `tests/contracts/Chapter12Helpers.h`: The helpers for Chapter 12's tests of plans, chances, rules and calls: the made-up enemies in their catalog, and their plans as text.
+- `tests/contracts/Chapter12PlanTests.cpp`: Chapter 12's tests of plans: each enemy plans its move as the hero's turn starts, its intention shows the plan, and it keeps the plan until it moves.
+- `tests/contracts/Chapter12RngTests.cpp`: Chapter 12's tests of Rng::pick(), the book's own, which picks a place in a list of weights.
+- `tests/contracts/Chapter12RuleTests.cpp`: Chapter 12's tests of rules: each makes its special move once, the first time its condition holds as its enemy plans, in place of the pattern's move.
+- `tests/contracts/Chapter14DevTests.cpp`: Chapter 14's tests of the dev screen's commands in play: giving the hero a card, and setting someone's health, as choices, each with its one event.
+- `tests/contracts/Chapter14Helpers.cpp`: The helpers for Chapter 14's tests, as Chapter14Helpers.h gives them.
+- `tests/contracts/Chapter14Helpers.h`: The helpers for Chapter 14's tests of the parts of numbers: the made-up things in their catalog, and numbers explained as text.
+- `tests/contracts/Chapter14IntentionTests.cpp`: Chapter 14's tests of an intention's parts: its number's, counted as a hit's or a Guard's are, as things are now, shown where the number is, at each Light, and the same parts its hit then comes with.
+- `tests/contracts/Chapter14PartTests.cpp`: Chapter 14's tests of the parts of a hit, of a Bleed and of Guard gained: the effect's own amount, each status, the Dark and each perk, and the floor, in their fixed order, adding up to the whole number, before Guard and health take it.
+- `tests/contracts/Chapter14RecordTests.cpp`: Chapter 14's tests of the dev screen's commands in records and replays: each is a line of its own, which reads back, and a fight they changed replays to the same end and hash, so a bug found with them comes with its replay.
+- `tests/contracts/Chapter14SourceTests.cpp`: Chapter 14's tests of where each number came from: a Damaged or GuardGained event's by, who acted, and its id, the card, move or find whose effect made it, for a card, an enemy's move, a find's trigger, a piece of Gear's, an enemy's own trigger and a Bleed, even one inside another
+- `tests/contracts/Chapter14Tests.cpp`: Chapter 14's tests of the parts in the vocabulary, and that every number's parts add up, in every fight: the real foes from many seeds and at each kind of Light, the made-up ones with every status, perk and find that changes a number, and the golden record.
+- `tests/contracts/Chapter15PictureTests.cpp`: Chapter 15's tests of the recording canvas's pictures and its lamplight: a picture it has no file for, as none has before the art arrives, is drawn as a box labeled with its name, as docs/ARCHITECTURE.md says, and the screen is lit by the Light it's given
+- `tests/contracts/Chapter15SpanTests.cpp`: Chapter 15's tests of how the recording canvas wraps a line of spans, by the rules in Canvas.h: as its text together wraps, with each line holding its pieces of the spans, in their colors and weights.
+- `tests/contracts/Chapter15Tests.cpp`: Chapter 15's tests of the drawing layer's canvas, in Canvas.h: its types, and that the recording canvas, which a screen's test hands the screen in place of the real one, records each call as it was made, and finds what was drawn where.
+- `tests/contracts/Chapter15WrapTests.cpp`: Chapter 15's tests of how the recording canvas measures text, by its own rules, which stand in for the real canvas's font, and of how it wraps text, by the rules in Canvas.h.
+- `tests/contracts/Chapter16CampTests.cpp`: Chapter 16's tests of camps and caches.
+- `tests/contracts/Chapter16Catalog.cpp`: chapter16Catalog(), and the made-up things in it, as Chapter16Helpers.h lists them, with the helpers that change which discoveries and cards it has
+- `tests/contracts/Chapter16Checks.cpp`: The checks of Chapter16Helpers.h that follow a run's events, and that hold a map to Map.h's rules and the design's
+- `tests/contracts/Chapter16DataHelpers.cpp`: The helpers for Chapter 16's tests of the data files, as Chapter16DataHelpers.h gives them.
+- `tests/contracts/Chapter16DataHelpers.h`: The helpers for Chapter 16's tests of the data files, which write encounters.json and discoveries.json a field at a time.
+- `tests/contracts/Chapter16DataTests.cpp`: Chapter 16's tests of the real data in data/: it has a fight and a hard fight in every zone, a boss and discoveries, the starting cards have their mended forms, the run's numbers are the design's, and a run from it starts as the design says, keeps the map's rules, and plays to its end and back.
+- `tests/contracts/Chapter16DiscoveryFileTests.cpp`: Chapter 16's tests of discoveries.json: the file, a discovery's fields, its id, name and text, its two or three options, and an option's fields, and what the loader hands over.
+- `tests/contracts/Chapter16DiscoveryTests.cpp`: Chapter 16's tests of discoveries: which one a place comes upon, from its discoveries stream, and what each outcome of its options does: heal, lose health, gain or pay silver, gain a find, add a card, offer cards, leave a card behind, mend one and trim the lamp.
+- `tests/contracts/Chapter16FightTests.cpp`: Chapter 16's tests of a run's fights: each is an ordinary fight, made from the run's deck, health, finds and lamp, with its place's seed; the run makes the fight's choices and takes in its events; health carries over, and so does a broken find, but the deck and the Light don't; a fight lost loses the run, and the boss's, won, wins it; and every play in a run stands, since its fight allows no take-back.
+- `tests/contracts/Chapter16FileTests.cpp`: Chapter 16's tests of encounters.json: the file, an encounter's fields, its id, zone, kind and enemies, the boss's zone, what every zone must have, and what the loader hands over.
+- `tests/contracts/Chapter16FingerprintTests.cpp`: Chapter 16's tests of the fingerprint: it changes with each of Chapter 16's fields, an encounter's, a discovery's, an option's and an outcome's, each of the run's numbers and weights, and a card's mended form and the mended rarity, and not with what isn't loaded, such as the order of the encounters or the discoveries, their fields' order, or a run's number written as it is when it's left out.
+- `tests/contracts/Chapter16Helpers.cpp`: The helpers for Chapter 16's tests, as Chapter16Helpers.h gives them.
+- `tests/contracts/Chapter16Helpers.h`: The helpers for Chapter 16's tests of the map and the run: the made-up things in their catalog, maps, and runs played simply.
+- `tests/contracts/Chapter16MapTests.cpp`: Chapter 16's tests of the map: the zones, every place's own seed, and the maps makeMap() makes, held to Map.h's rules and the design's over a thousand seeds: five columns, four passages that never cross, level 1 all fights, level 6 all caches and level 12 all camps, no hard fight above level 4, no camp or trader after another, the weights each kind comes up by, and each fight's encounter, from its zone.
+- `tests/contracts/Chapter16MendedTests.cpp`: Chapter 16's tests of cards.json's mended cards: the mended rarity, and a card's mended field, which names its mended form, a mended card in cards.json.
+- `tests/contracts/Chapter16OutcomeFileTests.cpp`: Chapter 16's tests of a discovery's outcomes in discoveries.json: each outcome's do, amount, card and find, what an option may have of them, the option every discovery must have that can always be taken, and an option's text, whose numbers match its outcomes' amounts.
+- `tests/contracts/Chapter16RecordTests.cpp`: Chapter 16's tests of a run's record: it says it's a run's on its first line, and holds the data's fingerprint, and a line for each of the run's choices, which read back.
+- `tests/contracts/Chapter16RewardTests.cpp`: Chapter 16's tests of the rewards after a fight: the tuning's silver, a find after a hard fight, and an offer of cards, of which the hero takes one, or none.
+- `tests/contracts/Chapter16RunTests.cpp`: Chapter 16's tests of starting a run and going down through it: newRun(), the setups checkRunSetup() passes and refuses, a run's start, the passages Path may take, the phase each kind of place puts a run in, and the choices each phase allows.
+- `tests/contracts/Chapter16SightTests.cpp`: Chapter 16's tests of the run's View, and of the lamplight on the map: it shows the kinds of the places in the next three levels below the hero, and the boss's, and every passage, but no encounter, and the Brass Compass's MapSight shows two levels more, while it isn't broken.
+- `tests/contracts/Chapter16SoakTests.cpp`: Chapter 16's soak test, and the numbers of the run's choices and events.
+- `tests/contracts/Chapter16Streams.cpp`: The helpers of Chapter16Helpers.h that draw from a place's streams just as Run.h says the rules do, so a test can say what an offer, a trader's wares or a find at random must be
+- `tests/contracts/Chapter16TakeBackHelpers.cpp`: The helpers for Chapter 16's tests of taking a card back, as Chapter16TakeBackHelpers.h gives them.
+- `tests/contracts/Chapter16TakeBackHelpers.h`: The helpers for Chapter 16's tests of taking a card back: a fight as a take-back must put it back, and the checks of one.
+- `tests/contracts/Chapter16TakeBackTests.cpp`: Chapter 16's tests of taking a card back: which choices can be taken back, and why the others can't, in words the screen can show; how a take-back puts the fight exactly as it was; and the record, which holds only the choices that stand, so it replays to the fight as it ended
+- `tests/contracts/Chapter16TraderTests.cpp`: Chapter 16's tests of the trader: five cards and two finds, laid out from the place's rewards stream, each at the tuning's price and sold once; and leaving a card behind, which can be bought once a visit.
+- `tests/contracts/Chapter16TuningFileTests.cpp`: Chapter 16's tests of tuning.json's run numbers: each is the design's number, or the contract's placeholder, when it's left out, as rules::RunTuning has it; each loads as it's given, in its range; and the place and rarity weights are objects of their own, each weight from 0 to 999.
+- `tests/contracts/Chapter20CueTests.cpp`: Chapter 20's tests of the cues and their files: every cue is named as its file is, every cue and every layer of every place's music has its file in the assets folder, in the format the deliveries gave it, and nothing is there that no cue or layer names
+- `tests/contracts/Chapter20MixerTests.cpp`: Chapter 20's tests of the real sound, the MixerSound, played into memory with no speakers: it plays every file the game has, and a cue or a layer whose file is missing, or isn't audio, stays silent while everything else plays on.
+- `tests/contracts/Chapter20MoodTests.cpp`: Chapter 20's tests of the mood: how each place's music, its ambience and the lamp's hiss follow the Light, at every level from the Dark to 10, as the Composer's brief and the Sound Engineer's deliveries say
+- `tests/contracts/Chapter20SoundTests.cpp`: Chapter 20's tests of the recording sound, which a test hands a screen as its Sound: it plays nothing, and keeps each request made of it, just as it was made, in order, so a test can check what a screen asked to play, with no speakers
+- `tests/contracts/Chapter21FileTests.cpp`: Chapter 21's tests of the pictures' files: every picture in the list has its file among the game's pictures, a PNG at the size the list gives it, that can be transparent if the list says it has no background; and nothing is there that the list doesn't name.
+- `tests/contracts/Chapter21FitTests.cpp`: Chapter 21's tests of a picture drawn at its own shape: fittedBox(), in Canvas.h, fits a picture inside a box, never stretched, in the middle across and on the bottom edge; and the recording canvas draws a picture it's given with its size there, as the real canvas does, and records the box it drew it in, so a test can see that it kept its shape.
+- `tests/contracts/Chapter21ListTests.cpp`: Chapter 21's tests of the list of pictures, in src/screen/Pictures.h: every picture is named once, as the art orders name pictures, at its kind's size and with or without its background, as the orders give them; every card and every enemy in the data has its picture, a mended card its card's, and every cave its own; and the list holds nothing the data and the orders don't name
+- `tests/contracts/Chapter23Helpers.cpp`: The helpers for Chapter 23's tests, as Chapter23Helpers.h gives them.
+- `tests/contracts/Chapter23Helpers.h`: The helpers for Chapter 23's tests of what the browser changes: the title on a device, the card table's fight, and what each draws.
+- `tests/contracts/Chapter23Tests.cpp`: Chapter 23's tests of what the browser changes, on the screens' side, with real screens on the recording canvas: the Device, which is all a screen learns of where it runs, the title on each kind of device, the note to turn a phone held upright, and the pointer, a mouse or a finger alike: a tap that does what a click does, a long press that explains what pointing explains, and a pointer that leaves, as docs/PLATFORM.md says.
+- `tests/contracts/Chapter24AssetTests.cpp`: Chapter 24's tests of the assets on Windows, platform/Assets.h, as docs/WEB.md says: every asset ready, the pictures', the sounds' and the music's, asking for one changing nothing, and no picture given for one with no PNG, or a file that isn't one.
+- `tests/contracts/Chapter24Helpers.cpp`: The helpers for Chapter 24's tests, as Chapter24Helpers.h gives them.
+- `tests/contracts/Chapter24Helpers.h`: The helpers for Chapter 24's tests of the browser's build: the pictures' copies for the browser, and small pages for the measuring script.
+- `tests/contracts/Chapter24Tests.cpp`: Chapter 24's tests of the browser's build, as docs/WEB.md says: the pictures' copies for the browser, each in a form the browser decodes itself, at its size, with its background, and nothing else among them; and the measuring script's own cases, tests/CheckDownload.cmake run on small pages of their own, each planted to catch a mistake it could make.
+- `tests/contracts/Chapter25Helpers.cpp`: The helpers for Chapter 25's tests, as Chapter25Helpers.h gives them.
+- `tests/contracts/Chapter25Helpers.h`: The helpers for Chapter 25's tests of the same game on Windows and in Node, as docs/SAME.md says: small trees and files for the checks to read, and a check run as CTest runs it, with what it said.
+- `tests/contracts/Chapter25OrderTests.cpp`: Chapter 25's cases of the same-order check, the rule check that CTest runs in every preset as same_order, as docs/SAME.md says under "The Traps": tests/CheckSameOrder.cmake run on small trees of its own, each planted with what two standard libraries may order differently, or with what it must let be: in a comment or a string, outside the parts that decide a game, or one of the names it allows
+- `tests/contracts/Chapter25Tests.cpp`: Chapter 25's tests of the same game on Windows and in Node, as docs/SAME.md says, which run in tests in both builds: the no-decoder check's own cases, which CTest runs on the page as no_decoder; the runner check, with this build's runner, catching a run saved in a browser that replays to another hash, and one that isn't there; and bad data reported, with nothing thrown, whatever nlohmann/json would throw for if asked carelessly.
+- `tests/contracts/Chapter26BatchTests.cpp`: Chapter 26's tests of the runner's batches, as docs/BOT.md says, run with this build's runner, on Windows, under AddressSanitizer and in Node: the files a batch writes, its records, which replay, a batch split and joined, a fight that never ends, a crash, the leanings and what it refuses, and the golden batch.
+- `tests/contracts/Chapter26Helpers.cpp`: The helpers for Chapter 26's tests, as Chapter26Helpers.h gives them.
+- `tests/contracts/Chapter26Helpers.h`: The helpers for Chapter 26's tests of the bot and the runner's batches, as docs/BOT.md says: made-up cards and enemies, Views made by hand, whole runs played in the test, and the runner's batch command, run as a person runs it.
+- `tests/contracts/Chapter26RunTests.cpp`: Chapter 26's tests of the bot in whole runs, as docs/BOT.md says: the fronts' allowed(), which the bot's callers hand it; the include check, which keeps the bot to the Views; and runs with the real data, played in the test, which replay, go deeper than chance and than the first Choice, and lean as they're told.
+- `tests/contracts/Chapter26Tests.cpp`: Chapter 26's tests of the bot's rules of thumb, as docs/BOT.md gives them: each of the ten, by its name, on Views made by hand, with the made-up cards and enemies of chapter26Catalog(); the first Choice where no rule picks; the leanings; and a bot that picks only from its list, and keeps nothing between Choices.
+- `tests/contracts/Chapter27Count.cpp`: A batch's numbers counted again in the test, from its files, as "The Numbers" in docs/BALANCE.md says, for Chapter 27's tests to hold numbers.txt to, as countedNumbers() in Chapter27Helpers.h says.
+- `tests/contracts/Chapter27Helpers.cpp`: The helpers for Chapter 27's tests, as Chapter27Helpers.h says: the runner's commands, and batches and data put together for a test.
+- `tests/contracts/Chapter27Helpers.h`: The helpers for Chapter 27's tests of the balance runs, as docs/BALANCE.md says: the runner's commands, run as a person runs them, the numbers of a batch counted again in the test, and batches put together from chosen runs.
+- `tests/contracts/Chapter27JudgeTests.cpp`: Chapter 27's tests of judging a change, as docs/BALANCE.md says: runner compare, which judges two batches over the same seeds, a find judged by runs that start with it, from the tuning's starting finds, and a batch that stalls while the hero is hurt, for the question of whether stalling pays.
+- `tests/contracts/Chapter27Tests.cpp`: Chapter 27's tests of the balance runs' numbers, as docs/BALANCE.md says, run with this build's runner, on Windows, under AddressSanitizer and in Node: runner numbers, which counts a batch's numbers from its files, the numbers it writes, which the test counts again, what it refuses, and the targets it says a batch meets.
+- `tests/contracts/DataHelpers.cpp`: The helpers for the tests of the data files, as DataHelpers.h gives them.
+- `tests/contracts/DataHelpers.h`: The helpers for the tests of the data files, from Chapter 8: the real data's catalog, and bad data written as JSON a field at a time.
+- `tests/contracts/EventCheck.cpp`: checkEventsAddUp(), which follows a fight's events from its setup and checks that they add up to its state, as the screen will follow them.
+- `tests/contracts/PartCheck.cpp`: The checks that every number's parts add up, from Chapter 14, as PartCheck.h says.
+- `tests/contracts/PartCheck.h`: The checks that every number's parts add up to it, from Chapter 14, and come as Part.h says.
+- `tests/contracts/PictureFiles.cpp`: How the tests find a picture's file and read its PNG header, as PictureFiles.h says.
+- `tests/contracts/PictureFiles.h`: The helpers for Chapter 21's pictures: where a picture's file is, its PNG header, and a recording canvas with every picture.
+- `tests/contracts/RecordingCanvas.cpp`: How the recording canvas records each call made to draw on it, and finds what was drawn where, as RecordingCanvas.h says.
+- `tests/contracts/RecordingCanvas.h`: The recording canvas, from Chapter 15: a canvas for tests that draws nothing, but records each call made to draw on it.
+- `tests/contracts/RecordingSound.cpp`: The recording sound, as RecordingSound.h gives it.
+- `tests/contracts/RecordingSound.h`: The recording sound, from Chapter 20: a Sound for tests that plays nothing, but keeps each request made of it, in order.
+- `tests/contracts/RecordingWrap.cpp`: How the recording canvas measures text, by its own rules, and wraps it, by the rules in Canvas.h, as RecordingCanvas.h says.
+- `tests/contracts/SoundFiles.cpp`: What the tests read from a sound file's own headers, as SoundFiles.h gives it.
+- `tests/contracts/SoundFiles.h`: What the tests read from a sound file's own headers, from Chapter 20, without decoding it.
+- `tests/contracts/TestHelpers.cpp`: The helpers every chapter's tests share, as TestHelpers.h gives them.
+- `tests/contracts/TestHelpers.h`: The helpers every chapter's tests share: the test catalog, the first fight, a simple player, and events, parts and records as text.
+- `tests/contracts/TestMain.cpp`: doctest's own main(), which finds and runs every test
+- `tests/contracts/TextCheck.cpp`: The checks that a canvas measures and wraps text by the rules in Canvas.h, from Chapter 15, as TextCheck.h says.
+- `tests/contracts/TextCheck.h`: The checks that a canvas measures and wraps text by Canvas.h's rules, from Chapter 15, which hold whatever its font.
+- `tests/engine/BalanceTests.cpp`: Our own tests of Chapter 27's balance runs, beside the contract's in contracts/Chapter27Tests.cpp and Chapter27JudgeTests.cpp: what runner numbers and runner compare refuse that the contract doesn't try, a --stall given twice, and starting finds named twice or by what isn't an id.
+- `tests/engine/BatchTests.cpp`: Our own tests of the runner's batch command, from Chapter 26, beside the contract's in contracts/Chapter26BatchTests.cpp: what it refuses before it plays anything, and the summary of an earlier batch, which a crash doesn't leave behind.
+- `tests/engine/BotCountTests.cpp`: Our own tests of how the bot counts, from Chapter 26, beside the contract's in contracts/Chapter26Tests.cpp, where docs/BOT.md left the builder a choice: in the Dark, an enemy's strongest attack is the move that deals the most with the Dark's extra damage on each of its own hits.
+- `tests/engine/BotGearTests.cpp`: Our own tests of the bot taking Gear, the change to its lean rule the owner chose from Round 1 of the balance, docs/balance/round-1.md: every Gear card is one it takes whenever it's offered, after any its leanings take, and never one its leanings never take, with the real data.
+- `tests/engine/ColdTests.cpp`: Our own tests of the cold, the rule for long fights the owner chose from Round 1 of the balance, docs/balance/round-1.md: from turn COLD_TURN of a fight, as each of the hero's turns starts, the hero loses 1 health, then 2, then 3 and so on, which Guard doesn't stop; and how the card table's log, its cues and its tips tell a player of it.
+- `tests/engine/DesignCardTests.cpp`: Our own tests of the design's other cards, from Heavy Hammer to Night Eyes, as data/cards.json has them: each is the design's, and each plays in a fight with the real data.
+- `tests/engine/EventLineTests.cpp`: Our own tests of rules::eventLine() and rules::partsLine(), which write each event as the runner prints it and the dev screen shows it, with where each hit and Guard came from and its parts, so the two show a bug found on the dev screen just as its replay in the runner does
+- `tests/engine/MendedTests.cpp`: Our own test that every mended card in the real data is better than the card it's mended from, as the owner decided after Round 2 of the balance, since that's what mending is for.
+- `tests/engine/ProblemTextTests.cpp`: Our own test of content::problemText(), which the game and the runner both use to show each problem with the data files as a line of text
+- `tests/engine/RecordVersionTests.cpp`: Our own tests of the rules' version, from Chapter 22's review: a run's record made before the version went up is set aside before any of its choices is made, and never replayed, and the same choices under this version replay, as the golden run's record does.
+- `tests/engine/RunPlaceTests.cpp`: Our own tests of a rule the run took from the first build's after the second check of Chapter 16: arriving at a place wakes the PlaceEntered triggers of the hero's finds.
+- `tests/engine/RunnerCheckTests.cpp`: Our own tests of the runner check, tests/CheckRunner.cmake, from Chapter 25, beside the contract's in contracts/Chapter25Tests.cpp: run with this build's runner on a copy of the records with no run's record, it says so on a line of its own, as it says every problem it finds.
+- `tests/engine/SameOrderCheckTests.cpp`: Our own tests of the same-order check, tests/CheckSameOrder.cmake, from Part 4's review, beside the contract's in contracts/Chapter25OrderTests.cpp: a name written across lines, as code may break it, and a container keyed by a pointer through an alias, are found on the line they start on.
+- `tests/engine/SavedFightTests.cpp`: Our own tests of rules::SavedFight, which the game saves each fight as and the runner replays: its text says how the fight began, its foe, its deck and its finds, before the record, so every save the game makes can be begun the same way and replayed to the same end
+- `tests/engine/ShowHelpers.cpp`: The helpers for our tests of the runner's show command, as ShowHelpers.h says.
+- `tests/engine/ShowHelpers.h`: The helpers for our tests of the runner's show command, in ShowTests.cpp: the runner run as a person runs it, runs replayed in the test, what show printed read back, and the records of the states the tests show.
+- `tests/engine/ShowTests.cpp`: Our own tests of the runner's show command: that every choice it lists is one the run allows, written as its record writes it, and replays; that it says what the screens' tips say; that a fight in the Dark shows no more than the card table would; and that the same record always shows the same text.
+- `tests/engine/StarterFightTests.cpp`: Our own tests of the fights the game plays until runs arrive, which the game and the runner both make with rules::starterFight(): each foe's name and enemies, each deck's name and cards, the names of the files their records are saved in, the setup a fight starts from, and that the fight against the Pale Crawler is the one the golden record was made from.
+- `tests/platform/PointerTests.cpp`: Our own tests of the pointer, platform/Pointer.h, from Part 4's review: a finger's release is held back until SDL says whether the finger lifted or its touch was called off, as SDL's browser port says it, so a touch the browser calls off clicks nothing, and a mouse's release is never held.
+- `tests/platform/SavesTests.cpp`: Our own tests of the platform's saves, from Chapter 22's review, each in a folder of its own under the system's temporary folder: a save that fails leaves the one before it as it was, byte for byte, a retry replaces it whole, and a save set aside keeps its text beside the next; and from Chapter 23, the only saves a browser keeps.
+- `tests/screen/CMakeLists.txt`: Our own tests of the screens, in tests.exe: of the words every screen shares, and of each screen, drawn on the recording canvas, in contracts/RecordingCanvas.h, with no window, checking what it drew, and where.
+- `tests/screen/CancelTests.cpp`: Our own tests of a press called off, from Part 4's review, as when a browser takes a finger's touch for a gesture of its own: on every screen that a click makes a choice on, a press called off clicks nothing, and the release after it, if one came, asks nothing either; a card being dragged goes back to the hand; and the title in the Dark lights no lamp.
+- `tests/screen/DeviceTests.cpp`: Our own tests of what the device changes on the screens' side, from Chapter 23, beside the contract's in contracts/Chapter23Tests.cpp, drawn on the recording canvas: the title in the Dark, which draws nothing but its painting, its name and the words to light the lamp, and lights only at a whole click or a key; the card table's long press, which leave() puts away too; and the one long press the table and the contract share.
+- `tests/screen/EnemyNameTests.cpp`: Our own tests of screen::enemyName(), which the game's enemy boxes and its list of what happened both call each enemy by, so the two agree on which one is which, and from Chapter 19 of theEnemy(), which puts "the" before it in a sentence, but never twice.
+- `tests/screen/EventCueTests.cpp`: Our own tests of eventCue(), from Chapter 20: the one function every screen asks which cue an event plays, held to what src/sound/Cues.h says beside each cue, in the words of the events
+- `tests/screen/FightScreenTests.cpp`: Our own tests of the fight's screen, screen::debug::FightScreen, the door to the card table that the game and the run's screens show a fight through, drawn on the recording canvas, with no window: what it draws of a fight, from the fight's View and the catalog, and what a click on it asks of the game, through its press() and release().
+- `tests/screen/ProblemListTests.cpp`: Our own tests of the list of the data's problems, from Chapter 25: what its note says to do on each device, drawn on the recording canvas.
+- `tests/screen/ScreenSoundTests.cpp`: Our own tests of the debug screens' sounds, from Chapter 20, played into the recording sound: the fight's log and the dev screen turn a page as they open, the choice of fight clicks, and the fight screen hands its sound on to the card table behind it
+- `tests/screen/run/CMakeLists.txt`: The tests of the run's screens, in src/screen/run, from Chapter 16, in tests.exe.
+- `tests/screen/run/RunScreenTests.cpp`: Our own tests of the run's screens, from Chapter 16, drawn on the recording canvas: what each shows, and what a click on it asks of the game.
+- `tests/screen/run/RunSoundTests.cpp`: Our own tests of the run's screens' sounds, from Chapter 20, played into the recording sound: a click on a button, the title's volumes and how they're kept, the place whose music plays at each level, and the cues of the run's own events as each choice is made, but never a fight's
+- `tests/screen/run/SaveScreenTests.cpp`: Our own tests of what the run's screens say of the save, from Chapter 22's review, drawn on the recording canvas: a save that failed, on the title and along the foot of every run screen, and the title's line for a run saved in a fight, which has the fight's health, as the table carried on from that save shows it; and from Part 4's review, a keeping of the volumes that failed, on the title until one works, and its music coming.
+- `tests/screen/table/CMakeLists.txt`: The tests of the card table, in src/screen/table, from Chapter 17, in tests.exe.
+- `tests/screen/table/CardTableTests.cpp`: Our own tests of the card table, screen::table::CardTable, drawn on the recording canvas, with no window and no clock: where it lays everything out, how a card is picked up and played, by clicks or by dragging, what pointing and a long press explain, what Undo asks and why it can't, and how the piles are looked through
+- `tests/screen/table/PlaybackTests.cpp`: Our own tests of how the card table plays out a choice's events: one at a time, in order, at the times in screen/table/Timings.h, so numbers change as their beats come, the lamp flickers to its new Light, enemies arrive and fall, and once it's done, every number is the View's
+- `tests/screen/table/TablePictureTests.cpp`: Our own tests of the card table's pictures, from Chapter 21, drawn on the recording canvas given every picture in the list, so each is drawn at its own shape: the fight's cave behind everything, the caver at the left and the enemies standing on the floor, every card's picture in a box of its shape, and each blow crossing the table before its hit lands, from playtest 4 drawn as the kind of blow it is
+- `tests/screen/table/TableSoundTests.cpp`: Our own tests of the card table's sounds, from Chapter 20, played into the recording sound: each event's cue as its beat comes, in order, none for what's finished at once or comes late, the cues of picking a card up and putting it back and of its buttons, and the Light the mood follows
+- `tests/sound/MixerSoundTests.cpp`: Our own tests of the real sound, from Chapter 20, played into memory with no speakers, of what the contract's tests leave to it: the same cue played at once plays as often as it's asked, a place's layers join and leave as the mood's do, and the lamp flickers now and then, while the mood says it does, but never at once; and from Chapter 24, that on Windows, where every file is ready, a place's music plays the first time the mood names it, with no place before it named

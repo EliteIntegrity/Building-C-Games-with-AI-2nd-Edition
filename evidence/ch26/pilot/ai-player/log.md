@@ -1,0 +1,25 @@
+- path 4 — All three openings are fights, but column 4 runs fight, camp, fight to level 4, so I get a rest stop between fights while my deck is still the weak starter. Since the lamp burns down each fight, fewer fights early also seems safer than the three-fight routes on the left.
+- play 4 — Two Wick Moths, 12 health each, each biting for 4. Trim the Wick costs nothing and draws a card, so I play it first to see more options before spending Stamina; the extra Light should help later as the lamp burns down.
+- play 1 0 — I drew a third Pick Swing, and three swings make 15, enough to kill one 12-health moth this turn. Taking one Bite of 4 to remove half their damage for every later turn beats bracing now, so I start on the left moth.
+- play 2 0 — The left moth is at 7; two more swings finish it. I notice the hand re-sorted, so I'm reading the places fresh each time.
+- play 2 0 — Left moth at 2; my last Stamina kills it, so only the right moth's 4 comes in instead of 8. Bracing instead would block it all now but leave both moths biting next turn.
+- end — Out of Stamina with two Braces I can't pay for; ending the turn and taking the right moth's 4.
+- play 1 — Odd: Light went from 7 to 5 over one turn, though it says it burns by 1; maybe Light can't sit above the lamp's 6, but nothing told me. Trim the Wick is free and draws, so I play it before deciding between swinging and bracing.
+- play 0 1 — Two swings and one Brace: 10 damage leaves the moth at 2, and 4 Guard blocks its whole Bite, so I take nothing this turn and finish it next turn.
+- play 3 1 — Second swing of the plan; the moth should drop to 2.
+- play 0 — One Brace's 4 Guard covers the Bite of 4 exactly; a second Brace would be wasted since Guard is lost as my next turn starts.
+- end — No Stamina left; Guard 4 should absorb the Bite.
+- play 0 1 — Light dropped by 2 again (6 to 4), so something besides the stated 1-a-turn is burning it; maybe the moths, as their name hints, but the screen doesn't say. The moth is at 2, so one swing ends the fight.
+- take 2 — Won for 4 health and 15 silver. The starter is short on damage, and with the lamp burning about 2 a turn I want fights to end fast; Double Jack's 12 for 2 Stamina beats a swing's 5 for 1, and it's clearer than Gaff Hook's Bleed, which I don't know the size of yet. Belay Rig is tempting for long fights, but the lamp says fights shouldn't be long.
+- path 4 — The only way on from column 4 is the Camp, which is what I came this way for; level 4 below now shows a Discovery at the end of this column.
+- camp mend 10 — Resting heals only the 4 I'm missing, so it's mend or trim. The camp doesn't say what a mended card does, which is a guess I'd rather not make, but Double Jack is my best card and fights still ended in the Bright at Light 4, so I'll make the deck hit harder rather than raise the lamp to 7 for now.
+- path 4 — Double Jack+ turned out to be 8 twice, a good mend. Column 4 leads only to the level 3 fight, so on I go.
+- play 1 — Two Wick Moths again, 4 each. Both Trims are free draws, and I'm fishing for Double Jack+, which alone would kill a moth.
+- play 2 — Drew a Brace; the second Trim is still a free draw, so I take it.
+- play 0 0 — Light 8, so it does go past the lamp's 6. Three swings kill a moth, same plan as the first fight: take 4 now to halve the damage after.
+- play 1 0 — Second swing on the left moth.
+- play 2 0 — The last swing kills the left moth at 2.
+- end — Out of Stamina; I take the right moth's 4. I'll watch whether Light drops by 1 or 2 this time.
+- play 1 1 — Light fell 8 to 6, 2 again, so the 1-a-turn line seems wrong or something unshown takes more. Double Jack+ deals 16 to a 12-health moth, which ends the fight now.
+- take 2 — Won at 42 health, 80 silver. Scree is 8 damage for 1 Stamina, better than a Pick Swing, though random targets may split it between enemies. Strike Unseen could be great, but I haven't seen the Dark yet or learned how fast it comes, and Rope Line is steady but small.
+- path 4 — The only way on is the Discovery on level 4; I don't know what a Discovery is yet, but it isn't a fight, and I'm at 42 of 50.

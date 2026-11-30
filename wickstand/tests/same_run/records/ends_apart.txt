@@ -1,0 +1,5 @@
+wickstand record
+version 0.6.0
+seed 7
+light
+step 0 0 480

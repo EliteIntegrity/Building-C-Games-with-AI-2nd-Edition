@@ -1,0 +1,15 @@
+cards 1 first_cards
+at 5 start
+at 151 ring_1
+tell 150 tell_a
+at 302 ring_2
+at 330 five_minutes
+tell 400 tell_b
+cards 12 mid_cards
+cards 20 late_cards
+at 451 ring_3
+at 541 last_minute
+at 590 near_end
+ended 0.6 won_banner
+ended 2 won_end
+last record_end

@@ -1,0 +1,25 @@
+version 4
+seed 7
+play 0
+play 0
+play 0 0
+end
+play 0
+play 0 0
+play 0
+play 0
+play 0 0
+end
+play 0 0
+play 0
+play 0
+end
+play 0 0
+play 0
+play 0
+play 0 0
+play 0
+end
+play 0
+play 0
+play 0 0

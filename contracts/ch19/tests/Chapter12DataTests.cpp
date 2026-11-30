@@ -1,0 +1,134 @@
+// Chapter 12's tests of what the data files hold: the upper caves'
+// enemies, then the loader reading chances, rules and calls, and refusing
+// what the format doesn't allow
+#include <string>    // std::string, for the data's text
+#include <vector>    // std::vector, for patterns
+#include "doctest/doctest.h"
+#include "TestHelpers.h"
+#include "content/Load.h"
+
+using namespace rules;
+
+TEST_CASE("The upper caves' enemies in the data only cycle")
+{
+    Catalog catalog = starterCatalog();
+    for (const char* id : {"pale_crawler", "drip_bat"})
+    {
+        const EnemyDef* enemy = catalog.findEnemy(id);
+        REQUIRE_MESSAGE(enemy != nullptr, id);
+        CHECK(enemy->chances.empty());
+        CHECK(enemy->rules.empty());
+    }
+}
+
+static const std::string CARDS = R"({ "cards": [
+  { "id": "jab", "name": "Jab", "kind": "attack", "rarity": "common",
+    "cost": 1, "text": "Deal 1 damage.",
+    "effects": [ { "do": "damage", "amount": 1 } ] } ] })";
+
+static const std::string DECK =
+    R"({ "startingHealth": 30, "startingDeck": [ "jab" ] })";
+
+// Loads one enemy's JSON, with a jab and a deck of it, and returns what
+// the loader thought
+static content::Content loadEnemy(const std::string& enemy)
+{
+    return content::loadText(CARDS, R"({ "enemies": [ )" + enemy + " ] }",
+                             DECK);
+}
+
+// An eel with two moves, ready for a pattern, chances and rules
+static const std::string EEL = R"({ "id": "eel", "name": "Eel",
+  "health": 30,
+  "moves": [
+    { "id": "bite", "name": "Bite", "kind": "attack",
+      "effects": [ { "do": "damage", "amount": 4 } ] },
+    { "id": "coil", "name": "Coil", "kind": "guard",
+      "effects": [ { "do": "guard", "amount": 6 } ] } ], )";
+
+TEST_CASE("Chances and rules load from the JSON")
+{
+    content::Content loaded = loadEnemy(EEL + R"(
+      "chances": [ { "id": "bite_or_coil",
+        "picks": [ { "move": "bite", "weight": 3 }, { "move": "coil" } ] } ],
+      "pattern": [ "bite", "bite_or_coil" ],
+      "rules": [ { "when": "dark", "move": "coil" } ] })");
+    REQUIRE(loaded.problems.empty());
+    const EnemyDef* eel = loaded.catalog.findEnemy("eel");
+    REQUIRE(eel != nullptr);
+    CHECK(eel->pattern == std::vector<std::string>{"bite", "bite_or_coil"});
+    const ChanceDef* chance = findChance(*eel, "bite_or_coil");
+    REQUIRE(chance != nullptr);
+    REQUIRE(chance->picks.size() == 2);
+    CHECK(chance->picks[0].move == "bite");
+    CHECK(chance->picks[0].weight == 3);
+    CHECK(chance->picks[1].weight == 1);
+    REQUIRE(eel->rules.size() == 1);
+    CHECK(eel->rules[0].when == When::InDark);
+    CHECK(eel->rules[0].move == "coil");
+}
+
+// An eel whose pattern is one chance, with these picks
+static content::Content eelPicking(const std::string& picks)
+{
+    return loadEnemy(EEL + R"( "pattern": [ "maybe" ],
+      "chances": [ { "id": "maybe", "picks": )" + picks + " } ] }");
+}
+
+TEST_CASE("A chance needs two picks, each a move with a weight of 1 to 99")
+{
+    CHECK(eelPicking(R"([ { "move": "bite", "weight": 99 },
+                          { "move": "coil" } ])").problems.empty());
+    CHECK_FALSE(eelPicking(R"([ { "move": "bite" } ])").problems.empty());
+    CHECK_FALSE(eelPicking(R"([ { "move": "bite" },
+                                { "move": "lunge" } ])").problems.empty());
+    CHECK_FALSE(eelPicking(R"([ { "move": "bite", "weight": 0 },
+                                { "move": "coil" } ])").problems.empty());
+    CHECK_FALSE(eelPicking(R"([ { "move": "bite", "weight": 100 },
+                                { "move": "coil" } ])").problems.empty());
+    CHECK_FALSE(eelPicking(R"([ { "move": "maybe" },
+                                { "move": "coil" } ])").problems.empty());
+}
+
+TEST_CASE("A chance can't have the id of one of the enemy's moves")
+{
+    content::Content loaded = loadEnemy(EEL + R"( "pattern": [ "bite" ],
+      "chances": [ { "id": "bite",
+        "picks": [ { "move": "bite" }, { "move": "coil" } ] } ] })");
+    CHECK_FALSE(loaded.problems.empty());
+}
+
+TEST_CASE("A rule needs a condition the format knows, and a move it has")
+{
+    CHECK(loadEnemy(EEL + R"( "pattern": [ "bite" ],
+      "rules": [ { "when": "alone", "move": "coil" } ] })")
+              .problems.empty());
+    CHECK_FALSE(loadEnemy(EEL + R"( "pattern": [ "bite" ],
+      "rules": [ { "when": "sometimes", "move": "coil" } ] })")
+                    .problems.empty());
+    CHECK_FALSE(loadEnemy(EEL + R"( "pattern": [ "bite" ],
+      "rules": [ { "when": "alone", "move": "flee" } ] })")
+                    .problems.empty());
+}
+
+TEST_CASE("Only an enemy can call enemies in, and only ones the data has")
+{
+    std::string calling = R"({ "id": "eel", "name": "Eel", "health": 30,
+      "moves": [ { "id": "call", "name": "Call", "kind": "trick",
+        "effects": [ { "do": "summon", "enemy": "eel", "amount": 2 } ] } ],
+      "pattern": [ "call" ] })";
+    CHECK(loadEnemy(calling).problems.empty());
+
+    std::string ghostly = calling;
+    ghostly.replace(ghostly.find("\"enemy\": \"eel\""), 14,
+                    "\"enemy\": \"ghost\"");
+    CHECK_FALSE(loadEnemy(ghostly).problems.empty());
+
+    content::Content card = content::loadText(R"({ "cards": [
+      { "id": "jab", "name": "Jab", "kind": "skill", "rarity": "common",
+        "cost": 1, "text": "Call 1 Eel.",
+        "effects": [ { "do": "summon", "enemy": "eel",
+                       "amount": 1 } ] } ] })",
+        R"({ "enemies": [ )" + calling + " ] }", DECK);
+    CHECK_FALSE(card.problems.empty());
+}

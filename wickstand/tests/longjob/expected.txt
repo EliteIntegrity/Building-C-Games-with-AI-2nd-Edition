@@ -1,0 +1,18 @@
+job: its batch.exe isn't the tool job.txt names, by its hash
+base-random seeds-1-1: it has no row for seed 1
+base-random seeds-1-1: it has a row for seed 2, which isn't one of its seeds
+base-random seeds-2-2: it has no row for seed 2
+base-random seeds-2-2: it has a row for seed 1, which isn't one of its seeds
+base-rules seeds-1-1: it has no first line
+base-rules seeds-1-1: it has a file left unfinished, records\seed-1.txt.writing
+base-rules seeds-1-1: its row for seed 1 gives a time that isn't its steps
+base-rules seeds-2-2: it has 2 closing lines, not one
+base-rules seeds-2-2: its part.txt names another tool than the job's
+take-quick_hands seeds-1-1: its closing line counts won 1, fell 0, still going 0, crashed 0, but its rows won 0, fell 1, still going 0, crashed 0
+take-quick_hands seeds-1-1: it has no record for seed 1
+take-quick_hands seeds-2-2: its closing line counts won 0, fell 1, still going 0, crashed 0, but its rows won 1, fell 0, still going 0, crashed 0
+take-quick_hands seeds-2-2: its record for seed 2 isn't a record of seed 2 by version 0.5.0
+never-quick_hands seeds-1-1: its first line names 1 runs from seed 2, not 1 from seed 1
+never-quick_hands seeds-1-1: no part.txt binds it to the job's tool
+never-quick_hands seeds-2-2: its first line names 2 runs from seed 2, not 1 from seed 2
+never-quick_hands seeds-2-2: its part.txt names other words for the tool than its own

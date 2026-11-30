@@ -1,0 +1,5 @@
+<!--
+A planted page template, as Emscripten once read this game's page, whose
+first comment is never closed, so it has none.
+<!doctype html>
+<p>{{{ SCRIPT }}}</p>

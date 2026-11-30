@@ -1,0 +1,12 @@
+foe bats
+deck starting
+finds old_helmet
+version 2
+seed 1460898840
+play 3 0
+play 0
+end
+play 2 0
+play 0 1
+end
+play 3 1

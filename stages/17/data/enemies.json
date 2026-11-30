@@ -1,0 +1,136 @@
+[
+  {
+    "id": "pale_crawler",
+    "name": "Pale Crawler",
+    "health": 24,
+    "moves": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 6, "target": "hero"}
+        ]
+      },
+      {
+        "id": "hunker",
+        "name": "Hunker",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 8, "target": "self"}
+        ]
+      }
+    ],
+    "pattern": ["bite", "bite", "hunker"]
+  },
+  {
+    "id": "drip_bat",
+    "name": "Drip Bat",
+    "health": 10,
+    "moves": [
+      {
+        "id": "swoop",
+        "name": "Swoop",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 3, "target": "hero"}
+        ]
+      }
+    ],
+    "pattern": ["swoop"],
+    "triggers": [
+      {
+        "moment": "enemy_died",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 2,
+           "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tunnel_worm",
+    "name": "Tunnel Worm",
+    "health": 30,
+    "moves": [
+      {
+        "id": "crush",
+        "name": "Crush",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 12, "target": "hero"}
+        ]
+      },
+      {
+        "id": "lash",
+        "name": "Lash",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 6, "times": 2, "target": "hero"}
+        ]
+      },
+      {
+        "id": "burrow",
+        "name": "Burrow",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 14, "target": "self"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "strike",
+        "picks": [
+          {"move": "crush", "weight": 2},
+          {"move": "lash", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["strike", "burrow"],
+    "rules": [
+      {"when": "health_below_half", "move": "crush"}
+    ]
+  },
+  {
+    "id": "swarm_mother",
+    "name": "Swarm Mother",
+    "health": 50,
+    "moves": [
+      {
+        "id": "sting",
+        "name": "Sting",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 8, "target": "hero"}
+        ]
+      },
+      {
+        "id": "shelter",
+        "name": "Shelter",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 6, "target": "all_enemies"}
+        ]
+      },
+      {
+        "id": "call",
+        "name": "Call the Swarm",
+        "kind": "trick",
+        "effects": [
+          {"do": "summon", "amount": 2, "enemy": "drip_bat"}
+        ]
+      }
+    ],
+    "chances": [
+      {
+        "id": "brood",
+        "picks": [
+          {"move": "sting", "weight": 2},
+          {"move": "shelter", "weight": 1}
+        ]
+      }
+    ],
+    "pattern": ["brood", "brood", "call"]
+  }
+]

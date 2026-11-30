@@ -1,0 +1,14 @@
+version 3
+seed 42
+play 0
+play 0 0
+play 0
+end
+play 0 0
+play 0 0
+play 0
+play 0
+play 0
+end
+play 0 0
+play 0 0

@@ -1,0 +1,41 @@
+stray.cpp: isn't in a part's folder
+extras/helper.cpp: extras isn't one of the seven parts
+art/window.cpp: includes "SDL3/SDL.h", but only app and look may use SDL
+art/window.cpp: includes <emscripten/emscripten.h>, but only app may use Emscripten
+art/window.cpp: includes <emscripten.h>, but only app may use Emscripten
+base/leaky.h: includes "rules/run.h", but base may use no other part
+base/leaky.h: calls ::powf, which can give other answers on other builds
+base/leaky.h: makes 2 random draws in one statement: return rng.unit() - rng.unit()
+flow/peek.cpp: includes "rules/crawlers.h", which isn't in the front of rules
+flow/peek.cpp: includes "art/art.h", but flow may use only rules and base
+flow/peek.cpp: includes "app/input.h", but flow may use only rules and base
+sound/reach.cpp: includes "look/words.h", but sound may use only flow, rules and base
+sound/reach.cpp: includes <doctest/doctest.h>, from a library the parts don't use
+rules/faults.cpp: includes "flow/flow.h", but rules may use only base
+rules/faults.cpp: includes <SDL3/SDL.h>, but only app and look may use SDL
+rules/faults.cpp: includes <random>, which can make a run differ between builds
+rules/faults.cpp: includes <unordered_map>, which can make a run differ between builds
+rules/faults.cpp: includes <chrono>, which can make a run differ between builds
+rules/faults.cpp: includes "helper.h", which doesn't name a part's folder, as "rules/run.h" does
+rules/faults.cpp: calls std::sin, which can give other answers on other builds
+rules/faults.cpp: calls expf, which can give other answers on other builds
+rules/faults.cpp: calls std::lerp, which can give other answers on other builds
+rules/faults.cpp: makes 2 random draws in one statement: rng.range(0.0f, 1.0f), rng.range(0.0f, 1.0f)
+rules/faults.cpp: makes 2 random draws in one statement: float e = static_cast<float>(other->next() + other->between(
+rules/faults.cpp: makes 3 random draws in one statement: b += rng.chance(0.5f) ? c : rng.unit() * rng.unit()
+bot/bot.cpp: includes "rules/world.h", but the bot's rules may see only bot/sight.h, flow/commands.h and base
+bot/bot.cpp: includes "flow/flow.h", but the bot's rules may see only bot/sight.h, flow/commands.h and base
+bot/bot.cpp: includes "bot/batch.h", but the bot's rules may see only bot/sight.h, flow/commands.h and base
+bot/bot.cpp: includes "base/rng.h", but the bot has no chance of its own
+bot/bot.cpp: includes <chrono>, which can make the bot differ between builds
+bot/bot.cpp: calls std::atan2, which can give other answers on other builds
+bot/sight.h: includes "flow/commands.h", but what the bot sees may hold only base's and the standard library's
+bot/sight.h: includes "rules/world.h", but what the bot sees may hold only base's and the standard library's
+bot/see.cpp: includes "rules/systems.h", which isn't in the front of rules
+bot/see.cpp: includes "look/look.h", but the bot may use only flow, rules and base
+bot/see.cpp: includes <SDL3/SDL.h>, which isn't the bot's or a part's it may use
+bot/see.cpp: includes "helper.h", which isn't the bot's or a part's it may use
+bot/see.cpp: makes 2 random draws in one statement: return rng.unit() + rng.unit()
+bot/bot.cpp: includes <flow/flow.h>, but the bot's rules may see only bot/sight.h, flow/commands.h and base
+bot/bot.cpp: includes <rules/run.h>, but the bot's rules may see only bot/sight.h, flow/commands.h and base
+bot/sight.h: includes <bot/batch.h>, but what the bot sees may hold only base's and the standard library's

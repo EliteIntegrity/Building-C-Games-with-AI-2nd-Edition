@@ -1,0 +1,14 @@
+# Not the game's contract. A list planted for the check of the contract,
+# with each fault that tests/contract/expected.txt says it finds.
+e646ad9d10139ff375fd6b7cdc47c3d117fc03ed3b17bb2ad3d550bfdf0fb8c1  same.h
+858AC5F405C611AA69903EDB47C572BE93E0F03D16769F1EB10E6092180DEF51  capitals.h
+
+9f596a9a4a25d5edd801bac38e61590a505729651f1d031a836360fc868d69b9  changed.h
+new.h
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  gone.h
+e646ad9d10139ff375fd6b7cdc47c3d117fc03ed3b17bb2ad3d550bfdf0fb8c1  same.h
+this line is neither a hash nor a path
+# Beside this list, under src and tests, are planted files of the
+# contract's kinds, which it doesn't hold, but for this new one, listed by
+# its path alone. The fingerprint beside the planted record is of no kind.
+tests/rules_new_tests.cpp

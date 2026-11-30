@@ -1,0 +1,211 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows",
+      "hidden": true,
+      "description": "Ninja and Visual C++ for x64, building under out/build.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "cl.exe"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Debug",
+      "description": "For playing and testing, with the debugger's help.",
+      "inherits": "windows",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Release",
+      "description": "Optimized, for the balance tool and for shipping.",
+      "inherits": "windows",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "windows-asan",
+      "displayName": "Windows ASan",
+      "description": "Debug, with AddressSanitizer to catch bad memory use.",
+      "inherits": "windows",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "WICKSTAND_ASAN": "ON"
+      }
+    },
+    {
+      "name": "web",
+      "displayName": "Web",
+      "description": "Emscripten, optimized, for the browser; tests in Node.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "toolchainFile": "$env{WICKSTAND_EMCMAKE}/Platform/Emscripten.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "environment": {
+        "EM_FROZEN_CACHE": "1",
+        "WICKSTAND_EMCMAKE": "$env{EMSDK}/upstream/emscripten/cmake/Modules"
+      },
+      "condition": {
+        "type": "notEquals",
+        "lhs": "$env{EMSDK}",
+        "rhs": ""
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-debug"
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-release"
+    },
+    {
+      "name": "windows-asan",
+      "description": "The tests and the replay tool, which CTest runs.",
+      "configurePreset": "windows-asan",
+      "targets": [
+        "tests",
+        "replay"
+      ]
+    },
+    {
+      "name": "web",
+      "configurePreset": "web"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows",
+      "hidden": true,
+      "description": "Shows a failing test's output, and fails if none run.",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "windows-debug",
+      "inherits": "windows",
+      "configurePreset": "windows-debug"
+    },
+    {
+      "name": "windows-release",
+      "inherits": "windows",
+      "configurePreset": "windows-release"
+    },
+    {
+      "name": "windows-asan",
+      "inherits": "windows",
+      "configurePreset": "windows-asan"
+    },
+    {
+      "name": "web",
+      "inherits": "windows",
+      "configurePreset": "web"
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Debug",
+      "description": "Configures, builds and tests, stopping if a step fails.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-debug"
+        },
+        {
+          "type": "build",
+          "name": "windows-debug"
+        },
+        {
+          "type": "test",
+          "name": "windows-debug"
+        }
+      ]
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Release",
+      "description": "Configures, builds and tests, stopping if a step fails.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-release"
+        },
+        {
+          "type": "build",
+          "name": "windows-release"
+        },
+        {
+          "type": "test",
+          "name": "windows-release"
+        }
+      ]
+    },
+    {
+      "name": "windows-asan",
+      "displayName": "Windows ASan",
+      "description": "Builds the tests and replay tool with ASan, and tests.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-asan"
+        },
+        {
+          "type": "build",
+          "name": "windows-asan"
+        },
+        {
+          "type": "test",
+          "name": "windows-asan"
+        }
+      ]
+    },
+    {
+      "name": "web",
+      "displayName": "Web",
+      "description": "Builds for the browser, and tests in Node.",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "web"
+        },
+        {
+          "type": "build",
+          "name": "web"
+        },
+        {
+          "type": "test",
+          "name": "web"
+        }
+      ]
+    }
+  ]
+}

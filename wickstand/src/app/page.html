@@ -1,0 +1,177 @@
+<!--
+The game's own page, for the browser's build, in place of Emscripten's: a
+black page that the game's canvas fills, with a line that says what's
+happening until the game starts, and what went wrong if it can't.
+
+Emscripten makes out/build/web/Wickstand/index.html from it, putting the
+script that loads the game where the word SCRIPT stands in three braces,
+near the end, and leaving out this comment. The page's style sizes the
+canvas to fill the browser's window, and SDL, seeing a canvas sized by
+its page, follows that size as the window is resized or the page zoomed,
+drawing in the screen's own pixels. The size is marked !important, since
+SDL 3.4.2 sets a size on the canvas itself as it makes the window again
+for WebGL, on a screen set to show things larger, and would otherwise
+hold the game at that size. The note is hidden only once the game says it
+has started, in src/app/main.cpp, and says why if the game says it
+couldn't, or if its script can't be loaded or stops. Once the game has
+started, it says that it stopped on an error, if it does, as when its
+WebAssembly traps in a frame, and that reloading the page starts it
+again, with its save as it was: in a browser, an error isn't caught, so
+it leaves no crash log. An error from another script, such as an
+add-on's, leaves the note as it is. tests/page.cmake tries this.
+
+A browser lets a page start its sound only inside the handler of a key or
+a click it counts as the player's own, which Escape isn't, and SDL would
+make the browser's audio only later, in the next frame. So the page makes
+it here, in such a handler, where SDL finds and uses it, and starts it
+again at each such press while it's held back. The game asks whether such
+a press has come before it lets a press start the sound
+(src/app/speakers.h).
+
+Emscripten reads this file as it reads its own JavaScript, so no line of
+it may begin with a #, which would be taken for one of its directives,
+and three braces, opening or closing, mark its macros.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wickstand</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas {
+    position: fixed; inset: 0; display: block; outline: none;
+    width: 100% !important; height: 100% !important;
+  }
+  p#note {
+    position: fixed; inset: 0; margin: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 16px; text-align: center;
+    color: #8a8577; font: 16px/1.5 Georgia, serif;
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<p id="note">Lighting the lamp&hellip;</p>
+<script>
+  // What the page says while the game loads, and if it can't start.
+  var canvas = document.getElementById('canvas');
+  var note = document.getElementById('note');
+  var stopped = false;
+  var started = false;
+  function failed(why) {
+    stopped = true;
+    note.textContent = started
+      ? 'The game stopped on an error: ' + why + ' Reload the page to ' +
+        'play again. Your best time and runs won are kept.'
+      : 'The cave couldn’t be opened here: ' + why;
+    note.style.display = '';
+  }
+  if (typeof WebAssembly !== 'object') {
+    failed('this browser can’t run WebAssembly.');
+  }
+  // The right button's menu would cover the game.
+  canvas.addEventListener('contextmenu', function (event) {
+    event.preventDefault();
+  });
+  // The browser's audio, made and started in the handler of the first key
+  // or click the browser counts as the player's own, and started again at
+  // each one after while it's held back. Where the browser can't say which
+  // presses it counts, every key but Escape counts, as do the mouse's
+  // buttons and a touch.
+  var sound = { context: null, unlocked: false };
+  function counts(event) {
+    if (navigator.userActivation) {
+      return navigator.userActivation.isActive;
+    }
+    return event.type !== 'keydown' || event.key !== 'Escape';
+  }
+  function unlockSound(event) {
+    if (!counts(event)) {
+      return;
+    }
+    try {
+      if (!sound.context) {
+        var Context = window.AudioContext || window.webkitAudioContext;
+        sound.context = new Context();
+        Module.SDL3 = Module.SDL3 || {};
+        Module.SDL3.audioContext = sound.context;
+      }
+      if (sound.context.state === 'suspended') {
+        sound.context.resume();
+      }
+    } catch (e) {
+      console.warn('The sound couldn’t be started: ' + e);
+    }
+    sound.unlocked = true;
+  }
+  ['keydown', 'mousedown', 'pointerdown', 'pointerup', 'touchend'].forEach(
+    function (type) {
+      window.addEventListener(type, unlockSound, true);
+    });
+  // Emscripten's settings for the game: its canvas, where its log goes,
+  // what the game calls once it has started or couldn't, and what to say
+  // if it stops, which is the last line it logged.
+  var lastLine = '';
+  var Module = {
+    canvas: canvas,
+    wickstandSound: sound,
+    print: function (text) { lastLine = text; console.log(text); },
+    printErr: function (text) { lastLine = text; console.warn(text); },
+    wickstandStarted: function () {
+      started = true;
+      if (!stopped) {
+        note.style.display = 'none';
+      }
+    },
+    wickstandCouldntStart: function (why) { failed(why); },
+    onAbort: function (what) { failed(lastLine || String(what)); },
+    onExit: function (code) {
+      if (code !== 0) {
+        failed(lastLine || 'it stopped, with code ' + code + '.');
+      }
+    }
+  };
+  window.addEventListener('unhandledrejection', function (event) {
+    failed(String(event.reason));
+  });
+  // Says whether an error the window was told of is the game's: its
+  // WebAssembly trapping, as at a fault in a frame, which nothing else on
+  // the page runs, or an error raised in the game's own script or its
+  // WebAssembly, by the file it names. An add-on's own script isn't.
+  function isTheGames(event) {
+    if (typeof WebAssembly === 'object' &&
+        event.error instanceof WebAssembly.RuntimeError) {
+      return true;
+    }
+    var file = String(event.filename || '');
+    var scripts = document.getElementsByTagName('script');
+    for (var i = 0; i < scripts.length; ++i) {
+      var game = scripts[i].src;
+      if (game && (file === game ||
+                   file === game.replace(/\.js$/, '.wasm'))) {
+        return true;
+      }
+    }
+    return false;
+  }
+  // A script that can't be loaded, as the game's own, which comes next,
+  // raises an error on its element, which reaches the page only on the way
+  // down to it. An error the game meets as it runs, such as its
+  // WebAssembly trapping in a frame, which Emscripten's runtime throws on
+  // without calling onAbort or onExit, is raised on the window itself, and
+  // the note says so, unless it already says why the game stopped.
+  window.addEventListener('error', function (event) {
+    var element = event.target;
+    if (element && element.tagName === 'SCRIPT') {
+      failed('its script, ' + element.src + ', couldn’t be loaded.');
+    } else if (!stopped && isTheGames(event)) {
+      failed(String(event.error || event.message) + '.');
+    }
+  }, true);
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

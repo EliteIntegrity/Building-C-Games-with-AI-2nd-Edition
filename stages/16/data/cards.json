@@ -1,0 +1,228 @@
+[
+  {
+    "id": "pick_swing",
+    "name": "Pick Swing",
+    "kind": "attack",
+    "rarity": "starter",
+    "cost": 1,
+    "text": "Deal 5 damage",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "chosen"}
+    ],
+    "mended": "pick_swing_mended"
+  },
+  {
+    "id": "brace",
+    "name": "Brace",
+    "kind": "skill",
+    "rarity": "starter",
+    "cost": 1,
+    "text": "Gain 4 Guard",
+    "effects": [
+      {"do": "guard", "amount": 4, "target": "self"}
+    ],
+    "mended": "brace_mended"
+  },
+  {
+    "id": "trim_the_wick",
+    "name": "Trim the Wick",
+    "kind": "skill",
+    "rarity": "starter",
+    "cost": 0,
+    "text": "Gain 1 Light, then draw a card",
+    "effects": [
+      {"do": "change_light", "amount": 1},
+      {"do": "draw", "amount": 1}
+    ],
+    "mended": "trim_the_wick_mended"
+  },
+  {
+    "id": "pick_swing_mended",
+    "name": "Pick Swing+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 8 damage",
+    "effects": [
+      {"do": "damage", "amount": 8, "target": "chosen"}
+    ]
+  },
+  {
+    "id": "brace_mended",
+    "name": "Brace+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 7 Guard",
+    "effects": [
+      {"do": "guard", "amount": 7, "target": "self"}
+    ]
+  },
+  {
+    "id": "trim_the_wick_mended",
+    "name": "Trim the Wick+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Gain 1 Light, then draw 2 cards",
+    "effects": [
+      {"do": "change_light", "amount": 1},
+      {"do": "draw", "amount": 2}
+    ]
+  },
+  {
+    "id": "heavy_hammer",
+    "name": "Heavy Hammer",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "text": "Deal 11 damage",
+    "effects": [
+      {"do": "damage", "amount": 11, "target": "chosen"}
+    ]
+  },
+  {
+    "id": "thrown_rock",
+    "name": "Thrown Rock",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Deal 3 damage to a random enemy",
+    "effects": [
+      {"do": "damage", "amount": 3, "target": "random_enemy"}
+    ]
+  },
+  {
+    "id": "chisel_strike",
+    "name": "Chisel Strike",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Deal 3 damage and apply 3 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 3, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 3,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "blind_swing",
+    "name": "Blind Swing",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Deal 5 damage, or 12 in the Dark",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "chosen",
+       "condition": "not_dark"},
+      {"do": "damage", "amount": 12, "target": "chosen",
+       "condition": "in_dark"}
+    ]
+  },
+  {
+    "id": "rockfall",
+    "name": "Rockfall",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "text": "Deal 9 damage to every enemy, and lose 2 Light",
+    "effects": [
+      {"do": "damage", "amount": 9, "target": "all_enemies"},
+      {"do": "change_light", "amount": -2}
+    ]
+  },
+  {
+    "id": "rope_line",
+    "name": "Rope Line",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 3 Guard, then draw a card",
+    "effects": [
+      {"do": "guard", "amount": 3, "target": "self"},
+      {"do": "draw", "amount": 1}
+    ]
+  },
+  {
+    "id": "lamp_oil",
+    "name": "Lamp Oil",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 3 Light. Used up",
+    "effects": [
+      {"do": "change_light", "amount": 3}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "flare",
+    "name": "Flare",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text":
+      "Set the Light to 10, and every enemy is Exposed for 1 turn. Used up",
+    "effects": [
+      {"do": "set_light", "amount": 10},
+      {"do": "apply_status", "status": "exposed", "amount": 1,
+       "target": "all_enemies"}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "douse",
+    "name": "Douse",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "text": "Set the Light to 0, and gain 2 Stamina",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "gain_stamina", "amount": 2}
+    ]
+  },
+  {
+    "id": "chalk_the_wall",
+    "name": "Chalk the Wall",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Gain 2 Guard. Kept",
+    "effects": [
+      {"do": "guard", "amount": 2, "target": "self"}
+    ],
+    "kept": true
+  },
+  {
+    "id": "belay_rig",
+    "name": "Belay Rig",
+    "kind": "gear",
+    "rarity": "uncommon",
+    "cost": 2,
+    "text": "At the start of each of your turns, gain 3 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "guard", "amount": 3, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "night_eyes",
+    "name": "Night Eyes",
+    "kind": "gear",
+    "rarity": "rare",
+    "cost": 2,
+    "text":
+      "The Dark's extra damage no longer hits you, and in the Dark your hits deal 2 more",
+    "effects": [],
+    "perks": [
+      {"kind": "ignore_dark_damage"},
+      {"kind": "dark_hits_harder", "amount": 2}
+    ]
+  }
+]

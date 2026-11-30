@@ -1,0 +1,316 @@
+[
+  {
+    "id": "spare_wick",
+    "name": "Spare Wick",
+    "text": "Start each fight with 2 more Light",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "change_light", "amount": 2}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "canary_cage",
+    "name": "Canary Cage",
+    "text": "In the Dim, intentions still show in full",
+    "perks": [
+      {"kind": "see_intentions_in_dim"}
+    ]
+  },
+  {
+    "id": "old_helmet",
+    "name": "Old Helmet",
+    "text": "Start each fight with 6 Guard",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "guard", "amount": 6, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "climbing_gloves",
+    "name": "Climbing Gloves",
+    "text": "Start each fight with 1 Might",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glowstone",
+    "name": "Glowstone",
+    "text": "Whenever the Light drops to 3, gain 5 Guard",
+    "triggers": [
+      {
+        "moment": "light_fell",
+        "effects": [
+          {"do": "guard", "amount": 5, "target": "self",
+           "condition": "light_is", "conditionAmount": 3}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "water_flask",
+    "name": "Water Flask",
+    "text": "Heal 4 health after each fight",
+    "triggers": [
+      {
+        "moment": "fight_end",
+        "effects": [
+          {"do": "heal", "amount": 4, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lucky_carabiner",
+    "name": "Lucky Carabiner",
+    "text":
+      "Once per run, survive a killing blow with 1 health; then it breaks",
+    "perks": [
+      {"kind": "survive_once"}
+    ]
+  },
+  {
+    "id": "brass_compass",
+    "name": "Brass Compass",
+    "text": "The map shows 2 more levels ahead",
+    "perks": [
+      {"kind": "map_sight", "amount": 2}
+    ]
+  },
+  {
+    "id": "seep_flask",
+    "name": "Seep Flask",
+    "text": "Heal 1 health at the start of each turn",
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "heal", "amount": 1, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chalk_bag",
+    "name": "Chalk Bag",
+    "text": "Start each fight with 1 Footing",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "apply_status", "status": "footing", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blasting_caps",
+    "name": "Blasting Caps",
+    "text": "Start each fight by dealing 4 damage to every enemy",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "damage", "amount": 4, "target": "all_enemies"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rusty_hooks",
+    "name": "Rusty Hooks",
+    "text": "As each fight starts, apply 3 Bleed to every enemy",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "apply_status", "status": "bleed", "amount": 3,
+           "target": "all_enemies"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oil_can",
+    "name": "Oil Can",
+    "text": "Start each fight with a Lamp Oil in your hand",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "add_card", "amount": 1, "card": "lamp_oil",
+           "pile": "hand"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leather_sling",
+    "name": "Leather Sling",
+    "text": "Start each fight with 2 Thrown Rocks in your hand",
+    "triggers": [
+      {
+        "moment": "fight_start",
+        "effects": [
+          {"do": "add_card", "amount": 2, "card": "thrown_rock",
+           "pile": "hand"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oilskin_coat",
+    "name": "Oilskin Coat",
+    "text": "Whenever you lose health, gain 3 Guard",
+    "triggers": [
+      {
+        "moment": "hurt",
+        "effects": [
+          {"do": "guard", "amount": 3, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shuttered_lantern",
+    "name": "Shuttered Lantern",
+    "text": "At the end of each turn in the Dark, gain 5 Guard",
+    "triggers": [
+      {
+        "moment": "turn_end",
+        "effects": [
+          {"do": "guard", "amount": 5, "target": "self",
+           "condition": "in_dark"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tin_reflector",
+    "name": "Tin Reflector",
+    "text": "At the end of each turn with 3 Light or less, gain 1 Light",
+    "triggers": [
+      {
+        "moment": "turn_end",
+        "effects": [
+          {"do": "change_light", "amount": 1,
+           "condition": "light_at_most", "conditionAmount": 3}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "field_notebook",
+    "name": "Field Notebook",
+    "text": "At the start of each turn with 3 Light or less, draw a card",
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "draw", "amount": 1,
+           "condition": "light_at_most", "conditionAmount": 3}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smelling_salts",
+    "name": "Smelling Salts",
+    "text": "At the start of each turn in the Dark, gain 1 Stamina",
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "gain_stamina", "amount": 1, "condition": "in_dark"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obsidian_charm",
+    "name": "Obsidian Charm",
+    "text": "Whenever the Light drops to 0, gain 2 Might",
+    "triggers": [
+      {
+        "moment": "light_fell",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 2,
+           "target": "self", "condition": "light_is",
+           "conditionAmount": 0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "knotted_cord",
+    "name": "Knotted Cord",
+    "text": "Whenever you play a card in the Dark, gain 2 Guard",
+    "triggers": [
+      {
+        "moment": "card_played",
+        "effects": [
+          {"do": "guard", "amount": 2, "target": "self",
+           "condition": "in_dark"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tally_stick",
+    "name": "Tally Stick",
+    "text": "Whenever an enemy dies, gain 1 Stamina and draw a card",
+    "triggers": [
+      {
+        "moment": "enemy_died",
+        "effects": [
+          {"do": "gain_stamina", "amount": 1},
+          {"do": "draw", "amount": 1}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glowworm_jar",
+    "name": "Glowworm Jar",
+    "text": "Whenever an enemy dies, gain 2 Light",
+    "triggers": [
+      {
+        "moment": "enemy_died",
+        "effects": [
+          {"do": "change_light", "amount": 2}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "string_of_bells",
+    "name": "String of Bells",
+    "text": "The Dark's extra damage no longer hits you",
+    "perks": [
+      {"kind": "ignore_dark_damage"}
+    ]
+  },
+  {
+    "id": "echo_whistle",
+    "name": "Echo Whistle",
+    "text": "In the Dark, your hits deal 2 more",
+    "perks": [
+      {"kind": "dark_hits_harder", "amount": 2}
+    ]
+  }
+]

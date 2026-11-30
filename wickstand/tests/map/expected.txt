@@ -1,0 +1,11 @@
+src/kept/bare.cpp: has no first comment to say what it's for
+src/kept/style.css: is a kind of code whose comments the map can't read yet
+src/kept/bare.html: has no first comment to say what it's for
+src/kept/changed.cpp: its line in the map isn't its first comment
+src/kept/new.cpp: isn't in the map
+src/kept/gone.cpp: is in the map, but there's no such file
+docs/MAP.md: holds a line the files don't make: ## `src/old`
+docs/MAP.md: lacks a line the files make: ## `src/loose`
+src/loose: is a part with no README.md
+src/kept/README.md: doesn't name unnamed.cmake, one of its part's files
+src/kept/template.html.in: has no first comment to say what it's for

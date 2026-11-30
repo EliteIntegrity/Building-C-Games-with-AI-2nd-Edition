@@ -1,0 +1,13 @@
+Read `AGENTS.md` first, as always, and then `docs/HANDOFF.md`. This job balances Wickdown by the numbers: what Chapter 27's contract asks, then the first round of measuring, and proposals. Nothing in the game's data or rules changes in this job: I decide each proposal, and a follow-up makes the ones I choose.
+
+You work in `C:\LCPPBBG\WITH AI\pilot`, on the branch `pilot`, and you're the only builder at work, so you may edit the documents yourself. The contract is in my commit `c60be56`: the rules in `docs/BALANCE.md`, with the tests in `tests/contracts/Chapter27Tests.cpp` and `Chapter27JudgeTests.cpp`. Don't change any contract file. Read `docs/BALANCE.md` closely, and the contract writer's report, `C:\LCPPBBG\WITH AI\evidence\ch27\pilot\contract-report.md`, whose section "Left for the builder" lists the work, and whose measurements are your starting point.
+
+The job:
+
+- **The contract's tests.** `runner numbers`, `runner compare`, `--stall`, `startingFinds` in the loader and `newRun()`, and the runner's README, with every case passing on Windows and in Node.
+- **Round 1, measured as `docs/BALANCE.md` says:** the base batch, the targets, every card judged by its take and never batches, every find judged by runs that start with it, John's seed, and the stalling question. Run several batches at once, each in its own folder in the temp folder, and measure how fast they go.
+- **The bot before the game.** Where the numbers judge the bot rather than the card, as the contract defines it, say so, and propose a change to the bot's rules first. The second check found that the bot's fallback, when no rule fits, ends the turn or takes nothing, and that given another order of Choices it wins more: weigh that.
+- **The Seep Flask.** With it, some fights never end, since the hero heals as fast as he's hurt. As the plan says, the answer is a rule for long fights, not a change to one find. Propose such a rule, tried on a copy, with its numbers.
+- **Proposals,** in one list, each with the question it answers and its numbers before and after over the same seeds, tried on a copy, never on the game: bot changes first, then rules, then data. Write the list to `docs/balance/round-1.md`.
+
+Before each change to code, write a test that fails without it. Nothing you do may change a run of the game as it is: no golden record's hash may change. Keep the one command passing on all four presets, the browser check among them, make the map again, and bring the documents up to date, trimming `AGENTS.md` and the handover to stay within their limits. Don't commit. Report what you built, Round 1's numbers against the targets, your proposals, and anything you'd like decided.

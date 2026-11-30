@@ -1,0 +1,41 @@
+[0/2] Re-checking globbed directories...
+[1/41] Building CXX object CMakeFiles\base.dir\src\base\steady.cpp.obj
+[2/41] Building CXX object CMakeFiles\flow.dir\src\flow\layout.cpp.obj
+[3/41] Building CXX object CMakeFiles\sound.dir\src\sound\sound.cpp.obj
+[4/41] Building CXX object CMakeFiles\rules.dir\src\rules\lamp.cpp.obj
+[5/41] Building CXX object CMakeFiles\art.dir\src\art\art.cpp.obj
+[6/41] Building CXX object CMakeFiles\app.dir\src\app\input.cpp.obj
+[7/41] Building CXX object CMakeFiles\rules.dir\src\rules\spawning.cpp.obj
+[8/41] Building CXX object CMakeFiles\rules.dir\src\rules\upgrades.cpp.obj
+[9/41] Building CXX object CMakeFiles\rules.dir\src\rules\step.cpp.obj
+[10/41] Building CXX object CMakeFiles\rules.dir\src\rules\caver.cpp.obj
+[11/41] Building CXX object CMakeFiles\flow.dir\src\flow\flow.cpp.obj
+[12/41] Building CXX object CMakeFiles\rules.dir\src\rules\run.cpp.obj
+[13/41] Building CXX object CMakeFiles\rules.dir\src\rules\loot.cpp.obj
+[14/41] Building CXX object CMakeFiles\Wickstand.dir\src\app\main.cpp.obj
+[15/41] Building CXX object CMakeFiles\rules.dir\src\rules\pick.cpp.obj
+[16/41] Building CXX object CMakeFiles\tests.dir\tests\app_tests.cpp.obj
+[17/41] Linking CXX static library base.lib
+[18/41] Building CXX object CMakeFiles\tests.dir\tests\base_tests.cpp.obj
+[19/41] Building CXX object CMakeFiles\look.dir\src\look\look.cpp.obj
+[20/41] Linking CXX static library art.lib
+[21/41] Building CXX object CMakeFiles\tests.dir\tests\flow_tests.cpp.obj
+[22/41] Building CXX object CMakeFiles\rules.dir\src\rules\record.cpp.obj
+[23/41] Building CXX object CMakeFiles\rules.dir\src\rules\crawlers.cpp.obj
+[24/41] Linking CXX static library rules.lib
+[25/41] Linking CXX static library flow.lib
+[26/41] Linking CXX static library sound.lib
+[27/41] Linking CXX static library look.lib
+[28/41] Building CXX object CMakeFiles\tests.dir\tests\rules_caver_tests.cpp.obj
+[29/41] Building CXX object CMakeFiles\tests.dir\src\app\main.cpp.obj
+[30/41] Building CXX object CMakeFiles\tests.dir\tests\rules_lamp_tests.cpp.obj
+[31/41] Linking CXX static library app.lib
+[32/41] Building CXX object CMakeFiles\tests.dir\tests\rules_crawler_tests.cpp.obj
+[33/41] Building CXX object CMakeFiles\tests.dir\tests\rules_tests.cpp.obj
+[34/41] Building CXX object CMakeFiles\tests.dir\tests\rules_pick_tests.cpp.obj
+[35/41] Building CXX object CMakeFiles\tests.dir\tests\rules_spark_tests.cpp.obj
+[36/41] Linking CXX executable Wickstand.exe
+[37/41] Building CXX object CMakeFiles\tests.dir\tests\rules_upgrade_tests.cpp.obj
+[38/41] Building CXX object CMakeFiles\tests.dir\tests\rules_step_tests.cpp.obj
+[39/41] Building CXX object CMakeFiles\tests.dir\tests\main.cpp.obj
+[40/41] Linking CXX executable tests.exe

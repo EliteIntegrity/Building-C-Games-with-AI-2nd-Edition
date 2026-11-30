@@ -1,0 +1,43 @@
+run
+version 3
+data e701f57c9f9b3eb2
+seed 2427993167
+path 1
+play 2 0
+play 1
+play 1
+play 1 0
+end
+play 2
+play 1
+play 1
+play 1 0
+end
+play 0 0
+take 2
+path 2
+play 2 0
+play 1 0
+play 1
+play 1 0
+end
+end
+play 2 1
+play 1
+play 1
+play 0
+end
+play 0 1
+play 0 1
+skip
+path 1
+play 0 0
+play 0 0
+play 1 0
+end
+play 3 0
+take 2
+path 0
+option 0
+path 1
+camp rest

@@ -1,0 +1,41 @@
+# The screen part: every screen the game shows, each of which draws only
+# through the canvas in draw/Canvas.h, never with SDL itself, so a test can
+# hand it the recording canvas. Its folders keep apart what different
+# builders work on, each with a namespace of its own, so they never touch
+# the same files or clash over a name:
+#
+#     draw/    screen::draw    the drawing layer, its own library
+#     debug/   screen::debug   the debug screens: the choice of fight, the
+#                              fight, its log, the dev screen and the list
+#                              of problems
+#     run/     screen::run     the run's screens, from Chapter 16
+#     table/   screen::table   the card table, from Chapter 17
+#
+# What every screen shares is here at the top, in the namespace screen: the
+# words for a fight, which name its enemies, its events and the parts of
+# its numbers. Each folder below lists its own files, with
+# target_sources(screen PRIVATE ...) in its own CMakeLists.txt, so a builder
+# adds files to the part without touching this list.
+add_subdirectory(draw)
+
+add_library(screen STATIC
+    EnemyName.h
+    EnemyName.cpp
+    EventText.h
+    EventText.cpp
+    LogText.h
+    LogText.cpp
+    Palette.h
+    PartText.h
+    PartText.cpp)
+target_include_directories(screen PUBLIC "${PROJECT_SOURCE_DIR}/src")
+
+# The screens use the rules' shared headers, whose functions are in the
+# rules library, and they handle SDL's events. They draw through Canvas.h,
+# which is only a header, so they link nothing of the drawing layer: the
+# game hands them the real canvas, and the tests the recording one
+target_link_libraries(screen PUBLIC rules SDL3::SDL3)
+
+add_subdirectory(debug)
+add_subdirectory(run)
+add_subdirectory(table)

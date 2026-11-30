@@ -1,0 +1,9 @@
+version 1
+seed 1856545714
+play 1 0
+play 0 0
+play 1
+play 0
+end
+play 1 1
+play 0 1

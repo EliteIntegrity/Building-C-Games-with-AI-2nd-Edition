@@ -1,0 +1,12 @@
+# Every text file is stored and checked out with Unix line endings, the way
+# the AI tools that write most of this code write them. Visual Studio, CMake
+# and Emscripten all read them
+* text=auto eol=lf
+
+# SDL is other people's code, so GitHub's language bar counts only the game
+third_party/** linguist-vendored
+*.wav binary
+*.ogg binary
+*.png binary
+*.webp binary
+*.jpg binary

@@ -1,0 +1,245 @@
+wickstand record
+version 0.6.0
+seed 9007199254740993
+step 0 0 100
+light
+step -100 -100 90
+choose 0
+step -63 -47 90
+choose 1
+step -26 6 90
+choose 2
+step 11 59 90
+choose 0
+step 48 -89 90
+choose 1
+step 85 -36 90
+choose 2
+step -79 17 90
+choose 0
+step -42 70 90
+choose 1
+step -5 -78 90
+choose 2
+step 32 -25 90
+choose 0
+step 69 28 90
+choose 1
+step -95 81 90
+choose 2
+step -58 -67 90
+choose 0
+step -21 -14 90
+choose 1
+step 16 39 90
+choose 2
+step 53 92 90
+choose 0
+step 90 -56 90
+choose 1
+step -74 -3 90
+choose 2
+step -37 50 90
+choose 0
+step 0 -98 90
+choose 1
+step 37 -45 90
+choose 2
+step 74 8 90
+choose 0
+step -90 61 90
+choose 1
+step -53 -87 90
+choose 2
+step -16 -34 90
+choose 0
+step 21 19 90
+choose 1
+step 58 72 90
+choose 2
+step 95 -76 90
+choose 0
+step -69 -23 90
+choose 1
+step -32 30 90
+choose 2
+step 5 83 90
+choose 0
+step 42 -65 90
+choose 1
+step 79 -12 90
+choose 2
+step -85 41 90
+choose 0
+step -48 94 90
+choose 1
+step -11 -54 90
+choose 2
+step 26 -1 90
+choose 0
+step 63 52 90
+choose 1
+step 100 -96 90
+choose 2
+step -64 -43 90
+choose 0
+step -27 10 90
+choose 1
+step 10 63 90
+choose 2
+step 47 -85 90
+choose 0
+step 84 -32 90
+choose 1
+step -80 21 90
+choose 2
+step -43 74 90
+choose 0
+step -6 -74 90
+choose 1
+step 31 -21 90
+choose 2
+step 68 32 90
+choose 0
+step -96 85 90
+choose 1
+step -59 -63 90
+choose 2
+step -22 -10 90
+choose 0
+step 15 43 90
+choose 1
+step 52 96 90
+choose 2
+step 89 -52 90
+choose 0
+step -75 1 90
+choose 1
+step -38 54 90
+choose 2
+step -1 -94 90
+choose 0
+step 36 -41 90
+choose 1
+step 73 12 90
+choose 2
+step -91 65 90
+choose 0
+step -54 -83 90
+choose 1
+step -17 -30 90
+choose 2
+step 20 23 90
+choose 0
+step 57 76 90
+choose 1
+step 94 -72 90
+choose 2
+step -70 -19 90
+choose 0
+step -33 34 90
+choose 1
+step 4 87 90
+choose 2
+step 41 -61 90
+choose 0
+step 78 -8 90
+choose 1
+step -86 45 90
+choose 2
+step -49 98 90
+choose 0
+step -12 -50 90
+choose 1
+step 25 3 90
+choose 2
+step 62 56 90
+choose 0
+step 99 -92 90
+choose 1
+step -65 -39 90
+choose 2
+step -28 14 90
+choose 0
+step 9 67 90
+choose 1
+step 46 -81 90
+choose 2
+step 83 -28 90
+choose 0
+step -81 25 90
+choose 1
+step -44 78 90
+choose 2
+step -7 -70 90
+choose 0
+step 30 -17 90
+choose 1
+step 67 36 90
+choose 2
+step -97 89 90
+choose 0
+step -60 -59 90
+choose 1
+step -23 -6 90
+choose 2
+step 14 47 90
+choose 0
+step 51 100 90
+choose 1
+step 88 -48 90
+choose 2
+step -76 5 90
+choose 0
+step -39 58 90
+choose 1
+step -2 -90 90
+choose 2
+step 35 -37 90
+choose 0
+step 72 16 90
+choose 1
+step -92 69 90
+choose 2
+step -55 -79 90
+choose 0
+step -18 -26 90
+choose 1
+step 19 27 90
+choose 2
+step 56 80 90
+choose 0
+step 93 -68 90
+choose 1
+step -71 -15 90
+choose 2
+step -34 38 90
+choose 0
+step 3 91 90
+choose 1
+step 40 -57 90
+choose 2
+step 77 -4 90
+choose 0
+step -87 49 90
+choose 1
+step -50 -99 90
+choose 2
+step -13 -46 90
+choose 0
+step 24 7 90
+choose 1
+step 61 60 90
+choose 2
+step 98 -88 90
+choose 0
+step -66 -35 90
+choose 1
+step -29 18 90
+choose 2
+step 8 71 90
+choose 0
+step 45 -77 90
+choose 1
+step 82 -24 90
+choose 2

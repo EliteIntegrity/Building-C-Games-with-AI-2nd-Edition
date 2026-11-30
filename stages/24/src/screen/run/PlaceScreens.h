@@ -1,0 +1,159 @@
+// The screens of the places on the map, from Chapter 16: the cards
+// offered, the camp, the trader and the discoveries.
+#pragma once
+#include <cstdint>   // std::uint32_t, for the run whose wares were paged
+#include <vector>    // std::vector, for the buttons
+#include "ButtonScreen.h"
+#include "rules/Catalog.h"
+#include "rules/Tuning.h"
+
+namespace screen::run
+{
+
+// From Chapter 16: the screens of the places on the map, each made of
+// buttons, as ButtonScreen says, and each showing what has happened at the
+// place so far in the outcomes' colors. Each shows the cards and finds of
+// a catalog, which must outlive it
+
+// The cards offered, after a fight or by a discovery: a click on one asks
+// to take it, and Take None asks to take none, with why that can be right:
+// a deck has no limit, but a smaller one draws its best cards more often
+class RewardScreen : public ButtonScreen
+{
+public:
+    // Shows the cards of this catalog
+    explicit RewardScreen(const rules::Catalog& catalog);
+
+    // Draws the cards offered, and what came before them here
+    void draw(draw::Canvas& canvas, const rules::Run& run) const override;
+
+protected:
+    // Each card offered, from the first, and then Take None
+    std::vector<Button> buttons(const rules::Run& run) const override;
+
+    // Asks to take the card clicked, or none
+    Asked click(int place, const rules::Run& run) override;
+
+private:
+    const rules::Catalog& catalog_;
+};
+
+// A camp, where the hero chooses one: Rest, Mend a Card, which opens the
+// deck to choose the card from, or Trim the Lamp
+class CampScreen : public ButtonScreen
+{
+public:
+    // Shows the cards of this catalog, and what the run's numbers, which
+    // must outlive it too, say a rest heals and a trim raises the lamp
+    CampScreen(const rules::Catalog& catalog, const rules::RunTuning& tuning);
+
+    // Starts afresh, with the deck closed
+    void reset() override;
+
+    // Draws the camp's three choices, or the deck to mend a card of
+    void draw(draw::Canvas& canvas, const rules::Run& run) const override;
+
+protected:
+    // Rest, Mend a Card and Trim the Lamp, or the deck's cards to mend
+    std::vector<Button> buttons(const rules::Run& run) const override;
+
+    // Asks to rest or trim, or opens the deck, or asks to mend its card
+    Asked click(int place, const rules::Run& run) override;
+
+private:
+    const rules::Catalog& catalog_;
+    const rules::RunTuning& tuning_;
+    DeckPicker picker_;
+};
+
+// A trader: its cards and finds, each with its price, which a click asks
+// to buy, Leave a Card Behind, which opens the deck to choose the card
+// from, and Move On. From Chapter 22's review, a stock of more cards or
+// finds than a row holds shows a page of each at a time, with "<" and ">"
+// beside the cards to turn the pages, each ware asking to buy itself by
+// its place in the whole stock
+class TraderScreen : public ButtonScreen
+{
+public:
+    // How many cards, and how many finds, a page of the wares shows
+    static constexpr int CARDS_A_PAGE = 5;
+    static constexpr int FINDS_A_PAGE = 3;
+
+    // Shows the cards and finds of this catalog
+    explicit TraderScreen(const rules::Catalog& catalog);
+
+    // Starts afresh, with the deck closed. The wares stay on their page,
+    // as the screen shows again after each ware bought, until the next
+    // trader, which starts at its first
+    void reset() override;
+
+    // Draws the wares and their prices, or the deck to leave a card of
+    void draw(draw::Canvas& canvas, const rules::Run& run) const override;
+
+    // Where the card and the find at this place among those on the page go,
+    // of this many there
+    static draw::Box cardArea(int place, int count);
+    static draw::Box findArea(int place, int count);
+
+protected:
+    // Each card, each find, Leave a Card Behind and Move On, or the deck's
+    // cards to leave behind
+    std::vector<Button> buttons(const rules::Run& run) const override;
+
+    // Asks to buy a ware, or to move on, or opens the deck, or asks to
+    // leave its card behind, or turns the wares' page
+    Asked click(int place, const rules::Run& run) override;
+
+private:
+    // The wares on a page: the first card's place in the stock and how
+    // many cards show, and the same for the finds
+    struct Page
+    {
+        int firstCard = 0;
+        int cards = 0;
+        int firstFind = 0;
+        int finds = 0;
+        int number = 0;   // which page it is, from 0
+        int count = 1;    // how many pages there are
+    };
+
+    // The page of the wares that shows now: the one turned to at this
+    // trader, or else the first
+    Page pageOf(const rules::Run& run) const;
+
+    const rules::Catalog& catalog_;
+    DeckPicker picker_;
+    int page_ = 0;   // the page turned to, at the trader below
+    std::uint32_t pagedSeed_ = 0;   // the run, level and column of the
+    int pagedLevel_ = -1;           // trader whose page was turned
+    int pagedColumn_ = -1;
+};
+
+// A discovery: its name, its scene, and its options, each a button. An
+// option taken with a card opens the deck to choose the card from
+class DiscoveryScreen : public ButtonScreen
+{
+public:
+    // Shows the discoveries, cards and finds of this catalog
+    explicit DiscoveryScreen(const rules::Catalog& catalog);
+
+    // Starts afresh, with the deck closed
+    void reset() override;
+
+    // Draws the discovery and its options, or the deck to take one with
+    void draw(draw::Canvas& canvas, const rules::Run& run) const override;
+
+protected:
+    // Each option, from the first, or the deck's cards to take one with
+    std::vector<Button> buttons(const rules::Run& run) const override;
+
+    // Asks to take the option, or opens the deck for one taken with a card,
+    // or asks to take it with the card clicked
+    Asked click(int place, const rules::Run& run) override;
+
+private:
+    const rules::Catalog& catalog_;
+    DeckPicker picker_;
+};
+
+}

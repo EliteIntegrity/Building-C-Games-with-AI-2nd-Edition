@@ -1,0 +1,1995 @@
+[
+  {
+    "id": "pick_swing",
+    "name": "Pick Swing",
+    "kind": "attack",
+    "rarity": "starter",
+    "cost": 1,
+    "text": "Deal 5 damage",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "chosen"}
+    ],
+    "mended": "pick_swing_mended"
+  },
+  {
+    "id": "brace",
+    "name": "Brace",
+    "kind": "skill",
+    "rarity": "starter",
+    "cost": 1,
+    "text": "Gain 4 Guard",
+    "effects": [
+      {"do": "guard", "amount": 4, "target": "self"}
+    ],
+    "mended": "brace_mended"
+  },
+  {
+    "id": "trim_the_wick",
+    "name": "Trim the Wick",
+    "kind": "skill",
+    "rarity": "starter",
+    "cost": 0,
+    "text": "Gain 1 Light, then draw a card",
+    "effects": [
+      {"do": "change_light", "amount": 1},
+      {"do": "draw", "amount": 1}
+    ],
+    "mended": "trim_the_wick_mended"
+  },
+  {
+    "id": "pick_swing_mended",
+    "name": "Pick Swing+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 8 damage",
+    "effects": [
+      {"do": "damage", "amount": 8, "target": "chosen"}
+    ]
+  },
+  {
+    "id": "brace_mended",
+    "name": "Brace+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 7 Guard",
+    "effects": [
+      {"do": "guard", "amount": 7, "target": "self"}
+    ]
+  },
+  {
+    "id": "trim_the_wick_mended",
+    "name": "Trim the Wick+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Gain 1 Light, then draw 2 cards",
+    "effects": [
+      {"do": "change_light", "amount": 1},
+      {"do": "draw", "amount": 2}
+    ]
+  },
+  {
+    "id": "heavy_hammer",
+    "name": "Heavy Hammer",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "text": "Deal 14 damage",
+    "effects": [
+      {"do": "damage", "amount": 14, "target": "chosen"}
+    ],
+    "mended": "heavy_hammer_mended"
+  },
+  {
+    "id": "heavy_hammer_mended",
+    "name": "Heavy Hammer+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Deal 18 damage",
+    "effects": [
+      {"do": "damage", "amount": 18, "target": "chosen"}
+    ]
+  },
+  {
+    "id": "thrown_rock",
+    "name": "Thrown Rock",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Deal 3 damage to a random enemy",
+    "effects": [
+      {"do": "damage", "amount": 3, "target": "random_enemy"}
+    ],
+    "mended": "thrown_rock_mended"
+  },
+  {
+    "id": "thrown_rock_mended",
+    "name": "Thrown Rock+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Deal 5 damage to a random enemy",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "random_enemy"}
+    ]
+  },
+  {
+    "id": "chisel_strike",
+    "name": "Chisel Strike",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Deal 3 damage and apply 3 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 3, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 3,
+       "target": "chosen"}
+    ],
+    "mended": "chisel_strike_mended"
+  },
+  {
+    "id": "chisel_strike_mended",
+    "name": "Chisel Strike+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 4 damage and apply 5 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 4, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 5,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "blind_swing",
+    "name": "Blind Swing",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Deal 5 damage, or 12 in the Dark",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "chosen",
+       "condition": "not_dark"},
+      {"do": "damage", "amount": 12, "target": "chosen",
+       "condition": "in_dark"}
+    ],
+    "mended": "blind_swing_mended"
+  },
+  {
+    "id": "blind_swing_mended",
+    "name": "Blind Swing+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 7 damage, or 16 in the Dark",
+    "effects": [
+      {"do": "damage", "amount": 7, "target": "chosen",
+       "condition": "not_dark"},
+      {"do": "damage", "amount": 16, "target": "chosen",
+       "condition": "in_dark"}
+    ]
+  },
+  {
+    "id": "rockfall",
+    "name": "Rockfall",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "text": "Deal 9 damage to every enemy, and lose 2 Light",
+    "effects": [
+      {"do": "damage", "amount": 9, "target": "all_enemies"},
+      {"do": "change_light", "amount": -2}
+    ],
+    "mended": "rockfall_mended"
+  },
+  {
+    "id": "rockfall_mended",
+    "name": "Rockfall+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 3,
+    "text": "Deal 12 damage to every enemy, and lose 2 Light",
+    "effects": [
+      {"do": "damage", "amount": 12, "target": "all_enemies"},
+      {"do": "change_light", "amount": -2}
+    ]
+  },
+  {
+    "id": "rope_line",
+    "name": "Rope Line",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 3 Guard, then draw a card",
+    "effects": [
+      {"do": "guard", "amount": 3, "target": "self"},
+      {"do": "draw", "amount": 1}
+    ],
+    "mended": "rope_line_mended"
+  },
+  {
+    "id": "rope_line_mended",
+    "name": "Rope Line+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 5 Guard, then draw a card",
+    "effects": [
+      {"do": "guard", "amount": 5, "target": "self"},
+      {"do": "draw", "amount": 1}
+    ]
+  },
+  {
+    "id": "lamp_oil",
+    "name": "Lamp Oil",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 3 Light. Used up",
+    "effects": [
+      {"do": "change_light", "amount": 3}
+    ],
+    "usedUp": true,
+    "mended": "lamp_oil_mended"
+  },
+  {
+    "id": "lamp_oil_mended",
+    "name": "Lamp Oil+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 5 Light. Used up",
+    "effects": [
+      {"do": "change_light", "amount": 5}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "flare",
+    "name": "Flare",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Set the Light to 10. Expose every enemy. Used up",
+    "effects": [
+      {"do": "set_light", "amount": 10},
+      {"do": "apply_status", "status": "exposed", "amount": 1,
+       "target": "all_enemies"}
+    ],
+    "usedUp": true,
+    "mended": "flare_mended"
+  },
+  {
+    "id": "flare_mended",
+    "name": "Flare+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Set the Light to 10. Expose every enemy. Used up",
+    "effects": [
+      {"do": "set_light", "amount": 10},
+      {"do": "apply_status", "status": "exposed", "amount": 1,
+       "target": "all_enemies"}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "douse",
+    "name": "Douse",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 0,
+    "text": "Set the Light to 0, and gain 2 Stamina",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "gain_stamina", "amount": 2}
+    ],
+    "mended": "douse_mended"
+  },
+  {
+    "id": "douse_mended",
+    "name": "Douse+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Set the Light to 0, and gain 3 Stamina",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "gain_stamina", "amount": 3}
+    ]
+  },
+  {
+    "id": "chalk_the_wall",
+    "name": "Chalk the Wall",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Gain 2 Guard. Kept",
+    "effects": [
+      {"do": "guard", "amount": 2, "target": "self"}
+    ],
+    "kept": true,
+    "mended": "chalk_the_wall_mended"
+  },
+  {
+    "id": "chalk_the_wall_mended",
+    "name": "Chalk the Wall+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Gain 4 Guard. Kept",
+    "effects": [
+      {"do": "guard", "amount": 4, "target": "self"}
+    ],
+    "kept": true
+  },
+  {
+    "id": "belay_rig",
+    "name": "Belay Rig",
+    "kind": "gear",
+    "rarity": "uncommon",
+    "cost": 2,
+    "text": "At the start of each of your turns, gain 3 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "guard", "amount": 3, "target": "self"}
+        ]
+      }
+    ],
+    "mended": "belay_rig_mended"
+  },
+  {
+    "id": "belay_rig_mended",
+    "name": "Belay Rig+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "At the start of each of your turns, gain 5 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "guard", "amount": 5, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "night_eyes",
+    "name": "Night Eyes",
+    "kind": "gear",
+    "rarity": "rare",
+    "cost": 2,
+    "text": "In the Dark, take no extra damage, and hit for 2 more",
+    "effects": [],
+    "perks": [
+      {"kind": "ignore_dark_damage"},
+      {"kind": "dark_hits_harder", "amount": 2}
+    ],
+    "mended": "night_eyes_mended"
+  },
+  {
+    "id": "night_eyes_mended",
+    "name": "Night Eyes+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "In the Dark, take no extra damage, and hit for 2 more",
+    "effects": [],
+    "perks": [
+      {"kind": "ignore_dark_damage"},
+      {"kind": "dark_hits_harder", "amount": 2}
+    ]
+  },
+  {
+    "id": "single_jack",
+    "name": "Single Jack",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Deal 4 damage twice",
+    "effects": [
+      {"do": "damage", "amount": 4, "times": 2, "target": "chosen"}
+    ],
+    "mended": "single_jack_mended"
+  },
+  {
+    "id": "single_jack_mended",
+    "name": "Single Jack+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 5 damage twice",
+    "effects": [
+      {"do": "damage", "amount": 5, "times": 2, "target": "chosen"}
+    ]
+  },
+  {
+    "id": "double_jack",
+    "name": "Double Jack",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "text": "Deal 6 damage twice",
+    "effects": [
+      {"do": "damage", "amount": 6, "times": 2, "target": "chosen"}
+    ],
+    "mended": "double_jack_mended"
+  },
+  {
+    "id": "double_jack_mended",
+    "name": "Double Jack+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Deal 8 damage twice",
+    "effects": [
+      {"do": "damage", "amount": 8, "times": 2, "target": "chosen"}
+    ]
+  },
+  {
+    "id": "sledgehammer",
+    "name": "Sledgehammer",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 3,
+    "text": "Deal 20 damage",
+    "effects": [
+      {"do": "damage", "amount": 20, "target": "chosen"}
+    ],
+    "mended": "sledgehammer_mended"
+  },
+  {
+    "id": "sledgehammer_mended",
+    "name": "Sledgehammer+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 3,
+    "text": "Deal 26 damage",
+    "effects": [
+      {"do": "damage", "amount": 26, "target": "chosen"}
+    ]
+  },
+  {
+    "id": "crowbar",
+    "name": "Crowbar",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Deal 4 damage, then it's Exposed for 2 turns",
+    "effects": [
+      {"do": "damage", "amount": 4, "target": "chosen"},
+      {"do": "apply_status", "status": "exposed", "amount": 2,
+       "target": "chosen"}
+    ],
+    "mended": "crowbar_mended"
+  },
+  {
+    "id": "crowbar_mended",
+    "name": "Crowbar+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 6 damage, then it's Exposed for 2 turns",
+    "effects": [
+      {"do": "damage", "amount": 6, "target": "chosen"},
+      {"do": "apply_status", "status": "exposed", "amount": 2,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "follow_through",
+    "name": "Follow Through",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Deal 6 damage, then draw a card",
+    "effects": [
+      {"do": "damage", "amount": 6, "target": "chosen"},
+      {"do": "draw", "amount": 1}
+    ],
+    "mended": "follow_through_mended"
+  },
+  {
+    "id": "follow_through_mended",
+    "name": "Follow Through+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 9 damage, then draw a card",
+    "effects": [
+      {"do": "damage", "amount": 9, "target": "chosen"},
+      {"do": "draw", "amount": 1}
+    ]
+  },
+  {
+    "id": "scree",
+    "name": "Scree",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Deal 2 damage to a random enemy 4 times",
+    "effects": [
+      {"do": "damage", "amount": 2, "times": 4, "target": "random_enemy"}
+    ],
+    "mended": "scree_mended"
+  },
+  {
+    "id": "scree_mended",
+    "name": "Scree+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 3 damage to a random enemy 4 times",
+    "effects": [
+      {"do": "damage", "amount": 3, "times": 4, "target": "random_enemy"}
+    ]
+  },
+  {
+    "id": "spit_and_grip",
+    "name": "Spit and Grip",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Gain 2 Might. Used up",
+    "effects": [
+      {"do": "apply_status", "status": "might", "amount": 2,
+       "target": "self"}
+    ],
+    "usedUp": true,
+    "mended": "spit_and_grip_mended"
+  },
+  {
+    "id": "spit_and_grip_mended",
+    "name": "Spit and Grip+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 3 Might. Used up",
+    "effects": [
+      {"do": "apply_status", "status": "might", "amount": 3,
+       "target": "self"}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "blasting_charge",
+    "name": "Blasting Charge",
+    "kind": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "text": "Deal 14 damage to every enemy. Lose 3 Light. Used up",
+    "effects": [
+      {"do": "damage", "amount": 14, "target": "all_enemies"},
+      {"do": "change_light", "amount": -3}
+    ],
+    "usedUp": true,
+    "mended": "blasting_charge_mended"
+  },
+  {
+    "id": "blasting_charge_mended",
+    "name": "Blasting Charge+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Deal 18 damage to every enemy. Lose 3 Light. Used up",
+    "effects": [
+      {"do": "damage", "amount": 18, "target": "all_enemies"},
+      {"do": "change_light", "amount": -3}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "shore_up",
+    "name": "Shore Up",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 2,
+    "text": "Gain 11 Guard",
+    "effects": [
+      {"do": "guard", "amount": 11, "target": "self"}
+    ],
+    "mended": "shore_up_mended"
+  },
+  {
+    "id": "shore_up_mended",
+    "name": "Shore Up+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Gain 15 Guard",
+    "effects": [
+      {"do": "guard", "amount": 15, "target": "self"}
+    ]
+  },
+  {
+    "id": "sure_footing",
+    "name": "Sure Footing",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 3 Guard and 1 Footing",
+    "effects": [
+      {"do": "guard", "amount": 3, "target": "self"},
+      {"do": "apply_status", "status": "footing", "amount": 1,
+       "target": "self"}
+    ],
+    "mended": "sure_footing_mended"
+  },
+  {
+    "id": "sure_footing_mended",
+    "name": "Sure Footing+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 5 Guard and 1 Footing",
+    "effects": [
+      {"do": "guard", "amount": 5, "target": "self"},
+      {"do": "apply_status", "status": "footing", "amount": 1,
+       "target": "self"}
+    ]
+  },
+  {
+    "id": "abseil",
+    "name": "Abseil",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 2 Guard, then draw 2 cards",
+    "effects": [
+      {"do": "guard", "amount": 2, "target": "self"},
+      {"do": "draw", "amount": 2}
+    ],
+    "mended": "abseil_mended"
+  },
+  {
+    "id": "abseil_mended",
+    "name": "Abseil+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 4 Guard, then draw 2 cards",
+    "effects": [
+      {"do": "guard", "amount": 4, "target": "self"},
+      {"do": "draw", "amount": 2}
+    ]
+  },
+  {
+    "id": "boulder_wall",
+    "name": "Boulder Wall",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 2,
+    "text": "Gain 15 Guard. Used up",
+    "effects": [
+      {"do": "guard", "amount": 15, "target": "self"}
+    ],
+    "usedUp": true,
+    "mended": "boulder_wall_mended"
+  },
+  {
+    "id": "boulder_wall_mended",
+    "name": "Boulder Wall+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Gain 20 Guard. Used up",
+    "effects": [
+      {"do": "guard", "amount": 20, "target": "self"}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "catch_your_breath",
+    "name": "Catch Your Breath",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Gain 3 Guard and heal 3 health. Used up",
+    "effects": [
+      {"do": "guard", "amount": 3, "target": "self"},
+      {"do": "heal", "amount": 3, "target": "self"}
+    ],
+    "usedUp": true,
+    "mended": "catch_your_breath_mended"
+  },
+  {
+    "id": "catch_your_breath_mended",
+    "name": "Catch Your Breath+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 5 Guard and heal 5 health. Used up",
+    "effects": [
+      {"do": "guard", "amount": 5, "target": "self"},
+      {"do": "heal", "amount": 5, "target": "self"}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "double_knot",
+    "name": "Double Knot",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 3 Guard twice",
+    "effects": [
+      {"do": "guard", "amount": 3, "times": 2, "target": "self"}
+    ],
+    "mended": "double_knot_mended"
+  },
+  {
+    "id": "double_knot_mended",
+    "name": "Double Knot+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 4 Guard twice",
+    "effects": [
+      {"do": "guard", "amount": 4, "times": 2, "target": "self"}
+    ]
+  },
+  {
+    "id": "clove_hitch",
+    "name": "Clove Hitch",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 5 Guard. Kept",
+    "effects": [
+      {"do": "guard", "amount": 5, "target": "self"}
+    ],
+    "kept": true,
+    "mended": "clove_hitch_mended"
+  },
+  {
+    "id": "clove_hitch_mended",
+    "name": "Clove Hitch+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 7 Guard. Kept",
+    "effects": [
+      {"do": "guard", "amount": 7, "target": "self"}
+    ],
+    "kept": true
+  },
+  {
+    "id": "hold_fast",
+    "name": "Hold Fast",
+    "kind": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "text": "Gain 2 Footing, then 6 Guard",
+    "effects": [
+      {"do": "apply_status", "status": "footing", "amount": 2,
+       "target": "self"},
+      {"do": "guard", "amount": 6, "target": "self"}
+    ],
+    "mended": "hold_fast_mended"
+  },
+  {
+    "id": "hold_fast_mended",
+    "name": "Hold Fast+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Gain 2 Footing, then 9 Guard",
+    "effects": [
+      {"do": "apply_status", "status": "footing", "amount": 2,
+       "target": "self"},
+      {"do": "guard", "amount": 9, "target": "self"}
+    ]
+  },
+  {
+    "id": "take_cover",
+    "name": "Take Cover",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Gain 4 Guard. Every enemy is Shaken for 1 turn",
+    "effects": [
+      {"do": "guard", "amount": 4, "target": "self"},
+      {"do": "apply_status", "status": "shaken", "amount": 1,
+       "target": "all_enemies"}
+    ],
+    "mended": "take_cover_mended"
+  },
+  {
+    "id": "take_cover_mended",
+    "name": "Take Cover+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 7 Guard. Every enemy is Shaken for 1 turn",
+    "effects": [
+      {"do": "guard", "amount": 7, "target": "self"},
+      {"do": "apply_status", "status": "shaken", "amount": 1,
+       "target": "all_enemies"}
+    ]
+  },
+  {
+    "id": "aimed_blow",
+    "name": "Aimed Blow",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "With at least 4 Light, deal 10 damage",
+    "effects": [
+      {"do": "damage", "amount": 10, "target": "chosen",
+       "condition": "light_at_least", "conditionAmount": 4}
+    ],
+    "mended": "aimed_blow_mended"
+  },
+  {
+    "id": "aimed_blow_mended",
+    "name": "Aimed Blow+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "With at least 4 Light, deal 14 damage",
+    "effects": [
+      {"do": "damage", "amount": 14, "target": "chosen",
+       "condition": "light_at_least", "conditionAmount": 4}
+    ]
+  },
+  {
+    "id": "by_lamplight",
+    "name": "By Lamplight",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "text": "Deal 7 damage, then again with at least 6 Light",
+    "effects": [
+      {"do": "damage", "amount": 7, "target": "chosen"},
+      {"do": "damage", "amount": 7, "target": "chosen",
+       "condition": "light_at_least", "conditionAmount": 6}
+    ],
+    "mended": "by_lamplight_mended"
+  },
+  {
+    "id": "by_lamplight_mended",
+    "name": "By Lamplight+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Deal 9 damage, then again with at least 6 Light",
+    "effects": [
+      {"do": "damage", "amount": 9, "target": "chosen"},
+      {"do": "damage", "amount": 9, "target": "chosen",
+       "condition": "light_at_least", "conditionAmount": 6}
+    ]
+  },
+  {
+    "id": "lantern_swing",
+    "name": "Lantern Swing",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Deal 5 damage and gain 1 Light",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "chosen"},
+      {"do": "change_light", "amount": 1}
+    ],
+    "mended": "lantern_swing_mended"
+  },
+  {
+    "id": "lantern_swing_mended",
+    "name": "Lantern Swing+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 6 damage and gain 2 Light",
+    "effects": [
+      {"do": "damage", "amount": 6, "target": "chosen"},
+      {"do": "change_light", "amount": 2}
+    ]
+  },
+  {
+    "id": "polish_the_glass",
+    "name": "Polish the Glass",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 2 Light and 4 Guard",
+    "effects": [
+      {"do": "change_light", "amount": 2},
+      {"do": "guard", "amount": 4, "target": "self"}
+    ],
+    "mended": "polish_the_glass_mended"
+  },
+  {
+    "id": "polish_the_glass_mended",
+    "name": "Polish the Glass+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 2 Light and 7 Guard",
+    "effects": [
+      {"do": "change_light", "amount": 2},
+      {"do": "guard", "amount": 7, "target": "self"}
+    ]
+  },
+  {
+    "id": "turn_up_the_wick",
+    "name": "Turn Up the Wick",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Gain 2 Light. Kept",
+    "effects": [
+      {"do": "change_light", "amount": 2}
+    ],
+    "kept": true,
+    "mended": "turn_up_the_wick_mended"
+  },
+  {
+    "id": "turn_up_the_wick_mended",
+    "name": "Turn Up the Wick+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Gain 3 Light. Kept",
+    "effects": [
+      {"do": "change_light", "amount": 3}
+    ],
+    "kept": true
+  },
+  {
+    "id": "burn_the_oil",
+    "name": "Burn the Oil",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Lose 2 Light, then draw 2 cards",
+    "effects": [
+      {"do": "change_light", "amount": -2},
+      {"do": "draw", "amount": 2}
+    ],
+    "mended": "burn_the_oil_mended"
+  },
+  {
+    "id": "burn_the_oil_mended",
+    "name": "Burn the Oil+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Lose 2 Light, then draw 3 cards",
+    "effects": [
+      {"do": "change_light", "amount": -2},
+      {"do": "draw", "amount": 3}
+    ]
+  },
+  {
+    "id": "magnesium_flash",
+    "name": "Magnesium Flash",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Lose 3 Light. Every enemy is Shaken for 2 turns",
+    "effects": [
+      {"do": "change_light", "amount": -3},
+      {"do": "apply_status", "status": "shaken", "amount": 2,
+       "target": "all_enemies"}
+    ],
+    "mended": "magnesium_flash_mended"
+  },
+  {
+    "id": "magnesium_flash_mended",
+    "name": "Magnesium Flash+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Lose 3 Light. Every enemy is Shaken for 3 turns",
+    "effects": [
+      {"do": "change_light", "amount": -3},
+      {"do": "apply_status", "status": "shaken", "amount": 3,
+       "target": "all_enemies"}
+    ]
+  },
+  {
+    "id": "light_the_way",
+    "name": "Light the Way",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Gain 3 Light, then draw 2 cards with at least 8 Light",
+    "effects": [
+      {"do": "change_light", "amount": 3},
+      {"do": "draw", "amount": 2,
+       "condition": "light_at_least", "conditionAmount": 8}
+    ],
+    "mended": "light_the_way_mended"
+  },
+  {
+    "id": "light_the_way_mended",
+    "name": "Light the Way+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 4 Light, then draw 2 cards with at least 8 Light",
+    "effects": [
+      {"do": "change_light", "amount": 4},
+      {"do": "draw", "amount": 2,
+       "condition": "light_at_least", "conditionAmount": 8}
+    ]
+  },
+  {
+    "id": "limelight",
+    "name": "Limelight",
+    "kind": "skill",
+    "rarity": "rare",
+    "cost": 1,
+    "text": "Set the Light to 10, and draw 3 cards. Used up",
+    "effects": [
+      {"do": "set_light", "amount": 10},
+      {"do": "draw", "amount": 3}
+    ],
+    "usedUp": true,
+    "mended": "limelight_mended"
+  },
+  {
+    "id": "limelight_mended",
+    "name": "Limelight+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Set the Light to 10, and draw 4 cards. Used up",
+    "effects": [
+      {"do": "set_light", "amount": 10},
+      {"do": "draw", "amount": 4}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "knife_in_the_dark",
+    "name": "Knife in the Dark",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Deal 2 damage, or 6 in the Dark",
+    "effects": [
+      {"do": "damage", "amount": 2, "target": "chosen",
+       "condition": "not_dark"},
+      {"do": "damage", "amount": 6, "target": "chosen",
+       "condition": "in_dark"}
+    ],
+    "mended": "knife_in_the_dark_mended"
+  },
+  {
+    "id": "knife_in_the_dark_mended",
+    "name": "Knife in the Dark+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Deal 3 damage, or 9 in the Dark",
+    "effects": [
+      {"do": "damage", "amount": 3, "target": "chosen",
+       "condition": "not_dark"},
+      {"do": "damage", "amount": 9, "target": "chosen",
+       "condition": "in_dark"}
+    ]
+  },
+  {
+    "id": "strike_unseen",
+    "name": "Strike Unseen",
+    "kind": "attack",
+    "rarity": "rare",
+    "cost": 1,
+    "text": "Deal 4 damage, or 4 damage 3 times in the Dark",
+    "effects": [
+      {"do": "damage", "amount": 4, "target": "chosen",
+       "condition": "not_dark"},
+      {"do": "damage", "amount": 4, "times": 3, "target": "chosen",
+       "condition": "in_dark"}
+    ],
+    "mended": "strike_unseen_mended"
+  },
+  {
+    "id": "strike_unseen_mended",
+    "name": "Strike Unseen+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 5 damage, or 5 damage 3 times in the Dark",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "chosen",
+       "condition": "not_dark"},
+      {"do": "damage", "amount": 5, "times": 3, "target": "chosen",
+       "condition": "in_dark"}
+    ]
+  },
+  {
+    "id": "feel_the_way",
+    "name": "Feel the Way",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Draw a card, or 2 in the Dark",
+    "effects": [
+      {"do": "draw", "amount": 1, "condition": "not_dark"},
+      {"do": "draw", "amount": 2, "condition": "in_dark"}
+    ],
+    "mended": "feel_the_way_mended"
+  },
+  {
+    "id": "feel_the_way_mended",
+    "name": "Feel the Way+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Draw 2 cards, or 3 in the Dark",
+    "effects": [
+      {"do": "draw", "amount": 2, "condition": "not_dark"},
+      {"do": "draw", "amount": 3, "condition": "in_dark"}
+    ]
+  },
+  {
+    "id": "hide_in_the_dark",
+    "name": "Hide in the Dark",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 4 Guard, or 9 in the Dark",
+    "effects": [
+      {"do": "guard", "amount": 4, "target": "self",
+       "condition": "not_dark"},
+      {"do": "guard", "amount": 9, "target": "self",
+       "condition": "in_dark"}
+    ],
+    "mended": "hide_in_the_dark_mended"
+  },
+  {
+    "id": "hide_in_the_dark_mended",
+    "name": "Hide in the Dark+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 6 Guard, or 12 in the Dark",
+    "effects": [
+      {"do": "guard", "amount": 6, "target": "self",
+       "condition": "not_dark"},
+      {"do": "guard", "amount": 12, "target": "self",
+       "condition": "in_dark"}
+    ]
+  },
+  {
+    "id": "eyes_adjust",
+    "name": "Eyes Adjust",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Gain 1 Might, or 3 in the Dark. Used up",
+    "effects": [
+      {"do": "apply_status", "status": "might", "amount": 1,
+       "target": "self", "condition": "not_dark"},
+      {"do": "apply_status", "status": "might", "amount": 3,
+       "target": "self", "condition": "in_dark"}
+    ],
+    "usedUp": true,
+    "mended": "eyes_adjust_mended"
+  },
+  {
+    "id": "eyes_adjust_mended",
+    "name": "Eyes Adjust+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 2 Might, or 4 in the Dark. Used up",
+    "effects": [
+      {"do": "apply_status", "status": "might", "amount": 2,
+       "target": "self", "condition": "not_dark"},
+      {"do": "apply_status", "status": "might", "amount": 4,
+       "target": "self", "condition": "in_dark"}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "night_work",
+    "name": "Night Work",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 0,
+    "text": "In the Dark, gain 1 Stamina and draw a card",
+    "effects": [
+      {"do": "gain_stamina", "amount": 1, "condition": "in_dark"},
+      {"do": "draw", "amount": 1, "condition": "in_dark"}
+    ],
+    "mended": "night_work_mended"
+  },
+  {
+    "id": "night_work_mended",
+    "name": "Night Work+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "In the Dark, gain 1 Stamina and draw 2 cards",
+    "effects": [
+      {"do": "gain_stamina", "amount": 1, "condition": "in_dark"},
+      {"do": "draw", "amount": 2, "condition": "in_dark"}
+    ]
+  },
+  {
+    "id": "lights_out",
+    "name": "Lights Out",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 2,
+    "text": "Set the Light to 0, then deal 8 damage to every enemy",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "damage", "amount": 8, "target": "all_enemies"}
+    ],
+    "mended": "lights_out_mended"
+  },
+  {
+    "id": "lights_out_mended",
+    "name": "Lights Out+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Set the Light to 0, then deal 11 damage to every enemy",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "damage", "amount": 11, "target": "all_enemies"}
+    ]
+  },
+  {
+    "id": "snuff_the_wick",
+    "name": "Snuff the Wick",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Set the Light to 0, then draw 2 cards",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "draw", "amount": 2}
+    ],
+    "mended": "snuff_the_wick_mended"
+  },
+  {
+    "id": "snuff_the_wick_mended",
+    "name": "Snuff the Wick+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Set the Light to 0, then draw 3 cards",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "draw", "amount": 3}
+    ]
+  },
+  {
+    "id": "close_the_shutter",
+    "name": "Close the Shutter",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Lose 3 Light and gain 6 Guard",
+    "effects": [
+      {"do": "change_light", "amount": -3},
+      {"do": "guard", "amount": 6, "target": "self"}
+    ],
+    "mended": "close_the_shutter_mended"
+  },
+  {
+    "id": "close_the_shutter_mended",
+    "name": "Close the Shutter+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Lose 3 Light and gain 9 Guard",
+    "effects": [
+      {"do": "change_light", "amount": -3},
+      {"do": "guard", "amount": 9, "target": "self"}
+    ]
+  },
+  {
+    "id": "embrace_the_dark",
+    "name": "Embrace the Dark",
+    "kind": "skill",
+    "rarity": "rare",
+    "cost": 0,
+    "text": "Set the Light to 0. Gain 2 Stamina, draw 2. Used up",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "gain_stamina", "amount": 2},
+      {"do": "draw", "amount": 2}
+    ],
+    "usedUp": true,
+    "mended": "embrace_the_dark_mended"
+  },
+  {
+    "id": "embrace_the_dark_mended",
+    "name": "Embrace the Dark+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Set the Light to 0. Gain 2 Stamina, draw 3. Used up",
+    "effects": [
+      {"do": "set_light", "amount": 0},
+      {"do": "gain_stamina", "amount": 2},
+      {"do": "draw", "amount": 3}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "point_chisel",
+    "name": "Point Chisel",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 0,
+    "text": "Deal 2 damage and apply 2 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 2, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 2,
+       "target": "chosen"}
+    ],
+    "mended": "point_chisel_mended"
+  },
+  {
+    "id": "point_chisel_mended",
+    "name": "Point Chisel+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Deal 3 damage and apply 3 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 3, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 3,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "barbed_hook",
+    "name": "Barbed Hook",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Deal 4 damage and apply 4 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 4, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 4,
+       "target": "chosen"}
+    ],
+    "mended": "barbed_hook_mended"
+  },
+  {
+    "id": "barbed_hook_mended",
+    "name": "Barbed Hook+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 5 damage and apply 6 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 5, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 6,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "splinter",
+    "name": "Splinter",
+    "kind": "attack",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Deal 2 damage and apply 2 Bleed to every enemy",
+    "effects": [
+      {"do": "damage", "amount": 2, "target": "all_enemies"},
+      {"do": "apply_status", "status": "bleed", "amount": 2,
+       "target": "all_enemies"}
+    ],
+    "mended": "splinter_mended"
+  },
+  {
+    "id": "splinter_mended",
+    "name": "Splinter+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 3 damage and apply 3 Bleed to every enemy",
+    "effects": [
+      {"do": "damage", "amount": 3, "target": "all_enemies"},
+      {"do": "apply_status", "status": "bleed", "amount": 3,
+       "target": "all_enemies"}
+    ]
+  },
+  {
+    "id": "handful_of_hooks",
+    "name": "Handful of Hooks",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Apply 2 Bleed to a random enemy 3 times",
+    "effects": [
+      {"do": "apply_status", "status": "bleed", "amount": 2, "times": 3,
+       "target": "random_enemy"}
+    ],
+    "mended": "handful_of_hooks_mended"
+  },
+  {
+    "id": "handful_of_hooks_mended",
+    "name": "Handful of Hooks+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Apply 3 Bleed to a random enemy 3 times",
+    "effects": [
+      {"do": "apply_status", "status": "bleed", "amount": 3, "times": 3,
+       "target": "random_enemy"}
+    ]
+  },
+  {
+    "id": "hook_and_line",
+    "name": "Hook and Line",
+    "kind": "skill",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Gain 4 Guard and apply 2 Bleed",
+    "effects": [
+      {"do": "guard", "amount": 4, "target": "self"},
+      {"do": "apply_status", "status": "bleed", "amount": 2,
+       "target": "chosen"}
+    ],
+    "mended": "hook_and_line_mended"
+  },
+  {
+    "id": "hook_and_line_mended",
+    "name": "Hook and Line+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Gain 6 Guard and apply 3 Bleed",
+    "effects": [
+      {"do": "guard", "amount": 6, "target": "self"},
+      {"do": "apply_status", "status": "bleed", "amount": 3,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "stone_saw",
+    "name": "Stone Saw",
+    "kind": "attack",
+    "rarity": "rare",
+    "cost": 2,
+    "text": "Deal 6 damage and apply 7 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 6, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 7,
+       "target": "chosen"}
+    ],
+    "mended": "stone_saw_mended"
+  },
+  {
+    "id": "stone_saw_mended",
+    "name": "Stone Saw+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Deal 8 damage and apply 10 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 8, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 10,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "feather_and_wedge",
+    "name": "Feather and Wedge",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Apply 5 Bleed. Kept",
+    "effects": [
+      {"do": "apply_status", "status": "bleed", "amount": 5,
+       "target": "chosen"}
+    ],
+    "kept": true,
+    "mended": "feather_and_wedge_mended"
+  },
+  {
+    "id": "feather_and_wedge_mended",
+    "name": "Feather and Wedge+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Apply 7 Bleed. Kept",
+    "effects": [
+      {"do": "apply_status", "status": "bleed", "amount": 7,
+       "target": "chosen"}
+    ],
+    "kept": true
+  },
+  {
+    "id": "chip_away",
+    "name": "Chip Away",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Deal 2 damage 3 times, then apply 2 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 2, "times": 3, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 2,
+       "target": "chosen"}
+    ],
+    "mended": "chip_away_mended"
+  },
+  {
+    "id": "chip_away_mended",
+    "name": "Chip Away+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Deal 3 damage 3 times, then apply 2 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 3, "times": 3, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 2,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "unseen_hooks",
+    "name": "Unseen Hooks",
+    "kind": "skill",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Apply 3 Bleed, or 7 in the Dark",
+    "effects": [
+      {"do": "apply_status", "status": "bleed", "amount": 3,
+       "target": "chosen", "condition": "not_dark"},
+      {"do": "apply_status", "status": "bleed", "amount": 7,
+       "target": "chosen", "condition": "in_dark"}
+    ],
+    "mended": "unseen_hooks_mended"
+  },
+  {
+    "id": "unseen_hooks_mended",
+    "name": "Unseen Hooks+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Apply 5 Bleed, or 10 in the Dark",
+    "effects": [
+      {"do": "apply_status", "status": "bleed", "amount": 5,
+       "target": "chosen", "condition": "not_dark"},
+      {"do": "apply_status", "status": "bleed", "amount": 10,
+       "target": "chosen", "condition": "in_dark"}
+    ]
+  },
+  {
+    "id": "gaff_hook",
+    "name": "Gaff Hook",
+    "kind": "attack",
+    "rarity": "common",
+    "cost": 2,
+    "text": "Deal 12 damage and apply 3 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 12, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 3,
+       "target": "chosen"}
+    ],
+    "mended": "gaff_hook_mended"
+  },
+  {
+    "id": "gaff_hook_mended",
+    "name": "Gaff Hook+",
+    "kind": "attack",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Deal 15 damage and apply 4 Bleed",
+    "effects": [
+      {"do": "damage", "amount": 15, "target": "chosen"},
+      {"do": "apply_status", "status": "bleed", "amount": 4,
+       "target": "chosen"}
+    ]
+  },
+  {
+    "id": "open_the_seam",
+    "name": "Open the Seam",
+    "kind": "skill",
+    "rarity": "rare",
+    "cost": 2,
+    "text": "Apply 12 Bleed. Used up",
+    "effects": [
+      {"do": "apply_status", "status": "bleed", "amount": 12,
+       "target": "chosen"}
+    ],
+    "usedUp": true,
+    "mended": "open_the_seam_mended"
+  },
+  {
+    "id": "open_the_seam_mended",
+    "name": "Open the Seam+",
+    "kind": "skill",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "Apply 16 Bleed. Used up",
+    "effects": [
+      {"do": "apply_status", "status": "bleed", "amount": 16,
+       "target": "chosen"}
+    ],
+    "usedUp": true
+  },
+  {
+    "id": "carbide_lamp",
+    "name": "Carbide Lamp",
+    "kind": "gear",
+    "rarity": "rare",
+    "cost": 2,
+    "text": "At the start of each of your turns, gain 1 Light",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "change_light", "amount": 1}
+        ]
+      }
+    ],
+    "mended": "carbide_lamp_mended"
+  },
+  {
+    "id": "carbide_lamp_mended",
+    "name": "Carbide Lamp+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "At the start of each of your turns, gain 1 Light",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "change_light", "amount": 1}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hobnail_boots",
+    "name": "Hobnail Boots",
+    "kind": "gear",
+    "rarity": "rare",
+    "cost": 2,
+    "text": "At the start of each of your turns, gain 1 Footing",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "apply_status", "status": "footing", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ],
+    "mended": "hobnail_boots_mended"
+  },
+  {
+    "id": "hobnail_boots_mended",
+    "name": "Hobnail Boots+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "At the start of each of your turns, gain 1 Footing",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "apply_status", "status": "footing", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "whetstone",
+    "name": "Whetstone",
+    "kind": "gear",
+    "rarity": "rare",
+    "cost": 3,
+    "text": "At the start of each of your turns, gain 1 Might",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ],
+    "mended": "whetstone_mended"
+  },
+  {
+    "id": "whetstone_mended",
+    "name": "Whetstone+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 2,
+    "text": "At the start of each of your turns, gain 1 Might",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "apply_status", "status": "might", "amount": 1,
+           "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "polished_mirror",
+    "name": "Polished Mirror",
+    "kind": "gear",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Whenever the Light changes, gain 2 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "light_changed",
+        "effects": [
+          {"do": "guard", "amount": 2, "target": "self"}
+        ]
+      }
+    ],
+    "mended": "polished_mirror_mended"
+  },
+  {
+    "id": "polished_mirror_mended",
+    "name": "Polished Mirror+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Whenever the Light changes, gain 3 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "light_changed",
+        "effects": [
+          {"do": "guard", "amount": 3, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smoked_goggles",
+    "name": "Smoked Goggles",
+    "kind": "gear",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "In the Dark, your hits deal 3 more",
+    "effects": [],
+    "perks": [
+      {"kind": "dark_hits_harder", "amount": 3}
+    ],
+    "mended": "smoked_goggles_mended"
+  },
+  {
+    "id": "smoked_goggles_mended",
+    "name": "Smoked Goggles+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "In the Dark, your hits deal 4 more",
+    "effects": [],
+    "perks": [
+      {"kind": "dark_hits_harder", "amount": 4}
+    ]
+  },
+  {
+    "id": "ear_trumpet",
+    "name": "Ear Trumpet",
+    "kind": "gear",
+    "rarity": "common",
+    "cost": 1,
+    "text": "In the Dim, intentions still show in full",
+    "effects": [],
+    "perks": [
+      {"kind": "see_intentions_in_dim"}
+    ],
+    "mended": "ear_trumpet_mended"
+  },
+  {
+    "id": "ear_trumpet_mended",
+    "name": "Ear Trumpet+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "In the Dim, intentions still show in full",
+    "effects": [],
+    "perks": [
+      {"kind": "see_intentions_in_dim"}
+    ]
+  },
+  {
+    "id": "rock_sack",
+    "name": "Rock Sack",
+    "kind": "gear",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Each turn, add a Thrown Rock to your hand",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "add_card", "amount": 1, "card": "thrown_rock",
+           "pile": "hand"}
+        ]
+      }
+    ],
+    "mended": "rock_sack_mended"
+  },
+  {
+    "id": "rock_sack_mended",
+    "name": "Rock Sack+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Each turn, add a Thrown Rock to your hand",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "add_card", "amount": 1, "card": "thrown_rock",
+           "pile": "hand"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trotline",
+    "name": "Trotline",
+    "kind": "gear",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "As each turn ends, apply 2 Bleed to a random enemy",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_end",
+        "effects": [
+          {"do": "apply_status", "status": "bleed", "amount": 2,
+           "target": "random_enemy"}
+        ]
+      }
+    ],
+    "mended": "trotline_mended"
+  },
+  {
+    "id": "trotline_mended",
+    "name": "Trotline+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "As each turn ends, apply 3 Bleed to a random enemy",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_end",
+        "effects": [
+          {"do": "apply_status", "status": "bleed", "amount": 3,
+           "target": "random_enemy"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "padded_harness",
+    "name": "Padded Harness",
+    "kind": "gear",
+    "rarity": "common",
+    "cost": 1,
+    "text": "Whenever you lose health, gain 4 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "hurt",
+        "effects": [
+          {"do": "guard", "amount": 4, "target": "self"}
+        ]
+      }
+    ],
+    "mended": "padded_harness_mended"
+  },
+  {
+    "id": "padded_harness_mended",
+    "name": "Padded Harness+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Whenever you lose health, gain 6 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "hurt",
+        "effects": [
+          {"do": "guard", "amount": 6, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leather_apron",
+    "name": "Leather Apron",
+    "kind": "gear",
+    "rarity": "uncommon",
+    "cost": 1,
+    "text": "Whenever you play a card, gain 1 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "card_played",
+        "effects": [
+          {"do": "guard", "amount": 1, "target": "self"}
+        ]
+      }
+    ],
+    "mended": "leather_apron_mended"
+  },
+  {
+    "id": "leather_apron_mended",
+    "name": "Leather Apron+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 0,
+    "text": "Whenever you play a card, gain 1 Guard",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "card_played",
+        "effects": [
+          {"do": "guard", "amount": 1, "target": "self"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tin_whistle",
+    "name": "Tin Whistle",
+    "kind": "gear",
+    "rarity": "rare",
+    "cost": 2,
+    "text": "Each turn, every enemy is Shaken for 1 turn",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "apply_status", "status": "shaken", "amount": 1,
+           "target": "all_enemies"}
+        ]
+      }
+    ],
+    "mended": "tin_whistle_mended"
+  },
+  {
+    "id": "tin_whistle_mended",
+    "name": "Tin Whistle+",
+    "kind": "gear",
+    "rarity": "mended",
+    "cost": 1,
+    "text": "Each turn, every enemy is Shaken for 1 turn",
+    "effects": [],
+    "triggers": [
+      {
+        "moment": "turn_start",
+        "effects": [
+          {"do": "apply_status", "status": "shaken", "amount": 1,
+           "target": "all_enemies"}
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pale_crawler",
+    "name": "Pale Crawler",
+    "health": 24,
+    "moves": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 6, "target": "hero"}
+        ]
+      },
+      {
+        "id": "hunker",
+        "name": "Hunker",
+        "kind": "guard",
+        "effects": [
+          {"do": "guard", "amount": 8, "target": "self"}
+        ]
+      }
+    ],
+    "pattern": ["bite", "bite", "hunker"]
+  },
+  {
+    "id": "drip_bat",
+    "name": "Drip Bat",
+    "health": 10,
+    "moves": [
+      {
+        "id": "swoop",
+        "name": "Swoop",
+        "kind": "attack",
+        "effects": [
+          {"do": "damage", "amount": 3, "target": "hero"}
+        ]
+      }
+    ],
+    "pattern": ["swoop"]
+  }
+]

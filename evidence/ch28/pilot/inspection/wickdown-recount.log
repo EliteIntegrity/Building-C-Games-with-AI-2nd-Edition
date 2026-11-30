@@ -1,0 +1,38 @@
+numbers base: exit 0, identical to the job's numbers.txt: True; Counted 20000 runs in 139616 ms, 8595 a minute, into %TEMP%/longjob-inspection-28nov/wickdown\batches\base/numbers.txt 
+numbers never-lantern_swing: exit 0, identical to the job's numbers.txt: True; Counted 20000 runs in 114243 ms, 10503 a minute, into %TEMP%/longjob-inspection-28nov/wickdown\batches\never-lantern_swing/numbers.txt 
+numbers take-lantern_swing: exit 0, identical to the job's numbers.txt: True; Counted 20000 runs in 114237 ms, 10504 a minute, into %TEMP%/longjob-inspection-28nov/wickdown\batches\take-lantern_swing/numbers.txt 
+numbers never-gaff_hook: exit 0, identical to the job's numbers.txt: True; Counted 20000 runs in 114235 ms, 10504 a minute, into %TEMP%/longjob-inspection-28nov/wickdown\batches\never-gaff_hook/numbers.txt 
+numbers take-gaff_hook: exit 0, identical to the job's numbers.txt: True; Counted 20000 runs in 114236 ms, 10504 a minute, into %TEMP%/longjob-inspection-28nov/wickdown\batches\take-gaff_hook/numbers.txt 
+numbers find-seep_flask: exit 0, identical to the job's numbers.txt: True; Counted 20000 runs in 144965 ms, 8277 a minute, into %TEMP%/longjob-inspection-28nov/wickdown\batches\find-seep_flask/numbers.txt 
+compare never-lantern_swing take-lantern_swing: exit 0, identical to judgments/card-lantern_swing.txt: True
+    seeds 20000
+    won 4354 4210
+    only first 522
+    only second 378
+    verdict worse
+compare never-gaff_hook take-gaff_hook: exit 0, identical to judgments/card-gaff_hook.txt: True
+    seeds 20000
+    won 4298 4213
+    only first 531
+    only second 446
+    verdict worse
+compare base find-seep_flask: exit 0, identical to judgments/find-seep_flask.txt: True
+    seeds 20000
+    won 4302 8887
+    only first 504
+    only second 5089
+    verdict better
+run base seed 1: line 1 lost 9 e0cc8faa925c338a; replayed exit 0 to 'e0cc8faa925c338a': match
+run base seed 2: line 2 lost 13 e4e851970ff4b24a; replayed exit 0 to 'e4e851970ff4b24a': match
+run base seed 3: line 3 lost 13 071531c96ecc91bb; replayed exit 0 to '071531c96ecc91bb': match
+run base seed 777: line 777 won 13 b2ae7cb4cae9a45d; replayed exit 0 to 'b2ae7cb4cae9a45d': match
+run base seed 12345: line 12345 won 13 388faa888faf8c87; replayed exit 0 to '388faa888faf8c87': match
+run base seed 20000: line 20000 won 13 16891282066bfa3d; replayed exit 0 to '16891282066bfa3d': match
+run take-lantern_swing seed 5: line 5 won 13 1927ce9220ffda6a; replayed exit 0 to '1927ce9220ffda6a': match
+run take-lantern_swing seed 4096: line 4096 lost 13 3c870a7df4ee5284; replayed exit 0 to '3c870a7df4ee5284': match
+run take-lantern_swing seed 19999: line 19999 lost 13 5157d54758f41d86; replayed exit 0 to '5157d54758f41d86': match
+run take-gaff_hook seed 10: line 10 lost 13 e2e5d06472cc28ac; replayed exit 0 to 'e2e5d06472cc28ac': match
+run take-gaff_hook seed 15000: line 15000 lost 13 20e5ac534a6f99ac; replayed exit 0 to '20e5ac534a6f99ac': match
+run never-gaff_hook seed 8888: line 8888 lost 13 d67ab9ed34b07722; replayed exit 0 to 'd67ab9ed34b07722': match
+run find-seep_flask seed 42: line 42 lost 9 e231eac566a22ea2; replayed exit 0 to 'e231eac566a22ea2': match
+run find-seep_flask seed 10001: line 10001 won 13 132d375bcb033513; replayed exit 0 to '132d375bcb033513': match

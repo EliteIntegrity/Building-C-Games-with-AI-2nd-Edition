@@ -1,0 +1,36 @@
+base-random seed 1: seed 1: fell at 3:47, level 7, hurt most by pale crawlers, 100% of 82, took quick_hands 1, wide_swing 1, stout_heart 3, backswing 1
+    replay exit 0 fingerprint 190bd7d78aee7028; --seconds exit 0 last 'end step 27491 clock 3:47.89 190bd7d78aee7028'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay 190bd7d78aee7028 same True
+base-random seed 7: seed 7: won at 10:00, level 10, hurt most by pale crawlers, 88% of 336, took heavy_pick 1, bright_lamp 1, long_haft 2, light_boots 1, backswing 1, second_wind 2, field_dressing 1
+    replay exit 0 fingerprint 7678ffe6eb16e9ba; --seconds exit 0 last 'end step 72144 clock 10:00.00 7678ffe6eb16e9ba'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay 7678ffe6eb16e9ba same True
+base-random seed 500: seed 500: fell at 3:19, level 6, hurt most by pale crawlers, 100% of 53, took bright_lamp 2, long_haft 3
+    replay exit 0 fingerprint b9ead1ae6d62e1ad; --seconds exit 0 last 'end step 24117 clock 3:19.77 b9ead1ae6d62e1ad'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay b9ead1ae6d62e1ad same True
+base-random seed 1000: seed 1000: fell at 5:56, level 13, hurt most by pale crawlers, 100% of 61, took quick_hands 1, heavy_pick 4, bright_lamp 2, long_haft 1, stout_heart 1, lodestone 1, hot_wick 2
+    replay exit 0 fingerprint 34764ce43d742a38; --seconds exit 0 last 'end step 42935 clock 5:56.59 34764ce43d742a38'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay 34764ce43d742a38 same True
+base-rules seed 2: seed 2: won at 10:00, level 10, hurt most by pale crawlers, 100% of 104, took bright_lamp 1, wide_swing 1, light_boots 1, stout_heart 1, lodestone 1, hot_wick 1, field_dressing 3
+    replay exit 0 fingerprint 66a129e15a355095; --seconds exit 0 last 'end step 72144 clock 10:00.00 66a129e15a355095'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay 66a129e15a355095 same True
+base-rules seed 777: seed 777: fell at 6:49, level 14, hurt most by pale crawlers, 93% of 208, took heavy_pick 1, bright_lamp 1, wide_swing 1, long_haft 1, light_boots 2, lodestone 1, hot_wick 1, backswing 1, second_wind 1, field_dressing 3
+    replay exit 0 fingerprint a98694e4fb5f7450; --seconds exit 0 last 'end step 49260 clock 6:49.30 a98694e4fb5f7450'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay a98694e4fb5f7450 same True
+take-long_haft seed 3: seed 3: fell at 3:02, level 5, hurt most by pale crawlers, 100% of 53, took bright_lamp 1, lodestone 3
+    replay exit 0 fingerprint 4bc8b05188956caf; --seconds exit 0 last 'end step 22102 clock 3:02.98 4bc8b05188956caf'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay 4bc8b05188956caf same True
+take-long_haft seed 640: seed 640: fell at 7:56, level 9, hurt most by pale crawlers, 100% of 82, took quick_hands 1, heavy_pick 1, long_haft 3, stout_heart 1, backswing 1, field_dressing 1
+    replay exit 0 fingerprint 66f525d1808c7962; --seconds exit 0 last 'end step 57382 clock 7:56.98 66f525d1808c7962'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay 66f525d1808c7962 same True
+never-long_haft seed 3: seed 3: fell at 3:02, level 5, hurt most by pale crawlers, 100% of 53, took bright_lamp 1, lodestone 3
+    replay exit 0 fingerprint 4bc8b05188956caf; --seconds exit 0 last 'end step 22102 clock 3:02.98 4bc8b05188956caf'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay 4bc8b05188956caf same True
+never-long_haft seed 640: seed 640: won at 10:00, level 15, hurt most by pale crawlers, 79% of 180, took quick_hands 2, heavy_pick 2, bright_lamp 1, wide_swing 1, light_boots 1, stout_heart 2, lodestone 2, hot_wick 2, second_wind 1
+    replay exit 0 fingerprint f2fd46cd90379cd9; --seconds exit 0 last 'end step 72144 clock 10:00.00 f2fd46cd90379cd9'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay f2fd46cd90379cd9 same True
+take-bright_lamp seed 250: seed 250: won at 10:00, level 6, hurt most by pale crawlers, 100% of 44, took quick_hands 1, bright_lamp 2, long_haft 1, light_boots 1
+    replay exit 0 fingerprint 2fbfe9c1eb21a530; --seconds exit 0 last 'end step 72144 clock 10:00.00 2fbfe9c1eb21a530'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay 2fbfe9c1eb21a530 same True
+never-second_wind seed 901: seed 901: fell at 5:47, level 12, hurt most by pale crawlers, 100% of 73, took quick_hands 1, heavy_pick 1, bright_lamp 1, long_haft 2, light_boots 1, lodestone 1, hot_wick 3, field_dressing 1
+    replay exit 0 fingerprint def5a0335482aa90; --seconds exit 0 last 'end step 41810 clock 5:47.21 def5a0335482aa90'; clock matches the line: True; same fingerprint both ways: True
+    played again (exit 0): record identical True, summary line identical True, its replay def5a0335482aa90 same True

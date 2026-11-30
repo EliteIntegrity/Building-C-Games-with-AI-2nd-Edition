@@ -1,0 +1,23 @@
+ M AGENTS.md
+ M docs/ARCHITECTURE.md
+ M src/app/main.cpp
+ M src/flow/flow.cpp
+ M src/flow/flow.h
+ M src/flow/layout.cpp
+ M src/flow/layout.h
+ M src/look/look.cpp
+ M src/look/look.h
+ M src/look/words.h
+ M src/rules/record.cpp
+ M src/rules/run.cpp
+ M tests/app_tests.cpp
+ M tests/flow_tests.cpp
+?? src/rules/caver.cpp
+?? src/rules/crawlers.cpp
+?? src/rules/lamp.cpp
+?? src/rules/loot.cpp
+?? src/rules/measures.h
+?? src/rules/pick.cpp
+?? src/rules/spawning.cpp
+?? src/rules/step.cpp
+?? src/rules/upgrades.cpp

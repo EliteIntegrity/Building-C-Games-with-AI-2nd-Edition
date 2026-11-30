@@ -1,0 +1,26 @@
+foe worm
+deck starting
+finds
+version 2
+seed 646829542
+play 0
+play 0
+play 2
+end
+play 0 0
+play 3 0
+play 2
+end
+play 0
+play 0
+play 0
+end
+play 0 0
+play 2 0
+play 1 0
+end
+play 0
+play 0
+play 2
+end
+play 0 0

@@ -1,0 +1,89 @@
+// How the window opens, letterboxes the game's 1280 by 720 units and turns
+// the pointer's place into them, as Window.h says.
+#include "Window.h"
+
+namespace platform
+{
+
+namespace
+{
+
+// The color of the bars at the edges, and of the game's own background
+constexpr SDL_Color BARS = {0, 0, 0, SDL_ALPHA_OPAQUE};
+constexpr SDL_Color BACKGROUND = {18, 20, 28, SDL_ALPHA_OPAQUE};
+
+// Sets the color for what the renderer draws next
+void setColor(SDL_Renderer* renderer, const SDL_Color& color)
+{
+    SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
+}
+
+}
+
+Window::~Window()
+{
+    if (renderer_ != nullptr)
+    {
+        SDL_DestroyRenderer(renderer_);
+    }
+    if (window_ != nullptr)
+    {
+        SDL_DestroyWindow(window_);
+    }
+}
+
+bool Window::open(const char* title)
+{
+    // The window can be resized, and the game keeps its shape inside it
+    if (!SDL_CreateWindowAndRenderer(title, GAME_WIDTH, GAME_HEIGHT,
+                                     SDL_WINDOW_RESIZABLE, &window_,
+                                     &renderer_))
+    {
+        SDL_Log("Couldn't open the window: %s", SDL_GetError());
+        return false;
+    }
+
+    // Draw at 1280 by 720 whatever the window's size, scaled to fit, with
+    // bars at the edges
+    if (!SDL_SetRenderLogicalPresentation(renderer_, GAME_WIDTH, GAME_HEIGHT,
+                                          SDL_LOGICAL_PRESENTATION_LETTERBOX))
+    {
+        SDL_Log("Couldn't letterbox the window: %s", SDL_GetError());
+        return false;
+    }
+
+    // Wait for the screen to refresh before showing each frame, so the game
+    // doesn't use a whole CPU core drawing frames nobody sees
+    SDL_SetRenderVSync(renderer_, 1);
+    return true;
+}
+
+void Window::toGameUnits(SDL_Event& event) const
+{
+    SDL_ConvertEventToRenderCoordinates(renderer_, &event);
+}
+
+void Window::clear()
+{
+    // Clearing fills the whole window, bars and all, so the game's own
+    // area is filled again on top
+    setColor(renderer_, BARS);
+    SDL_RenderClear(renderer_);
+
+    const SDL_FRect game = {0.0f, 0.0f, static_cast<float>(GAME_WIDTH),
+                            static_cast<float>(GAME_HEIGHT)};
+    setColor(renderer_, BACKGROUND);
+    SDL_RenderFillRect(renderer_, &game);
+}
+
+void Window::show()
+{
+    SDL_RenderPresent(renderer_);
+}
+
+SDL_Renderer* Window::renderer() const
+{
+    return renderer_;
+}
+
+}

@@ -1,0 +1,19 @@
+[1/19] Building CXX object src\platform\CMakeFiles\platform.dir\Window.cpp.obj
+[2/19] Building CXX object src\rules\CMakeFiles\rules.dir\Card.cpp.obj
+[3/19] Building CXX object src\platform\CMakeFiles\platform.dir\MainCallbacks.cpp.obj
+[4/19] Building CXX object src\game\CMakeFiles\Wickdown.dir\EventText.cpp.obj
+[5/19] Linking CXX static library src\platform\platform.lib
+[6/19] Building CXX object src\rules\CMakeFiles\rules.dir\Catalog.cpp.obj
+[7/19] Building CXX object tests\CMakeFiles\tests.dir\contracts\Chapter05Tests.cpp.obj
+[8/19] Building CXX object src\runner\CMakeFiles\runner.dir\main.cpp.obj
+[9/19] Building CXX object tests\CMakeFiles\tests.dir\contracts\Chapter06TurnTests.cpp.obj
+[10/19] Building CXX object src\rules\CMakeFiles\rules.dir\Fight.cpp.obj
+[11/19] Building CXX object src\game\CMakeFiles\Wickdown.dir\main.cpp.obj
+[12/19] Building CXX object tests\CMakeFiles\tests.dir\contracts\TestHelpers.cpp.obj
+[13/19] Linking CXX static library src\rules\rules.lib
+[14/19] Building CXX object tests\CMakeFiles\tests.dir\contracts\Chapter06Tests.cpp.obj
+[15/19] Building CXX object src\game\CMakeFiles\Wickdown.dir\DebugFight.cpp.obj
+[16/19] Linking CXX executable runner.exe
+[17/19] Linking CXX executable Wickdown.exe
+[18/19] Building CXX object tests\CMakeFiles\tests.dir\contracts\TestMain.cpp.obj
+[19/19] Linking CXX executable tests.exe

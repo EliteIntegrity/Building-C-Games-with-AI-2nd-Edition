@@ -1,0 +1,7 @@
+Read `AGENTS.md` first, as always, and then `docs/HANDOFF.md`. This is one of three builders working on Wickdown at once tonight, each in a working copy of its own: the journal builder, the words builder and the bot builder. Your part is named in the message that sent you here.
+
+The contract for the evening is in my commit `4d31f37`: the rules in `docs/JOURNAL.md`, `docs/WORDS.md` and `docs/BOT.md`, the shared headers in `src/words`, and the tests in `tests/contracts/Chapter28Tests.cpp`, `Chapter28TellTests.cpp` and `Chapter28BotTests.cpp`. Don't change any contract file. `AGENTS.md`'s owners table says which files are yours: change only those. If a job needs a change to anything else, stop and tell me what, and why, before you make it. The contract writer's report, `C:\LCPPBBG\WITH AI\evidence\ch28\pilot\evening-contract-report.md`, says what it left for each builder.
+
+The job is your part of the contract: replace your stand-ins with the real code, and make your part's cases pass, on Windows and in Node. A case that needs two builders' code, such as a seen move's tip, may still fail in your copy; say which. The game must play as it did but for what the contract changes. Only the bot builder may change a golden file: its golden batch, which its changes remake.
+
+Before each change, write a test that fails without it, wherever the tests can reach. Run your copy's `.\check.ps1` at the end; say which failures, if any, wait for another builder. Don't commit. Report what you built, what waits for another builder, and anything you'd like decided.

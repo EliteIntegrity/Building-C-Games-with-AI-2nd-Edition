@@ -1,0 +1,5 @@
+seeds 2 part 1
+tool d3b16fdc221fee949a04f85715f573135511ff05ff330342cbcc20672179e531
+version 0.5.0
+made 2026-11-28T12:00:00
+upgrades quick_hands

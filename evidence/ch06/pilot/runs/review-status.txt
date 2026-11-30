@@ -1,0 +1,12 @@
+ M AGENTS.md
+ M src/game/CMakeLists.txt
+ M src/game/DebugFight.cpp
+ M src/game/DebugFight.h
+ M src/game/main.cpp
+ M src/rules/CMakeLists.txt
+ M src/rules/Catalog.cpp
+ M src/rules/Fight.cpp
+ M src/runner/main.cpp
+?? src/game/EventText.cpp
+?? src/game/EventText.h
+?? src/rules/Card.cpp

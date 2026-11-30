@@ -1,0 +1,113 @@
+Wickdown's long job, 20000 seeds a batch, in C:\Temp\wickdown-longjob
+
+Every check passed: all 166 batches finished, no run stuck, endless or crashed, and the counts add up.
+
+The base batch won 4302 of 20000, 21.5%, and of its 15698 lost, 14085 were on levels 9 to 13.
+Its targets: target wins yes, target losses yes, target decks yes.
+Cards judged worse when taken: 35, of which the bot plays 28 when it can: heavy_hammer, chisel_strike, blind_swing, rockfall, rope_line, lamp_oil, flare, night_eyes, double_jack, sledgehammer, crowbar, follow_through, shore_up, abseil, by_lamplight, lantern_swing, light_the_way, limelight, lights_out, close_the_shutter, splinter, handful_of_hooks, feather_and_wedge, unseen_hooks, gaff_hook, open_the_seam, ear_trumpet, padded_harness
+No card is better left untaken: no
+Finds judged better to start with: 23
+Finds judged same to start with: 1
+Finds judged worse to start with: 1
+Finds judged void to start with: 0
+
+First is never taking the card, or the data as it is; second is taking it
+whenever it's offered, or starting with the find.
+
+Judged                     Kind        Won    Won   Only   Only  Verdict  Note
+                                     first second  first second           
+card heavy_hammer          common     4372   4191    726    545  worse    
+card thrown_rock           common     4303   4316    516    529  same     
+card chisel_strike         common     4344   4242    648    546  worse    
+card blind_swing           uncommon   4336   4240    360    264  worse    
+card rockfall              uncommon   4430   4103    475    148  worse    
+card rope_line             common     4322   4036    661    375  worse    
+card lamp_oil              common     4302   3819    967    484  worse    
+card flare                 uncommon   4302   4034    446    178  worse    
+card douse                 uncommon   4302   4063    412    173  worse    bot holds it
+card chalk_the_wall        common     4284   4602    438    756  better   
+card belay_rig             uncommon   4179   4308    291    420  better   
+card night_eyes            rare       4412   4260    290    138  worse    
+card single_jack           common     4256   4260    470    474  same     
+card double_jack           uncommon   4338   4195    366    223  worse    
+card sledgehammer          uncommon   4294   4203    364    273  worse    
+card crowbar               common     4346   4160    562    376  worse    
+card follow_through        common     4329   4148    602    421  worse    
+card scree                 common     4291   4249    521    479  same     
+card spit_and_grip         uncommon   4302   4595    252    545  better   
+card blasting_charge       rare       4295   4263    241    209  same     
+card shore_up              common     4322   4220    599    497  worse    
+card sure_footing          common     4246   5405    237   1396  better   
+card abseil                common     4311   3987    689    365  worse    
+card boulder_wall          uncommon   4300   4373    353    426  better   
+card catch_your_breath     uncommon   4300   4415    318    433  better   
+card double_knot           common     4307   4316    556    565  same     
+card clove_hitch           common     4310   4358    542    590  same     
+card hold_fast             rare       4241   5176     72   1007  better   
+card take_cover            uncommon   4296   4334    337    375  same     
+card aimed_blow            common     4294   4246    510    462  same     
+card by_lamplight          uncommon   4373   4178    424    229  worse    
+card lantern_swing         common     4354   4210    522    378  worse    
+card polish_the_glass      common     4263   4694    391    822  better   
+card turn_up_the_wick      common     4302   4428    497    623  better   
+card burn_the_oil          common     4302   3905    645    248  worse    bot holds it
+card magnesium_flash       uncommon   4302   3994    471    163  worse    bot holds it
+card light_the_way         uncommon   4302   4044    436    178  worse    
+card limelight             rare       4302   4156    280    134  worse    
+card knife_in_the_dark     common     4289   4361    469    541  better   
+card strike_unseen         rare       4280   4248    223    191  same     
+card feel_the_way          common     4302   3877    673    248  worse    bot holds it
+card hide_in_the_dark      common     4309   4286    512    489  same     
+card eyes_adjust           uncommon   4302   4306    349    353  same     
+card night_work            common     4302   3836    708    242  worse    bot holds it
+card lights_out            uncommon   4396   4121    434    159  worse    
+card snuff_the_wick        common     4302   3858    670    226  worse    bot holds it
+card close_the_shutter     common     4308   4235    609    536  worse    
+card embrace_the_dark      rare       4302   4075    321     94  worse    bot holds it
+card point_chisel          common     4207   4587    401    781  better   
+card barbed_hook           uncommon   4271   4332    282    343  better   
+card splinter              uncommon   4311   4121    400    210  worse    
+card handful_of_hooks      common     4302   4159    554    411  worse    
+card hook_and_line         common     4305   4318    522    535  same     
+card stone_saw             rare       4307   4278    223    194  same     
+card feather_and_wedge     uncommon   4302   4204    393    295  worse    
+card chip_away             common     4265   4330    444    509  better   
+card unseen_hooks          uncommon   4302   4078    419    195  worse    
+card gaff_hook             common     4298   4213    531    446  worse    
+card open_the_seam         rare       4302   4249    235    182  worse    
+card carbide_lamp          rare       4037   4312    206    481  better   
+card hobnail_boots         rare       3801   4370    114    683  better   
+card whetstone             rare       4322   4278    297    253  same     
+card polished_mirror       uncommon   3854   4341    216    703  better   
+card smoked_goggles        uncommon   4324   4283    374    333  same     
+card ear_trumpet           common     4775   4181    839    245  worse    
+card rock_sack             uncommon   4132   4301    313    482  better   
+card trotline              uncommon   4205   4308    332    435  better   
+card padded_harness        common     4511   4251    604    344  worse    
+card leather_apron         uncommon   3484   4430    113   1059  better   
+card tin_whistle           rare       4317   4285    251    219  same     
+find spare_wick            find       4302   4214   1572   1484  same     
+find canary_cage           find       4302   4432   1365   1495  better   
+find old_helmet            find       4302   6638    933   3269  better   
+find climbing_gloves       find       4302   6460   1017   3175  better   
+find glowstone             find       4302   4570   1353   1621  better   
+find water_flask           find       4302   6363    997   3058  better   
+find lucky_carabiner       find       4302   6028    912   2638  better   
+find brass_compass         find       4302   4417   1367   1482  better   
+find seep_flask            find       4302   8887    504   5089  better   
+find chalk_bag             find       4302   7884    659   4241  better   
+find blasting_caps         find       4302   5225   1263   2186  better   
+find rusty_hooks           find       4302   5143   1235   2076  better   
+find oil_can               find       4302   3868   1933   1499  worse    
+find leather_sling         find       4302   5582   1484   2764  better   
+find oilskin_coat          find       4302   5435   1119   2252  better   
+find shuttered_lantern     find       4302   5410   1066   2174  better   
+find tin_reflector         find       4302   7566    626   3890  better   
+find field_notebook        find       4302   5482   1168   2348  better   
+find smelling_salts        find       4302   6443    870   3011  better   
+find obsidian_charm        find       4302   6969    755   3422  better   
+find knotted_cord          find       4302   7687    595   3980  better   
+find tally_stick           find       4302   5033   1330   2061  better   
+find glowworm_jar          find       4302   4490   1386   1574  better   
+find string_of_bells       find       4302   4892   1215   1805  better   
+find echo_whistle          find       4302   5370   1122   2190  better   

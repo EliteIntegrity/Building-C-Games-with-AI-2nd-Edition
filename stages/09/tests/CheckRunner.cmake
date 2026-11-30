@@ -1,0 +1,80 @@
+# The runner check. It replays records with the runner, as AGENTS.md shows,
+# and checks the code it exits with and what it prints. The golden record's
+# file name names no foe, so the runner must replay it against the Pale
+# Crawler, to the hash in first_fight.hash. A record with no choices, whose
+# fight is never over, must make it say the fight was still going, against
+# the foe its file's name starts with, or the one it's named, and print no
+# hash. CTest runs it as
+#
+#     cmake -DRUNNER=<runner.exe> -DRECORDS=<tests/records>
+#         -DWORK=<a folder for its own record> -P tests/CheckRunner.cmake
+cmake_minimum_required(VERSION 3.25)
+
+foreach(needed RUNNER RECORDS WORK)
+    if(NOT DEFINED ${needed})
+        message(FATAL_ERROR "Say where the runner is, where the golden "
+            "records are, and where the check may write a record of its "
+            "own: cmake -DRUNNER=<runner.exe> -DRECORDS=<tests/records> "
+            "-DWORK=<a folder> -P ${CMAKE_SCRIPT_MODE_FILE}")
+    endif()
+endforeach()
+
+set(problems "")
+
+# Runs the runner with these words, and sets code, out and err to the code
+# it exits with and what it prints, on stdout and on stderr, without the
+# line breaks at their ends
+macro(run_runner)
+    execute_process(COMMAND "${RUNNER}" ${ARGN}
+        RESULT_VARIABLE code OUTPUT_VARIABLE out ERROR_VARIABLE err
+        OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE)
+endmacro()
+
+# Notes a problem: what should have happened, in as many pieces of text as
+# it's given, and what the runner did
+macro(note)
+    string(CONCAT problem ${ARGV} ", but the runner exited with ${code}, "
+        "printed \"${out}\" and said \"${err}\"")
+    list(APPEND problems "${problem}")
+endmacro()
+
+# The golden record replays to its hash
+file(READ "${RECORDS}/first_fight.hash" saved)
+string(STRIP "${saved}" saved)
+run_runner(replay "${RECORDS}/first_fight.txt")
+if(NOT code EQUAL 0 OR NOT out STREQUAL saved)
+    note("first_fight.txt should replay to ${saved}, and exit with 0")
+endif()
+
+# A record with no choices, from the golden record's version of the rules,
+# in a file named as the game names one of a fight against two Drip Bats
+file(STRINGS "${RECORDS}/first_fight.txt" version LIMIT_COUNT 1)
+file(MAKE_DIRECTORY "${WORK}")
+set(bats "${WORK}/bats-7.txt")
+file(WRITE "${bats}" "${version}\nseed 7\n")
+
+# Told no foe, the runner takes the bats, from the file's name
+run_runner(replay "${bats}")
+if(NOT code EQUAL 1 OR NOT out STREQUAL "" OR
+   NOT err MATCHES "fight against bats was still going")
+    note("bats-7.txt, with no choices, should leave the fight against bats "
+        "still going, print no hash, and exit with 1")
+endif()
+
+# Told the Pale Crawler, it takes that
+run_runner(replay "${bats}" crawler)
+if(NOT code EQUAL 1 OR NOT out STREQUAL "" OR
+   NOT err MATCHES "fight against crawler was still going")
+    note("bats-7.txt, with no choices and crawler named, should leave the "
+        "fight against crawler still going, print no hash, and exit with 1")
+endif()
+
+if(problems)
+    list(LENGTH problems problemCount)
+    list(JOIN problems "\n  " report)
+    message(FATAL_ERROR "The runner check found ${problemCount} "
+        "problem(s):\n  ${report}")
+endif()
+message(STATUS "The runner check passed: the golden record replays to its "
+    "hash, and a record whose choices run out says so, against the right "
+    "foe")

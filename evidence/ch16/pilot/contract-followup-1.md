@@ -1,0 +1,5 @@
+# The Follow-Up to the Contract Writer, Chapter 16
+
+26 November 2026, from the lead, to the same contract writer, resumed six days on, word for word:
+
+One addition to your Chapter 16 contract, from the lead, six days on. Since you finished, the fight gained taking a card back: `canTakeBack()`, `takeBack()` and `takeBackRefusal()` in `Fight.h`, built and committed on `pilot` and now merged into your branch, `run`, in C:\LCPPBBG\WITH AI\pilot-run (read `AGENTS.md`'s new paragraph on `TakeBack.cpp`). John decided that a fight on its own keeps take-backs but a run allows none, so every play in a run stands. Write that into the run's contract: say it in `Run.h`, and add a test with real numbers that a run's fight refuses a take-back, through whatever the run offers its screens for its fight. Change nothing else, keep every other test passing, and write the hash list again with my OK, as `AGENTS.md` says, using the full path for `-DROOT`. Prove the new test with throwaway code and a planted mistake, as before. Don't commit. Tell me what you changed and anything you'd like decided.

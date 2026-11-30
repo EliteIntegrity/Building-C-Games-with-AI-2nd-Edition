@@ -1,0 +1,12 @@
+# The Follow-Up, Chapter 24's Contract
+
+27 November 2026, from the lead, as the game's owner, to the same contract writer after its first report, word for word:
+
+---
+
+From the lead, as the owner: a thorough contract, and finding the shared code's gaps before any builder started is exactly what the web's write-ups are for. Your choices stand (a megabyte as 1,048,576 bytes, half-size copies with the title and caves at 1280x720, the save keys, Clang's default warnings, only the platform compiling web-only code, closing, and music fetched no sooner than the place before), but for one. Four things, then stop:
+(1) The one command: without Emscripten, `.\check.ps1` must say plainly that the web was left out, and why, and still pass for Windows, as the sister game's `check.cmd` does, so a reader with Windows alone gets a pass. Change WEB.md to say so.
+(2) My answer to your needs 1 to 3: the shared changes will be made, by a builder of their own before the web build, so settle them in the contract. Add `src/platform/Assets.h`, the one way the rest of the game reaches its pictures, sounds and music by their paths in the assets folder: `bool assetReady(const std::string& path)`, `void wantAsset(const std::string& path)`, and `SDL_Surface* loadPicture(const std::string& name)`, the picture decoded, or nullptr if it isn't ready or can't be read, which the caller frees. On Windows every asset is ready and a picture is read from its PNG; in a browser an asset is ready once it has arrived, and a picture comes from the smaller copy the browser decoded, so the game needs no decoder of its own. Then say in the rules what the drawing and sound parts must do with it: a picture not ready is tried again the next time it's drawn, a picture not drawn for a while is let go, and a place's music is asked for ahead and opened once it's ready, silent until then. Write tests for whatever the game's own tests can reach of that on Windows, proved as before.
+(3) Your needs 4 and 5, the text measured a few units differently and the three file-system cases in Node, are Chapter 25's, where the tests run in Node. Leave them to it.
+(4) Write all five needs into `docs/WEB-CHANGES.md` as its first entries, each with what, why and how you showed it, and my answer to each: 1 to 3 settled in the contract and made by a shared builder, 4 and 5 for Chapter 25.
+Same rules as before: rewrite the hash list, keep every check but the new tests passing, run `.\check.ps1` at the end, don't commit, and tell me briefly what changed and what it said.
