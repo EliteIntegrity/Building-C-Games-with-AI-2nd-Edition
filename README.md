@@ -12,7 +12,7 @@ git clone https://github.com/EliteIntegrity/Building-C-Games-with-AI-2nd-Edition
 
 Keep the folder you clone into short, such as `C:\Code`, since a stage's build makes long paths, and Windows' build tools refuse a path of more than 250 characters.
 
-Use git rather than the ZIP that GitHub's page offers. Every stage is a whole game, and from `stages/21` on, each holds its own copy of the paintings, music and sounds, so the ZIP would be several GB. Git fetches each file once: the download is about 360 MB, though the copy takes about 2.7 GB on disk.
+Use git rather than the ZIP that GitHub's page offers. Every stage is a whole game, and from `stages/21` on, each holds its own copy of the pictures, music and sounds, so the ZIP would be several GB. Git fetches each file once: the download is about 360 MB, though the copy takes about 2.7 GB on disk.
 
 To take one stage alone, ask git for only the files it needs, here `stages/21`:
 
@@ -86,7 +86,7 @@ A build goes into the stage's own `out` folder, which git leaves out. To start y
 
 The code is under the license in [LICENSE.md](LICENSE.md). You may use it in your own games and programs, free or commercial, but please don't republish it as teaching material of your own.
 
-Wickdown's paintings, music and sounds have a license of their own, in [ASSETS-LICENSE.md](ASSETS-LICENSE.md). You may use them in your own games, free or commercial, with credit.
+Wickdown's pictures, music and sounds have a license of their own, in [ASSETS-LICENSE.md](ASSETS-LICENSE.md). You may use them in your own games, free or commercial, with credit.
 
 Each stage's `third_party` folder holds the libraries and the font it uses, each with its own license beside it. SDL3, SDL3_ttf and SDL3_mixer are under the zlib license, and SDL3_ttf includes FreeType and HarfBuzz, under their own licenses. nlohmann/json and doctest are under the MIT license. The font, Roboto Mono, is under the Apache License 2.0, and its SemiBold under the SIL Open Font License 1.1.
 

@@ -22,6 +22,6 @@ If you'd like to do one of these, ask. The answer may well be yes.
 
 ## Everything else
 
-Wickdown's paintings, music and sounds have their own license, in `ASSETS-LICENSE.md`. The font, Roboto Mono, is under the Apache License 2.0 and, for its SemiBold, the SIL Open Font License 1.1, the SDL libraries are under the zlib license, and nlohmann/json and doctest are under the MIT license.
+Wickdown's pictures, music and sounds have their own license, in `ASSETS-LICENSE.md`. The font, Roboto Mono, is under the Apache License 2.0 and, for its SemiBold, the SIL Open Font License 1.1, the SDL libraries are under the zlib license, and nlohmann/json and doctest are under the MIT license.
 
 The code is provided as it is, without warranty of any kind.
