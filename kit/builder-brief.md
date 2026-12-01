@@ -20,5 +20,5 @@ me how to play.
 - Commit the contract first, on its own, and send this to a fresh session.
 - Leave out the rules, the build and the code's layout, which the contract
   and the standing orders say. Say what the player sees and does.
-- Check the setup you name against the rules: the first build's brief for
+- Check the setup you name against the rules: the model game's brief for
   Chapter 6 asked for a fight that couldn't be won.

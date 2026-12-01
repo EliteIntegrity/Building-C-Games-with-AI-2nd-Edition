@@ -29,13 +29,13 @@ You get that stage and the files at the top, such as this one. Later, `git spars
 | Folder or file | What it holds |
 |---|---|
 | `stages` | The book's game at the end of each chapter, from `stages/02` to `stages/31`, to compare yours with or to start again from |
-| `contracts` | The first build's contracts, the model answers to hold yours against, as `contracts/README.md` describes |
+| `contracts` | The model answers to hold yours against: the contracts the book's model game was built to, as `contracts/README.md` describes |
 | `kit` | The director's kit: templates made from the book's own files, ready for a game of your own |
-| `evidence` | Each brief, report and review the book quotes, word for word, with the playtest notes, whose spelling and grammar are lightly edited, as in the book |
+| `evidence` | Each brief, report and review the book quotes, word for word, with the playtest notes, whose spelling and grammar are lightly edited, as in the book. From Chapter 6, a chapter's `pilot` folder holds the book's game's records, and the folder above it the model game's, which the reports call the first build |
 | `wickstand` | Wickstand, the book's second game, as the book leaves it |
 | `materials/DESIGN.md` | The design you copy into your game in Chapter 4 |
 | `ARCHITECTURE.md` | The sketch of the game's architecture, approved before the build began, which Appendix B quotes |
-| `REWRITE PLAN.md`, `REWORK PLAN.md` | The passages of the book's working plans that Appendix B quotes, and nothing more |
+| `REWRITE PLAN.md` | The passages of the book's working plan that Appendix B quotes, and nothing more |
 
 ## The Stages
 
