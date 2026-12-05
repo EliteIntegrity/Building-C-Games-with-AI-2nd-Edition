@@ -33,3 +33,7 @@ Visual C++ package is in `third_party/SDL3`.
 - Write down any style you care about. What the file leaves out, each
   session decides for itself.
 - Read what each session adds under the last rule, as you read its code.
+- Add what the lead's note said with every brief in the book: work only in
+  this folder, apart from files a brief names. An agent can't see the window
+  or hear the sound, so tell it to check its work in other ways, and to close
+  the game again whenever it starts it.

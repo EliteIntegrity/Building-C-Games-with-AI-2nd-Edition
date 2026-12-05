@@ -209,7 +209,7 @@ These make the game testable, and they become the contracts in Chapters 6, 7, 11
 | 21 | The art |
 | 26 and 27 | The bot and the balance runs, which tune every number here |
 | 28 | The Field Journal |
-| 29 | Settings, the expedition log of every finished run, from the title, and shipping |
+| 30 | Settings, the expedition log of every finished run, from the title, and shipping |
 
 ## Left Out on Purpose
 

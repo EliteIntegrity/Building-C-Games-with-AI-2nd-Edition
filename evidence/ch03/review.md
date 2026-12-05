@@ -7,7 +7,7 @@
 Committed on `prototype` as "Prototype: a fight against the Pale Crawler" (da87bc4). The screenshots it took of its own work are in `shots-step1`.
 
 - **"Quickly" wasn't quick.** One casual prompt became 4,880 lines in 16 files, in 71 minutes and about 529,000 tokens. "Surprise me with the details" was read as permission to polish: art drawn in code, a lamp-lit cave, animations, screen shake, sounds made from sine waves, and help boxes. It looks far better than programmer art.
-- **A standing order had a price.** "Don't add or download a library without asking" stopped it adding a font library. It couldn't ask in the middle of the job, so it wrote its own font and shape drawing instead, about 820 lines. A rule written for a careful project cost a vibe session a great deal. (Our builders run to the end without stopping to ask, unlike an interactive session, and the chapter should say so.)
+- **A standing order had a price.** "Don't add or download a library without asking" stopped it adding a font library. It couldn't ask in the middle of the job, so it wrote its own font and shape drawing instead, about 820 lines. A rule written for a careful project cost a vibe session a great deal. (These builders ran to the end without stopping to ask, unlike an interactive session.)
 - **It kept the rules apart from the screen, unasked.** `battle.cpp` is "the rules only", at 183 lines. The bulk is `game.cpp`, at 1,510 lines: the screen, the animation and the input together. That's the file to watch as the evening layers on features.
 - **It built its own instruments.** A `--shots` mode plays a scripted fight in a hidden window and saves ten pictures, which it used to check its own drawing. It also simulated 20,000 fights per strategy without being asked, and reported that the fight can't be lost: two Braces cover any bite. That's useful, and it's a job nobody gave it.
 - **It filled a gap sensibly.** The brief gave Trim the Wick "+1 Light" but never said what Light was for, so the Light starts at 0 and does nothing. It said so.
@@ -49,7 +49,7 @@ At the end of the evening it's 6,753 lines in 18 files. It took 174 minutes and 
 - The fight is fun to look at and to play.
 - The lamp works as a rule: dimming hides the enemy's plan, and the dark hurts.
 - The run's shape works: fights, rewards, and a boss that decides it.
-- Its look, drawn entirely in code, is good enough that John wants it compared carefully with painted art before it's replaced (decision 10).
+- Its look, drawn entirely in code, is good enough to be compared carefully with painted art before it's replaced.
 
 **What it isn't** (each finding comes from the code itself):
 - **One file does too much.** `game.cpp` is 2,415 lines, over a third of the game: the drawing, the animation, the input, the rewards and the run's screens. It grew by 145, 544 and 216 lines over the three follow-ups. That's the Vertical Extremes pattern, with `game.cpp` in the place of `main`.
@@ -69,4 +69,4 @@ At the end of the evening it's 6,753 lines in 18 files. It took 174 minutes and 
 
 The prototype did its job: it found out whether the idea is fun, and it is. Its code isn't the place to build the real game, because every feature the design adds would go into the 2,400-line file or need another rigid field. Its look and its instincts are worth keeping. The branch stays as it is, for reference, and Chapter 4 starts again from `main`. Saved as stage 03.
 
-**A correction, 19 November 2026.** The rework's writer of Chapter 3 found that the counters given here for steps 3 and 4 are running totals since the first follow-up, not each step's own cost: the harness's notices and the commit times on `prototype` agree that step 3 took about 21 minutes and 73 tool uses, and step 4 about 14 minutes and 83. The whole session was about two hours. The token figures were right.
+**A correction, 19 November 2026.** The counters given here for steps 3 and 4 are running totals since the first follow-up, not each step's own cost: the harness's notices and the commit times on `prototype` agree that step 3 took about 21 minutes and 73 tool uses, and step 4 about 14 minutes and 83. The whole session was about two hours. The token figures were right.
