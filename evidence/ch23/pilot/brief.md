@@ -1,6 +1,6 @@
 Read `AGENTS.md` first, as always, and then `docs/HANDOFF.md`. This job is the platform layer: what changes when the game runs in a browser, and on a phone. The browser build itself is the next chapter's, so here you make the Windows side and the screens' side of the contract, and Windows must play exactly as it does now, but for the F11 key the contract adds.
 
-You work in `C:\LCPPBBG\WITH AI\pilot`, on the branch `pilot`, and you're the only builder at work, so you may edit the documents yourself. The contract is in my commit, `541282b`: the rules in `docs/PLATFORM.md`, `src/platform/Browser.h`, `src/screen/Device.h` and the screens' new declarations, with nine tests in `tests/contracts/Chapter23Tests.cpp`. Don't change any of them. Read `docs/PLATFORM.md` closely, since everything below comes from it.
+You work in `<book folder>\pilot`, on the branch `pilot`, and you're the only builder at work, so you may edit the documents yourself. The contract is in my commit, `541282b`: the rules in `docs/PLATFORM.md`, `src/platform/Browser.h`, `src/screen/Device.h` and the screens' new declarations, with nine tests in `tests/contracts/Chapter23Tests.cpp`. Don't change any of them. Read `docs/PLATFORM.md` closely, since everything below comes from it.
 
 The job:
 

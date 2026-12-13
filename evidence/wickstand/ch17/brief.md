@@ -1,6 +1,5 @@
 John played Wickstand as the merge left it, and wrote that it's fast,
-fun and "genuinely pleasing to play", and that the weapons "make a great
-rhythm". So the feel stays. What he wants is to see what he's choosing:
+fun and "[...]", and that the weapons "[...]". So the feel stays. What he wants is to see what he's choosing:
 "Let's quantify the upgrades. What are they now and what will they be if
 the player chooses it (Heavy pick already does this). I notice the pause
 screen shows your selected upgrades so far. Will they fit on the select a

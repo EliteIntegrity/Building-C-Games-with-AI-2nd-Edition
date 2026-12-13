@@ -36,4 +36,4 @@ Done. All three parts of the brief are in. Every test passes, the earlier ones i
 
 I also updated `AGENTS.md` with the choice screen, the save format, the runner's foe order and where each rule lives.
 
-To look at the screens offscreen, I built a throwaway program in `out\scratch\shots` (git ignores `out\`), outside the project. Its pictures are in `C:\LCPPBBG\WITH AI\pilot\out\scratch\shots\pictures`, including one with every status, a broken find and an eight-card hand. That folder and `out\scratch\build.ps1` can be deleted whenever you like.
+To look at the screens offscreen, I built a throwaway program in `out\scratch\shots` (git ignores `out\`), outside the project. Its pictures are in `<book folder>\pilot\out\scratch\shots\pictures`, including one with every status, a broken find and an eight-card hand. That folder and `out\scratch\build.ps1` can be deleted whenever you like.

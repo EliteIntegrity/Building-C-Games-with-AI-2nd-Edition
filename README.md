@@ -29,9 +29,9 @@ You get that stage and the files at the top, such as this one. Later, `git spars
 | Folder or file | What it holds |
 |---|---|
 | `stages` | The book's game at the end of each chapter, from `stages/02` to `stages/31`, to compare yours with or to start again from |
-| `contracts` | The model answers to hold yours against: the contracts the book's model game was built to, as `contracts/README.md` describes |
+| `contracts` | The contracts that an earlier Wickdown was built to, before the book's, with the libraries that Chapter 15 copies from `contracts/third_party`, as `contracts/README.md` describes |
 | `kit` | The director's kit: templates made from the book's own files, ready for a game of your own |
-| `evidence` | Each brief, report and review the book quotes, word for word, with the playtest notes, whose spelling and grammar are lightly edited, as in the book. From Chapter 6, a chapter's `pilot` folder holds the book's game's records, and the folder above it the model game's, which the reports call the first build |
+| `evidence` | Each brief, report and review the book quotes, word for word, with the playtest notes, whose spelling and grammar are lightly edited, as in the book. From Chapter 6, a chapter's `pilot` folder holds the book's game's records, and the folder above it the records of an earlier Wickdown, built ahead of the book's, which the reports call the first build |
 | `wickstand` | Wickstand, the book's second game, as the book leaves it |
 | `materials/DESIGN.md` | The design you copy into your game in Chapter 4 |
 | `ARCHITECTURE.md` | The sketch of the game's architecture, approved before the build began, which Appendix B quotes |
@@ -65,7 +65,7 @@ Each stage is one commit of the game, exactly as git committed it.
 | `stages/21` | 21. The Look | `a69a7d4` |
 | `stages/22` | 22. Keeping Up With Your Own Code | `566c75e` |
 | `stages/23` | 23. The Platform Layer | `c56a3b8` |
-| `stages/24` | 24. The Web Instance | `7870091` |
+| `stages/24` | 24. The Game in a Browser | `7870091` |
 | `stages/25` | 25. Checking Every Build, Every Time | `45961f8` |
 | `stages/26` | 26. The Bot That Plays | `74d21b0` |
 | `stages/27` | 27. Balancing by the Numbers | `12c5f7f` |
@@ -80,7 +80,7 @@ Stage 03 holds the prototype, which the game leaves behind: Chapter 4 starts aga
 
 You'll need Windows 11 and Visual Studio 2026 with its C++ workload, as the book does. From `stages/13` on, a stage has one command that builds every preset and runs every check. In PowerShell, in the stage's folder, run `.\check.ps1`. From `stages/24` on, it builds the browser's version too, where Emscripten is set up as Chapter 24 shows. The earlier stages build with CMake, as their chapters show. Wickstand's one command is `check.cmd`, in its own folder.
 
-A build goes into the stage's own `out` folder, which git leaves out. To start your game from a stage, copy the stage's folder, as the chapters' light paths say.
+A build goes into the stage's own `out` folder, which git leaves out. To start your game from a stage, copy the stage's folder, as Chapter 5's section Start Again From a Stage shows.
 
 ## Licenses
 

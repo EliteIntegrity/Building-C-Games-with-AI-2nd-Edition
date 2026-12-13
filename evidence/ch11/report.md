@@ -20,7 +20,7 @@ I've done all of the brief, and every test passes, the earlier ones included. No
 
 **How I built and checked it**
 - Debug and Release both build with no warnings, and CTest passes all 6 checks in each. That's 174 test cases, including the 40 contract tests.
-- I played fights in the game and saved screenshots to `C:\LCPPBBG\WITH AI\game\out\shots\chapter-11`.
+- I played fights in the game and saved screenshots to `<book folder>\game\out\shots\chapter-11`.
 - I replayed a real save (two bats, one of every card, Glowstone) with the runner, and it gave the same hash the game saved.
 
 **Choices I made without being told**

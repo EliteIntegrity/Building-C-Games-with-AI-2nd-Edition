@@ -13,7 +13,7 @@ I rewrote `tests/contracts.sha256` with the full path for `-DROOT`. The length c
 
 Its first report, word for word:
 
-I've written the Chapter 22 contract in `C:\LCPPBBG\WITH AI\pilot-content`, on the branch `content`, with nothing staged or committed. Every preset builds, and in each one the only checks that fail are the two new ones, `docs_check` and `docs`, both waiting for the builder.
+I've written the Chapter 22 contract in `<book folder>\pilot-content`, on the branch `content`, with nothing staged or committed. Every preset builds, and in each one the only checks that fail are the two new ones, `docs_check` and `docs`, both waiting for the builder.
 
 **What I wrote**
 - **`docs/DOCS.md`**: the rules. Every source file opens with a comment, and the map uses its first sentence. Every part has a `README.md` with four fixed headings (What It Does, What It May Use, Where to Start Reading, Its Files). The exact layout of `docs/MAP.md`, which the check writes when run with `-DWRITE=ON`. What counts as a name the project has. The handover. Size limits for `AGENTS.md` and `HANDOFF.md`. The exact words of each problem the check reports.
@@ -78,7 +78,7 @@ I've added first comments to 48 of the 49 contract files. The one I didn't do is
 
 **What changed**
 - **48 contract files** (24 shared headers and 24 in `tests/contracts`): each now opens with a comment of one or two lines saying what it's for. The diff shows only added lines in them; no other line changed. The comment's first sentence is what the map will show for the file. For example, `src/rules/Hash.h` now opens with: "The hash: the FNV-1a hash of text, which proves that a replay reached the same end, and takes the data's fingerprint."
-- **`tests/contracts.sha256`**: I rewrote it with `cmake "-DROOT=C:\LCPPBBG\WITH AI\pilot-content" -DWRITE=ON -P tests\CheckContracts.cmake`. The contract check passes on all 134 contract files.
+- **`tests/contracts.sha256`**: I rewrote it with `cmake "-DROOT=<book folder>\pilot-content" -DWRITE=ON -P tests\CheckContracts.cmake`. The contract check passes on all 134 contract files.
 - **Length check**: passes. Every comment line is within 80 characters, and the longest file that got a comment, `tests/contracts/DataHelpers.cpp`, went from 453 to 455 lines.
 - **Nothing else** changed since my first report, and nothing is staged or committed.
 

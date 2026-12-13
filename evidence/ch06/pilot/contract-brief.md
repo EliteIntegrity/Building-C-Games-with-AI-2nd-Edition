@@ -1,6 +1,6 @@
 # The Contract Brief, Chapter 6 (Pilot)
 
-18 November 2026. In the book's build, the lead wrote Chapter 6's contract itself. John asked that the reader's AI write each contract instead, since handing the reader the contract's code isn't teaching them to use AI. So for this edition, this brief went to a fresh Claude instance, given only the game as Chapter 5 left it, in `C:\LCPPBBG\WITH AI\pilot` on the branch `pilot`, with its standing orders. The brief names what later chapters build on, and leaves the rest to the instance. Word for word:
+18 November 2026. In the book's build, the lead wrote Chapter 6's contract itself. John asked that the reader's AI write each contract instead, since handing the reader the contract's code isn't teaching them to use AI. So for this edition, this brief went to a fresh Claude instance, given only the game as Chapter 5 left it, in `<book folder>\pilot` on the branch `pilot`, with its standing orders. The brief names what later chapters build on, and leaves the rest to the instance. Word for word:
 
 ---
 

@@ -31,11 +31,11 @@ I checked the actual values compared, not just the totals. For example, the Shak
 No book helper was missing. The two the test needs beyond ours, `setupWith(deck)` and `firstFight(seed)`, were already in `tests/book`.
 
 **Other edits:**
-- `C:\LCPPBBG\WITH AI\pilot\tests\CMakeLists.txt`: the new file is added to `book_tests`, the chapter lists in two comments now include 14, and I rewrapped one comment so it stays under 80 characters.
-- `C:\LCPPBBG\WITH AI\pilot\AGENTS.md`: the chapter list now includes 14, plus a short paragraph saying the Chapter 14 tests pass and which one isn't copied.
+- `<book folder>\pilot\tests\CMakeLists.txt`: the new file is added to `book_tests`, the chapter lists in two comments now include 14, and I rewrapped one comment so it stays under 80 characters.
+- `<book folder>\pilot\AGENTS.md`: the chapter list now includes 14, plus a short paragraph saying the Chapter 14 tests pass and which one isn't copied.
 
 The book's tests as a whole now come to 130 passing. Chapter 11's skipped test is still skipped, and the four known expected failures (one in Chapter 7, three in Chapter 12) each still fail once, as marked.
 
-To check: `git diff` plus the new file, `C:\LCPPBBG\WITH AI\pilot\tests\book\Chapter14Tests.cpp`. Then `.\check.ps1`, or just these tests with `.\out\build\windows-debug\book_tests.exe --source-file="*Chapter14Tests.cpp"`.
+To check: `git diff` plus the new file, `<book folder>\pilot\tests\book\Chapter14Tests.cpp`. Then `.\check.ps1`, or just these tests with `.\out\build\windows-debug\book_tests.exe --source-file="*Chapter14Tests.cpp"`.
 
 Committed as `c7c7b61`, "The first build's Chapter 14 tests, as a second check".

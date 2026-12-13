@@ -18,7 +18,7 @@ Two findings need my decisions as the owner, and here they are.
   in a wide window and an upright one, then plays a fight and two more
   places, takes the saved run and its hash from the page, replays it with
   the runner, and reloads to Carry On. The scripts in
-  `C:\LCPPBBG\WITH AI\evidence\ch24\pilot\browser\tools` show how Edge
+  `<book folder>\evidence\ch24\pilot\browser\tools` show how Edge
   was driven before.
 - **Contract files change only with my OK.** You have it for
   `docs/SAME.md`'s wording in finding 12, for the page's licenses in

@@ -1,12 +1,12 @@
 # The Brief for the Contract Writer, Chapter 31
 
-30 November 2026, 00:50. Sent by the lead to a fresh contract writer in the lead's own copy, `C:\LCPPBBG\WITH AI\pilot-supplies`, on the branch `supplies`, made from `pilot` at `aa22c95`, after the lead wrote its design into `docs/DESIGN.md` there, with the notes about this computer that every brief here carries. Word for word:
+30 November 2026, 00:50. Sent by the lead to a fresh contract writer in the lead's own copy, `<book folder>\pilot-supplies`, on the branch `supplies`, made from `pilot` at `aa22c95`, after the lead wrote its design into `docs/DESIGN.md` there, with the notes about this computer that every brief here carries. Word for word:
 
 ---
 
 Read `AGENTS.md` first, as always, and then `docs/HANDOFF.md`. Write the contract for Chapter 31: one-use supplies, as the new section "Supplies" in `docs/DESIGN.md` gives them. That section is my design, and it's in your copy already: read it first, and then "Left Out on Purpose" at the end. Write the contract only, with no real code behind it. One builder will then work behind it, in a copy of its own.
 
-You work in `C:\LCPPBBG\WITH AI\pilot-supplies`, on the branch `supplies`, which never merges into `pilot`. A check of this copy as it came, from `pilot` at `aa22c95`, is running in it now, so every preset gets built before you start: its log is `<scratchpad>\ch31\baseline-check.log`. Until its last line says the check passed or failed, read and plan, but change no file in the copy and build nothing.
+You work in `<book folder>\pilot-supplies`, on the branch `supplies`, which never merges into `pilot`. A check of this copy as it came, from `pilot` at `aa22c95`, is running in it now, so every preset gets built before you start: its log is `<scratchpad>\ch31\baseline-check.log`. Until its last line says the check passed or failed, read and plan, but change no file in the copy and build nothing.
 
 What I decided, as the owner:
 

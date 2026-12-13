@@ -4,7 +4,7 @@
 
 ---
 
-The book's first build of this game has its own tests for Chapter 8, in `C:\LCPPBBG\WITH AI\contracts\ch08\tests\Chapter08Tests.cpp`, with its helpers in `TestHelpers.h` and `TestHelpers.cpp` beside it, and its data format in `contracts\ch08\docs\DATA.md`. Our Chapter 8 contract was written separately, from the same plan, so those tests won't compile here as they are. I want them as a second check on our game, beside the first build's Chapter 6 and 7 tests, which are already in `tests/book`.
+The book's first build of this game has its own tests for Chapter 8, in `<book folder>\contracts\ch08\tests\Chapter08Tests.cpp`, with its helpers in `TestHelpers.h` and `TestHelpers.cpp` beside it, and its data format in `contracts\ch08\docs\DATA.md`. Our Chapter 8 contract was written separately, from the same plan, so those tests won't compile here as they are. I want them as a second check on our game, beside the first build's Chapter 6 and 7 tests, which are already in `tests/book`.
 
 Copy `Chapter08Tests.cpp` into `tests/book`, and change only what it takes to compile and run against our contract: names, and conventions the two contracts chose differently, such as how the JSON in a test's text is laid out, or what a problem's message says. Never change what a test checks. If a book helper is missing here, write it in `tests/book`, not in our contract's helpers. If one of its tests can't be made to check the same thing in our game at all, mark it as not comparable, with a comment saying why, rather than forcing it to fit. Add the file to `book_tests`, build it and run it.
 
@@ -64,9 +64,9 @@ None of the changes was a different rule, and nothing failed, so there was no ru
 I haven't judged these against the design. I can if you want.
 
 Files:
-- C:\LCPPBBG\WITH AI\pilot\tests\book\Chapter08Tests.cpp (new)
-- C:\LCPPBBG\WITH AI\pilot\tests\CMakeLists.txt
-- C:\LCPPBBG\WITH AI\pilot\AGENTS.md
+- <book folder>\pilot\tests\book\Chapter08Tests.cpp (new)
+- <book folder>\pilot\tests\CMakeLists.txt
+- <book folder>\pilot\AGENTS.md
 
 ---
 

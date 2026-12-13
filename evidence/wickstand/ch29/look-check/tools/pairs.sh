@@ -2,10 +2,10 @@
 # Chapter 29's look check: puts every picture of main beside its references,
 # into the report's folder. Run from the check's temp folder.
 set -e
-O="C:/LCPPBBG/WITH AI/evidence/wickstand/ch29/look-check"
-P="C:/LCPPBBG/WITH AI/wickstand/build/shots"
-C="C:/LCPPBBG/WITH AI/evidence/wickstand/ch21/shots"
-E="C:/LCPPBBG/WITH AI/evidence/wickstand/ch28/shots"
+O="<book folder>/evidence/wickstand/ch29/look-check"
+P="<book folder>/wickstand/build/shots"
+C="<book folder>/evidence/wickstand/ch21/shots"
+E="<book folder>/evidence/wickstand/ch28/shots"
 S=shots/seven
 J=shots/john
 A=shots/arcs

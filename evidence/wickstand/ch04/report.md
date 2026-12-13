@@ -298,6 +298,6 @@ Each job arrives with its tests. It changes another part's front only when its b
 
 ---
 
-**What I read and changed:** I read `C:\LCPPBBG\WITH AI\wickstand\AGENTS.md`, `C:\LCPPBBG\WITH AI\wickstand\docs\DESIGN.md`, the `prototype` branch (using `git show` only) and the design session's bot in `C:\LCPPBBG\WITH AI\wickstand\build\design-check\bot.cpp`. I wrote no code and changed no files.
+**What I read and changed:** I read `<book folder>\wickstand\AGENTS.md`, `<book folder>\wickstand\docs\DESIGN.md`, the `prototype` branch (using `git show` only) and the design session's bot in `<book folder>\wickstand\build\design-check\bot.cpp`. I wrote no code and changed no files.
 
 If you approve, the next job would save this as `docs/ARCHITECTURE.md`, add the parts table and the test commands to `AGENTS.md`, and build the skeleton.

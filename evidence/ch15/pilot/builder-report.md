@@ -6,14 +6,14 @@
 
 I've built all three parts of the brief, and `.\check.ps1` passes in all three presets (debug, release and asan, 10 of 10 tests and checks in each). I committed nothing, and no contract file, shared header or `tests/contracts.sha256` changed.
 
-**The drawing layer** (`C:\LCPPBBG\WITH AI\pilot\src\screen\draw\`)
+**The drawing layer** (`<book folder>\pilot\src\screen\draw\`)
 - `SdlCanvas` is the real canvas behind `Canvas.h`. It draws boxes, lines and pictures in game units with SDL, and text in Roboto Mono with SDL3_ttf. A picture comes from a PNG in `assets/pictures`, which doesn't exist yet, so every picture is drawn as a labeled box.
 - The lamplight is a black layer over everything drawn before it. It leaves the screen as it was at Light 10, dims it at lower Light and closes in from the edges, to near black at the corners in the Dark.
 - The wrapping is written fresh in `TextWrap.cpp`. Roboto Mono's character widths turn out to match the recording canvas's exactly (3/5 of the size); line heights are within one unit of it.
 - The harness is a separate program, `canvas_tests.exe`, in `tests\canvas\`. It runs the contract's three text checks on the real canvas, draws with no window, and reads back what was drawn, the lamplight at every Light included. To prove it bites, I broke the wrapping and the lamplight on purpose: it failed both times, and I put them back.
 - `runtime_dlls` copies `SDL3.dll` and `SDL3_ttf.dll` once, for the game and the harness.
 
-**The screen part** (`C:\LCPPBBG\WITH AI\pilot\src\screen\`)
+**The screen part** (`<book folder>\pilot\src\screen\`)
 - The game's debug screens moved into `debug\` (namespace `screen::debug`) and draw only through a Canvas. The fight screen now shows the lamplight on the cave behind it, while its numbers, cards and buttons stay readable.
 - `run\` and `table\` (namespaces `screen::run` and `screen::table`) are empty folders, each with its own file list. `tests\screen\run` and `tests\screen\table` do the same for their tests, so the two builders never edit the same file.
 - The new drawing check, `tests\CheckDrawing.cmake`, fails on any SDL drawing or SDL_ttf call in the screens (outside `draw`), the game program or the sound. It caught a probe file I planted.
@@ -35,6 +35,6 @@ I've built all three parts of the brief, and `.\check.ps1` passes in all three p
 To check:
 - Run `.\check.ps1`.
 - Start the game and play a fight.
-- For pictures without a window, run `C:\LCPPBBG\WITH AI\pilot\out\ch15-canvas\shots\build\shots.exe`. It saves screens and the lamplight at each Light into `C:\LCPPBBG\WITH AI\pilot\out\ch15-canvas\shots\pictures\`.
+- For pictures without a window, run `<book folder>\pilot\out\ch15-canvas\shots\build\shots.exe`. It saves screens and the lamplight at each Light into `<book folder>\pilot\out\ch15-canvas\shots\pictures\`.
 
 I recorded the six decisions in `docs\DECISIONS.md`.

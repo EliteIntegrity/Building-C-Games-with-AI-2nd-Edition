@@ -34,7 +34,7 @@ Only three files changed, all by additions: `data/cards.json`, `data/enemies.jso
   - Hard fights: Lamp Thief, Deep Warden, plus Moth Queen (calls Wick Moths) and Pale Twin (a pair; the one left alone wails for Might).
   - Bosses: Unlit, plus Last Lamplighter, which keeps the Light high and grows stronger in the Bright, a counter to dark decks.
   - Every enemy from the flooded middle down picks some moves by chance.
-- **Finds (25 in all, 17 new):** John's flask is the **Seep Flask**, "Heal 1 health at the start of each turn". The others are Chalk Bag, Blasting Caps, Rusty Hooks, Oil Can, Leather Sling, Oilskin Coat, Shuttered Lantern, Tin Reflector, Field Notebook, Smelling Salts, Obsidian Charm, Knotted Cord, Tally Stick, Glowworm Jar, String of Bells and Echo Whistle.
+- **Finds (25 in all, 17 new):** John's flask is the **Seep Flask**, "[...]". The others are Chalk Bag, Blasting Caps, Rusty Hooks, Oil Can, Leather Sling, Oilskin Coat, Shuttered Lantern, Tin Reflector, Field Notebook, Smelling Salts, Obsidian Charm, Knotted Cord, Tally Stick, Glowworm Jar, String of Bells and Echo Whistle.
 
 **How I checked it**
 - I built a throwaway harness in my scratchpad (not in the repo) from the real sources and the tests' own helpers. Every enemy, alone, in twos and in threes, fought with both decks and every find, from 3 seeds each: 11,232 fights. All of them ended, and their events added up.

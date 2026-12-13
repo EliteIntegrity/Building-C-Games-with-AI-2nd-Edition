@@ -31,4 +31,4 @@ To see the game's screens without opening a window, I drew them to pictures with
 
 One small edge: a number too big for nlohmann/json to read, such as `1e400`, is reported as "isn't valid JSON". nlohmann/json's own error for that names no line, so the loader gives the line where reading stopped.
 
-The content part is in `C:\LCPPBBG\WITH AI\pilot\src\content\`; the game's new screen is `C:\LCPPBBG\WITH AI\pilot\src\game\ProblemList.cpp`.
+The content part is in `<book folder>\pilot\src\content\`; the game's new screen is `<book folder>\pilot\src\game\ProblemList.cpp`.

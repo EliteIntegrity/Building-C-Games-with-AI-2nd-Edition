@@ -8,7 +8,7 @@ It took 31 minutes, 124 tool uses and about 379,000 tokens.
 
 ---
 
-I've done Chapter 7: every test passes, in Debug and Release, and nothing is committed. All paths below are under `C:\LCPPBBG\WITH AI\game`.
+I've done Chapter 7: every test passes, in Debug and Release, and nothing is committed. All paths below are under `<book folder>\game`.
 
 **What I changed**
 - **Rules:** I wrote the code behind the new headers without changing any header, and `Rng.cpp` and `Hash.h` are as you wrote them. `Fight.h`'s existing private members were enough, so I added none. The new code is in `src\rules\Turns.cpp`, `Effects.cpp`, `View.cpp`, `Record.cpp` and `Enemy.cpp`, plus two headers that only the rules include (`Resolver.h` and `ChoiceText.h`). Every effect and target in the headers works, not just the ones the starting cards use.
@@ -54,7 +54,7 @@ When it finished, the session's counters stood at 39 minutes, 175 tool uses and 
 
 The game now draws everything from `fight.view()` and never reads `fight.state()`. Debug and Release build cleanly, and all 63 tests plus the include check pass in both. Nothing is committed.
 
-**What changed** (all under `C:\LCPPBBG\WITH AI\game\src\game\`)
+**What changed** (all under `<book folder>\game\src\game\`)
 - `DebugDraw.cpp`, `DebugFight.cpp` and `DebugWords.cpp`, with their headers, now take everything they show from the View: your numbers, the Light, the hand, how many cards each pile holds, the enemies and their intentions, and how the fight ended. Names and card text come from the catalog. `DebugWords.cpp` also read the state, to name enemies and moves in the event list, so I changed it too.
 - The events are shown as they are. A click is matched against what the View shows.
 - `fight.seed()` and `fight.choices()` are used only to save the record.
@@ -63,7 +63,7 @@ The game now draws everything from `fight.view()` and never reads `fight.state()
 **How I checked it**
 - The golden record still replays to its saved hash in both builds, and the game starts with the offscreen driver.
 - I drove the game with scripted clicks again: Bright, Dim and Dark intentions, an attack waiting for its target, a loss and a win. The new fights' records replay in the runner.
-- The pictures in `C:\LCPPBBG\WITH AI\game\out\shots\chapter-07` are replaced. The old ones showed a seed and a hash the screen no longer has.
+- The pictures in `<book folder>\game\out\shots\chapter-07` are replaced. The old ones showed a seed and a hash the screen no longer has.
 
 **What the screen needs that isn't in the View**
 1. **Which choices are allowed.** This drives the faded cards, whether End Turn is lit, which enemy an attack can hit, and the hint above the hand. The game asks `fight.canApply()`, the fight's own yes-or-no check on a choice, which the architecture has screens use. It only answers about things the View already shows. I recommend keeping it that way rather than adding legal choices to the View. Yes or no?
@@ -81,14 +81,14 @@ When it finished, the session's counters stood at 41 minutes, 188 tool uses and 
 The game now saves each fight's final hash beside its record, as `saves\<seed>.hash`. `canApply()` and the end screen's line are unchanged. Both builds pass all 63 tests and the include check. Nothing is committed.
 
 **What changed**
-- `C:\LCPPBBG\WITH AI\game\src\game\DebugFight.cpp`: when a fight ends, the record is saved first and the hash after it. The hash file is just the number and a newline, like the golden `first_fight.hash`, with Unix line endings.
+- `<book folder>\game\src\game\DebugFight.cpp`: when a fight ends, the record is saved first and the hash after it. The hash file is just the number and a newline, like the golden `first_fight.hash`, with Unix line endings.
 - If the record can't be saved, no hash is written, and the end screen says "Its record couldn't be saved" as before.
 - `AGENTS.md`: the game program's rule now allows `fight.hash()`, for saving only. The section on records and replays says where the `.hash` file goes and that a replay should print its number.
 
 **How I checked it**
 - I played a lost fight and a won fight with scripted clicks. For each, the number in its `.hash` file is exactly what the Debug and Release runners print when they replay its record.
 - I made a fight whose `saves` folder couldn't be created: it showed "Its record couldn't be saved", the log said why, and no hash file appeared.
-- The pictures in `C:\LCPPBBG\WITH AI\game\out\shots\chapter-07` still match the game, since the end screen's line hasn't changed.
+- The pictures in `<book folder>\game\out\shots\chapter-07` still match the game, since the end screen's line hasn't changed.
 - To check it yourself: finish a fight, then run `.\out\build\windows-debug\runner.exe replay` on its `saves\<seed>.txt`. It should print the number in `saves\<seed>.hash`.
 
 **One thing I added without being asked:** if the record saves but its hash doesn't, the end screen's line gets ", but not its hash" on the end. I couldn't make that case happen in a test, because it needs the fight's seed before the fight ends. It's two lines and reads plainly.

@@ -10,7 +10,7 @@ The Chapter 15 contract is written. Nothing is committed, and `.\check.ps1` pass
 
 ## What I wrote
 - **Libraries:** `SDL3_ttf` 3.2.2 and `RobotoMono` copied into `third_party` byte for byte, with their licenses. Light is version 3.000 under Apache 2.0; SemiBold is version 3.001 under the OFL. Neither is in the build yet. SDL3_ttf's README has Windows line endings, which git will store as LF, as it did SDL3's.
-- **The contract:** `C:\LCPPBBG\WITH AI\pilot\src\screen\draw\Canvas.h`, holding the five types the brief named (plus a `Point` and a `Weight`) and `Canvas`, an interface with no code behind it. It spells out the wrapping rules every canvas must follow.
+- **The contract:** `<book folder>\pilot\src\screen\draw\Canvas.h`, holding the five types the brief named (plus a `Point` and a `Weight`) and `Canvas`, an interface with no code behind it. It spells out the wrapping rules every canvas must follow.
 - **The recording canvas:** `RecordingCanvas.h` with `.cpp`, `RecordingWrap.cpp` and `CallText.cpp`, in `tests/contracts`. It records each call as made, in order, and has helpers to find calls by kind, text, picture, point or area. It also prints readable failures.
 - **The rule checks:** `TextCheck.h/.cpp` holds any canvas's measuring and wrapping to the header's rules, using only that canvas's own widths, so it can be run on the real canvas too. I proved it with a throwaway harness of 19 deliberately broken canvases (`out/ch15/mutants.cpp`, gitignored); it caught every one.
 - **Tests:** 43 new cases in `Chapter15Tests.cpp`, `Chapter15WrapTests.cpp`, `Chapter15SpanTests.cpp` and `Chapter15PictureTests.cpp`.

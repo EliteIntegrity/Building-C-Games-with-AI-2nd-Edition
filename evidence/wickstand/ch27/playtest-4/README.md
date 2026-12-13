@@ -4,10 +4,6 @@
 
 His words, lightly edited:
 
-> Run 1: I could tell it was harder 4 minutes in. We will see if my Bright lamp/Hot wick combo will suffice. No problem. Had to take a field dressing near the end, though.
->
-> Run 2: Speed, power and health this time. Keep getting hit by bats, mustn't focus too narrowly. Maybe the bats' eyes could be redder and the closing circle white, blinking and wide or maybe I just need to practice. Consider a FoV/FoHit cone (that would become a near circle with backswing) to be clear which way the player is facing, the region the damage is being done and the true value of back swing, long pick and wide swing. [...] Won again but I suspect another 2 minutes might have beaten me.
->
-> Run 3: [...] Shall we make all three grubs' colors vary a bit, too? So the player can assess the swarm a little. [...] I was literally just running away by the end and inevitably snagged a rock and failed. 30 seconds to go.
+> [...]
 >
 > [...]

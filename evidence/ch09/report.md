@@ -36,7 +36,7 @@ I've fixed all five findings in the report: the two marked **must fix** and the 
 **Is anything in the report wrong?**
 I found nothing wrong. One nuance on 1.3: only launchers that pass the bare name, like cmd, hit the bug. PowerShell passes the full path, so the commands in `AGENTS.md` always worked.
 
-Files changed, all in `C:\LCPPBBG\WITH AI\game`:
+Files changed, all in `<book folder>\game`:
 - `src\content\Load.cpp`
 - `src\rules\Effects.cpp`
 - `src\rules\Resolver.h`

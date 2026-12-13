@@ -19,7 +19,7 @@ The job is done and nothing is committed. The final `.\check.cmd` exited 0 and e
 - **The Visual C++ runtime is now built into the Release build (`/MT`); this is my decision, not the brief's.** The check found the old `Wickstand.exe` needed `MSVCP140.dll`, `VCRUNTIME140.dll` and `VCRUNTIME140_1.dll`, which a PC without Microsoft's redistributable lacks. Debug and ASan builds are unchanged, and the golden runs and the cross-build comparison show no run changed.
 - **Documents.** I updated `AGENTS.md`, HANDOFF, ARCHITECTURE, the app, flow and look READMEs, and remade the map. Decision 37 is in `docs/DECISIONS.md`, with a new "Still Open" item on the game's own terms.
 
-**The release folders** are in `C:\LCPPBBG\WITH AI\wickstand\out\release`:
+**The release folders** are in `<book folder>\wickstand\out\release`:
 - `Wickstand-0.5.0-windows`: `Wickstand.exe`, `SDL3.dll`, `LICENSES.txt`, `README.txt`.
 - `Wickstand-0.5.0-web`: `index.html`, `index.js`, `index.wasm`, `LICENSES.txt`, `README.txt`.
 

@@ -70,4 +70,4 @@ The only commit is the merge of `pilot` (cb629a1) into `web`, as `3c17348`, with
 ## Not shown
 - A real phone, pinch-zoom, other browsers, and Safari's handling of audio.
 
-The screenshots, the run's network and memory logs, and the scripts are in `%TEMP%\wickdown-web`. The build logs and the compile-command comparisons are in `C:\LCPPBBG\WITH AI\pilot-web\out\web-work`, which git ignores. The server and every Edge window are stopped, and the temporary Edge profiles are deleted.
+The screenshots, the run's network and memory logs, and the scripts are in `%TEMP%\wickdown-web`. The build logs and the compile-command comparisons are in `<book folder>\pilot-web\out\web-work`, which git ignores. The server and every Edge window are stopped, and the temporary Edge profiles are deleted.

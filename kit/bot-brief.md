@@ -37,7 +37,7 @@ For the contract brief:
 > - **How fast.** Say how many runs a minute a batch plays here, measured
 >   rather than tested.
 
-For the AI player, a fresh instance with the game's [text view] and a
+For the AI player, a fresh session with the game's [text view] and a
 copy of the program in a folder of its own:
 
 > You're going to play [the game] as a player would, one choice at a

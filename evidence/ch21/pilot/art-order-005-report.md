@@ -7,8 +7,8 @@
 The order is written, checked, and copied to John's Desktop. It asks Codex for **57 pictures**: 48 cards' pictures and 9 creatures.
 
 **Where it is**
-- The order is in `C:\LCPPBBG\WITH AI\evidence\ch21\pilot\art-order-005`.
-- John's copy is `%USERPROFILE%\Desktop\Wickdown art order 005`, and it matches the original file for file.
+- The order is in `<book folder>\evidence\ch21\pilot\art-order-005`.
+- John's copy is `the Desktop\Wickdown art order 005`, and it matches the original file for file.
 - It holds the four files the brief asked for:
   - `START-HERE.md`, John's steps for running it. He pastes "Read ART.md in this folder and follow it."
   - `STYLE.md`, the style guide from order 004.
@@ -27,7 +27,7 @@ The order is written, checked, and copied to John's Desktop. It asks Codex for *
 - `ART.md` gives Codex the opening paragraph it used in all its earlier prompts, word for word. It also asks for a progress list so a stopped run can carry on, and two preview sheets showing the new pictures beside the old ones.
 
 **My check**
-A short script checked the list against `pilot/data` and `game/assets/art`. Every card and creature without a painting is in it once, with nothing extra and no mended forms. The references are exactly the 40 paintings the game keeps, and the counts stated in `ART.md` are right. I also tested it on a broken copy, and it caught a missing card, an extra mended card and a missing reference. The script is `%USERPROFILE%\AppData\Local\Temp\claude\f19dc5029dbf70e5\37660157-a47c-47c9-989a-83d24ed3b130\scratchpad\check_order_005.py`, in the scratchpad, so it won't last.
+A short script checked the list against `pilot/data` and `game/assets/art`. Every card and creature without a painting is in it once, with nothing extra and no mended forms. The references are exactly the 40 paintings the game keeps, and the counts stated in `ART.md` are right. I also tested it on a broken copy, and it caught a missing card, an extra mended card and a missing reference. The script is `<scratchpad>\check_order_005.py`, in the scratchpad, so it won't last.
 
 **What John should know before he runs it**
 1. **The new game looks for its pictures somewhere else.** It loads `cards/<id>.png` and `enemies/<id>.png` from `pilot/assets/pictures`, which is empty for now. The order keeps the first build's folders, as the brief said, so whoever puts the paintings in must rename `art/creatures` to `enemies`. That applies to the 40 that fit as well.

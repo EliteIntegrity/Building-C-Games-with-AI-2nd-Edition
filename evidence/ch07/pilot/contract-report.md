@@ -46,4 +46,4 @@ I've written Chapter 7's contract: the public headers and the tests, with no cod
 
 To check the contract yourself, configure and build. The only link errors should be `starterDeck`, `findMove`, `Fight`'s `view`, `visibility`, `seenIntention`, `seed` and `hash`, `Record`'s `toText` and `fromText`, and `replay`. Then `ctest --preset windows-debug -R includes` should pass.
 
-The headers are in `C:\LCPPBBG\WITH AI\pilot\src\rules\`, the tests and helpers in `C:\LCPPBBG\WITH AI\pilot\tests\contracts\`, and the golden record is `C:\LCPPBBG\WITH AI\pilot\tests\records\first_fight.txt`.
+The headers are in `<book folder>\pilot\src\rules\`, the tests and helpers in `<book folder>\pilot\tests\contracts\`, and the golden record is `<book folder>\pilot\tests\records\first_fight.txt`.

@@ -58,7 +58,7 @@ A Release build with all five pieces replaced the sound test on John's Desktop, 
 
 ## John Listens to All Five
 
-John, 12 November 2026: "[...] The different pieces are distinctive yet coordinated. No glitches or alien sounds detected. They all loop and I like them."
+John, 12 November 2026: "[...]"
 
 He had listened for one more thing. The Composer had been recording on the computer the rest of us share, so a stray sound from the game could have reached the music. None had.
 

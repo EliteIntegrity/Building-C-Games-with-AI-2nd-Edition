@@ -2,8 +2,8 @@
 
 Wickdown's two builds, screen by screen, as a player sees them, with what each does better, how each of the first build's strengths would come across into the book's game, a plan for the builders, and the places in the book that describe the first build's look. Nothing was changed in either repository. The pictures were made on 29 November 2026 from scratch clones in the system's temporary folder:
 
-- **The first build:** `C:\LCPPBBG\WITH AI\game`, `main`, f47f387.
-- **The book's game:** `C:\LCPPBBG\WITH AI\pilot`, `pilot`, c694a9f.
+- **The first build:** `<book folder>\game`, `main`, f47f387.
+- **The book's game:** `<book folder>\pilot`, `pilot`, c694a9f.
 
 Each picture is the game's own frame at 2560 by 1440, read before it was shown. In each pair, the first build is on the left and the book's game is on the right. The web pair is two phone-sized pages, each 2532 by 1170.
 

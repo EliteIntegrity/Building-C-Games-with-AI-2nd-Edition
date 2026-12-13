@@ -1,10 +1,10 @@
 # The Contract Writer's Report, Chapter 31
 
-30 November 2026, 01:43. The fresh contract writer, from `contract-brief.md`, in `C:\LCPPBBG\WITH AI\pilot-supplies`, on `supplies`. It waited for the lead's check of the untouched copy, which passed on all four presets and in the browser at about 01:12, before it changed anything. The harness's counters: 245 tool uses, 3,168,029 ms (about 53 minutes) and 486,724 tokens. What it said, word for word:
+30 November 2026, 01:43. The fresh contract writer, from `contract-brief.md`, in `<book folder>\pilot-supplies`, on `supplies`. It waited for the lead's check of the untouched copy, which passed on all four presets and in the browser at about 01:12, before it changed anything. The harness's counters: 245 tool uses, 3,168,029 ms (about 53 minutes) and 486,724 tokens. What it said, word for word:
 
 ---
 
-I've written the contract for Chapter 31 on `supplies` in `C:\LCPPBBG\WITH AI\pilot-supplies`, uncommitted. All three Windows presets build, every check except the two test programs passes in each, and exactly Chapter 31's 16 new cases fail with the stand-ins in. Its 17th case, the golden records hashed after every choice, already passes. `.\check.ps1` stops at windows-debug's `tests`, as a contract job's should. The book's tests pass, and the web preset wasn't reached.
+I've written the contract for Chapter 31 on `supplies` in `<book folder>\pilot-supplies`, uncommitted. All three Windows presets build, every check except the two test programs passes in each, and exactly Chapter 31's 16 new cases fail with the stand-ins in. Its 17th case, the golden records hashed after every choice, already passes. `.\check.ps1` stops at windows-debug's `tests`, as a contract job's should. The book's tests pass, and the web preset wasn't reached.
 
 **Your decision needed:** one earlier contract test can't pass once the builder's code goes in. In `Chapter26RunTests.cpp`, the case "A run's allowed() is every Choice it allows but the dev screen's, in its phase's order" fails with my throwaway code. Its own helper, `runOrder()`, lists an offer's Choices as Skip then Take only. Its runs meet the real Lamp Oil and Flare, so they reach offers with PackCards. I changed none of it. I recommend you let `runOrder()` add each PackCard after the TakeCards, with its hash rewritten. Without that, the builder can't pass `.\check.ps1`. Yes or no?
 
@@ -49,7 +49,7 @@ I've written the contract for Chapter 31 on `supplies` in `C:\LCPPBBG\WITH AI\pi
 1. Should the runner's show also mark supplies in a fight's hand? The brief didn't ask, but it's one line. I'd say yes.
 2. Should `CardPacked` play a cue? No cue is asked for. I'd reuse the card-gained sound.
 
-The new files are in `C:\LCPPBBG\WITH AI\pilot-supplies`:
+The new files are in `<book folder>\pilot-supplies`:
 - `src\rules\TakeBack.h`
 - `src\words\Supplies.cpp`
 - `tests\BookTests.cmake`

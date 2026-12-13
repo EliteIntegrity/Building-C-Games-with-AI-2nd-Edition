@@ -4,7 +4,7 @@
 
 ---
 
-I've written the review to `C:\LCPPBBG\WITH AI\pilot\docs\reviews\3bc97c5.md` and changed nothing else. Nothing in the commit is a must fix: there's one should fix and four could fixes.
+I've written the review to `<book folder>\pilot\docs\reviews\3bc97c5.md` and changed nothing else. Nothing in the commit is a must fix: there's one should fix and four could fixes.
 
 I built and tested the branch's latest commit, `66327bc`. Its `src/` is the same as `3bc97c5`'s, since the later commit only adds the book's Chapter 8 tests. Debug and Release build cleanly with every warning an error, and all three test runs pass. The runner's replay of the golden record gives the saved hash, and the game starts and keeps running with the offscreen video driver and silent audio.
 

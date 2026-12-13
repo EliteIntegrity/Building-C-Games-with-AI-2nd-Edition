@@ -30,7 +30,7 @@ I've done all four parts of the brief: a README for each part, a map made from t
 - **No first comment possible:** `CMakePresets.json` is JSON, which can't hold comments, so the map leaves it out and says so.
 - **What the check can't judge:** it only knows a first comment is there and matches the map, not whether it's any good. Only each README's file list is checked; the rest of each README is hand-written and can drift.
 
-Files are in C:\LCPPBBG\WITH AI\wickstand:
+Files are in <book folder>\wickstand:
 - AGENTS.md
 - docs\HANDOFF.md
 - docs\MAP.md

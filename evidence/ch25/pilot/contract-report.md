@@ -72,7 +72,7 @@
 - **No machine check on Windows for the switch rule.** Visual C++ could enforce it with `/w44062`, but I didn't try it on the third-party headers.
 - **check.ps1 with Emscripten missing is shown by hand only.** Nothing in CTest runs that path.
 
-Files are in C:\LCPPBBG\WITH AI\pilot:
+Files are in <book folder>\pilot:
 - docs\SAME.md
 - tests\contracts\Chapter25Tests.cpp
 - tests\contracts\Chapter25OrderTests.cpp

@@ -72,10 +72,10 @@ Each rule is a function in `bot.cpp` with its numbers beside it.
 - Then `out\build\windows-release\batch.exe --runs 10 --out C:\Temp\b`, and replay any record from `C:\Temp\b\records` with `replay.exe`.
 
 Main files:
-- C:\LCPPBBG\WITH AI\wickstand\tools\bot\ (README.md, sight.h, see.h/.cpp, bot.h/.cpp, batch.h/.cpp)
-- C:\LCPPBBG\WITH AI\wickstand\tools\batch.cpp
-- C:\LCPPBBG\WITH AI\wickstand\tests\bot_sight_tests.cpp, bot_tests.cpp, bot_play_tests.cpp
-- C:\LCPPBBG\WITH AI\wickstand\tests\borders.cmake, tests\borders\bot\, tests\checks.cmake
-- C:\LCPPBBG\WITH AI\wickstand\docs\DECISIONS.md (decision 31)
+- <book folder>\wickstand\tools\bot\ (README.md, sight.h, see.h/.cpp, bot.h/.cpp, batch.h/.cpp)
+- <book folder>\wickstand\tools\batch.cpp
+- <book folder>\wickstand\tests\bot_sight_tests.cpp, bot_tests.cpp, bot_play_tests.cpp
+- <book folder>\wickstand\tests\borders.cmake, tests\borders\bot\, tests\checks.cmake
+- <book folder>\wickstand\docs\DECISIONS.md (decision 31)
 
 The 100-run summaries are in <scratchpad>\ws26\ (bot100, still100 and chance100, each with a summary.txt).

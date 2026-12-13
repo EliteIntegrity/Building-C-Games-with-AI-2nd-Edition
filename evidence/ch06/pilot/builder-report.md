@@ -33,5 +33,5 @@ The Chapter 6 rules now work: all 23 tests pass (Chapter 5's 5 and Chapter 6's 1
 **How I checked the screen:** I wrote a throwaway program, since deleted, in the ignored `out` folder. It made the game's own app, clicked through a whole fight with no window, and saved a picture after each step. I looked at the pictures, and identical ones confirmed that putting a card back, a press released somewhere else, and Start Again all leave the screen exactly as it was. I also ran the real `Wickdown.exe` unseen and silent for 3 seconds.
 
 **Two notes:**
-- `C:\LCPPBBG\WITH AI\pilot\src\game\DebugFight.cpp` is 461 lines, so Chapter 7's additions will push it past 500, and it will need splitting then.
-- The Release build is now in `C:\LCPPBBG\WITH AI\pilot\out\build\windows-release\`.
+- `<book folder>\pilot\src\game\DebugFight.cpp` is 461 lines, so Chapter 7's additions will push it past 500, and it will need splitting then.
+- The Release build is now in `<book folder>\pilot\out\build\windows-release\`.

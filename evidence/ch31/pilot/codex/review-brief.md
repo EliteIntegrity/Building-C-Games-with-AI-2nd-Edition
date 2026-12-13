@@ -87,7 +87,7 @@ build files go in a folder that git ignores. It builds the web too, and
 it sets Emscripten up without writing to Emscripten's own folder, and its
 browser check drives Edge headless and muted. To check `supplies`, read
 it with git, and don't check it out in this folder. It's already checked
-out in a copy of its own, `C:\LCPPBBG\WITH AI\pilot-supplies`, where you
+out in a copy of its own, `<book folder>\pilot-supplies`, where you
 may run `.\check.ps1` as well, and change nothing else. Don't run the
 long job or the release script: the first takes hours, and the second
 has been run and checked.

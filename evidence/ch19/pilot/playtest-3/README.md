@@ -6,4 +6,4 @@ The run ended on level 13, at the bottom of the cave, after five fights won, wit
 
 His words, lightly edited:
 
-> I am getting better at this (but still lost). One move misjudged. If you haven't got what you need in your hand, always trim the wick to see what you get because it might be what you need. And save a turn for it, too! Sometimes it is worth attacking when the enemy has a significant guard if the few points you take off set you up for a win on the next turn. [...] Then I thought I had a chance, then the bats spawned and I knew I was done.
+> I am getting better at this (but still lost). One move misjudged. If you haven't got what you need in your hand, always trim the wick to see what you get because it might be what you need. [...]

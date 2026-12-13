@@ -37,10 +37,10 @@ The usual habits come with these:
 
 ## What I wrote
 
-- `C:\LCPPBBG\WITH AI\wickstand\docs\ARCHITECTURE.md` (new).
-- `C:\LCPPBBG\WITH AI\wickstand\docs\DECISIONS.md` (new): 11 entries, with a date, "Decided" and "Why" for each. Your four are entries 4, 5, 7 and 11. A "Still Open" section lists two items: how a player finds a run's record to send, and where the browser keeps the save.
-- `C:\LCPPBBG\WITH AI\wickstand\AGENTS.md`: the parts table, the rule that only `app` and `look` may use SDL, and a new Testing section on how to build and test.
-- `C:\LCPPBBG\WITH AI\wickstand\third_party\doctest\doctest.h` and `LICENSE.txt`: doctest 2.5.3, byte-identical to the pilot's.
+- `<book folder>\wickstand\docs\ARCHITECTURE.md` (new).
+- `<book folder>\wickstand\docs\DECISIONS.md` (new): 11 entries, with a date, "Decided" and "Why" for each. Your four are entries 4, 5, 7 and 11. A "Still Open" section lists two items: how a player finds a run's record to send, and where the browser keeps the save.
+- `<book folder>\wickstand\AGENTS.md`: the parts table, the rule that only `app` and `look` may use SDL, and a new Testing section on how to build and test.
+- `<book folder>\wickstand\third_party\doctest\doctest.h` and `LICENSE.txt`: doctest 2.5.3, byte-identical to the pilot's.
 
 ## Changed from the proposal
 
@@ -72,4 +72,4 @@ The usual habits come with these:
 
 Two notes:
 - **A correction:** earlier I said the pilot's doctest files have Windows line endings. A faulty count misled me; they use Unix line endings, like everything here.
-- **The old bot:** the bot that measured the prototype exists only in `C:\LCPPBBG\WITH AI\wickstand\build\design-check`, which git ignores. It's worth copying somewhere safe before that folder is cleaned, since the bot job will port it.
+- **The old bot:** the bot that measured the prototype exists only in `<book folder>\wickstand\build\design-check`, which git ignores. It's worth copying somewhere safe before that folder is cleaned, since the bot job will port it.

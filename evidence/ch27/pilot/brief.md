@@ -1,6 +1,6 @@
 Read `AGENTS.md` first, as always, and then `docs/HANDOFF.md`. This job balances Wickdown by the numbers: what Chapter 27's contract asks, then the first round of measuring, and proposals. Nothing in the game's data or rules changes in this job: I decide each proposal, and a follow-up makes the ones I choose.
 
-You work in `C:\LCPPBBG\WITH AI\pilot`, on the branch `pilot`, and you're the only builder at work, so you may edit the documents yourself. The contract is in my commit `c60be56`: the rules in `docs/BALANCE.md`, with the tests in `tests/contracts/Chapter27Tests.cpp` and `Chapter27JudgeTests.cpp`. Don't change any contract file. Read `docs/BALANCE.md` closely, and the contract writer's report, `C:\LCPPBBG\WITH AI\evidence\ch27\pilot\contract-report.md`, whose section "Left for the builder" lists the work, and whose measurements are your starting point.
+You work in `<book folder>\pilot`, on the branch `pilot`, and you're the only builder at work, so you may edit the documents yourself. The contract is in my commit `c60be56`: the rules in `docs/BALANCE.md`, with the tests in `tests/contracts/Chapter27Tests.cpp` and `Chapter27JudgeTests.cpp`. Don't change any contract file. Read `docs/BALANCE.md` closely, and the contract writer's report, `<book folder>\evidence\ch27\pilot\contract-report.md`, whose section "Left for the builder" lists the work, and whose measurements are your starting point.
 
 The job:
 

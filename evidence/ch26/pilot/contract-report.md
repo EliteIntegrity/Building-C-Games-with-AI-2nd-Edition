@@ -52,7 +52,7 @@
 - **The bot's limits will colour Chapter 27's results:** it never plays a card that lowers the Light, or Shaken skills (it does count Bleed as harm). So Chapter 27 may judge the dark-work cards weak because of the bot, not the cards.
 - **Fight.h:** to keep it under 500 lines I removed six blank lines between declarations, and the move of `DARK_EXTRA_DAMAGE` then took it to 496. That's a change to the look of a shared header you may want to undo.
 
-Files are in C:\LCPPBBG\WITH AI\pilot:
+Files are in <book folder>\pilot:
 - docs\BOT.md
 - src\bot\Bot.h
 - src\bot\Bot.cpp

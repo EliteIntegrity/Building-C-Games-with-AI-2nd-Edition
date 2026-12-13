@@ -8,11 +8,9 @@ numbers, and changes nothing until I've decided.
   which the design wants at a quarter to a third.
 - **Judge every upgrade,** with the bot's leanings: a batch where it
   takes the upgrade whenever it's offered, against one where it never
-  does, over the same seeds. John says of the Heavy Pick: "an investment
-  that doesn't seem worthwhile until the bigger bugs come and it pays you
-  back". Say what the numbers say of it.
+  does, over the same seeds. John says of the Heavy Pick: "[...]". Say what the numbers say of it.
 - **Tell the bot's weakness from the game's.** John survived his ten
-  minutes and found the game "a little too easy", where the bot wins
+  minutes and found the game "[...]", where the bot wins
   under one run in five, so the bot plays worse than John. Say what that
   means for the aims, before proposing anything.
 - **Propose changes,** each with the question it answers and its numbers

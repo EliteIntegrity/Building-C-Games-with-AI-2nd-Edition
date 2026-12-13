@@ -6,7 +6,7 @@
 
 I've written the take-back contract, and it's ready for your review. Nothing is staged or committed, and I didn't touch the other three working copies, `C:\_tools`, the Desktop, or the network.
 
-**What I wrote** (in `C:\LCPPBBG\WITH AI\pilot`)
+**What I wrote** (in `<book folder>\pilot`)
 - **`src/rules/Fight.h`**: the names the brief asked for, `canTakeBack()` and `takeBack()`, plus the reason for a refusal: `takeBackRefusal()`, returning a `TakeBackRefusal` with a reason (`TakeBackReason`), the card, and a sentence for the screen. There's a new paragraph on the rules in the fight's big comment, and the comments on `events()` and `choices()` now leave out what was taken back. It's 484 lines.
 - **`src/rules/TakeBack.cpp`**: stand-ins that do nothing, so every program builds and the tests can run and fail. I added it to `src/rules/CMakeLists.txt`.
 - **`tests/contracts/Chapter16TakeBackTests.cpp`**: 12 tests with real numbers, covering everything on the brief's list. The file came to 615 lines with its helpers, so the helpers went into `Chapter16TakeBackHelpers.h` and `.cpp`, in a namespace of their own. All three are in `tests/CMakeLists.txt`.

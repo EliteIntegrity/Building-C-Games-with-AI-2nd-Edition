@@ -40,7 +40,7 @@ Deleting `EnemyName.h` and merging the status names change nothing a player sees
 
 A smaller point: a discovery's mend still shows only "To X" under each card, not the mended text in full as the camp now does. Matching the camp would be a small change if you want it.
 
-Files are in C:\LCPPBBG\WITH AI\pilot:
+Files are in <book folder>\pilot:
 - src\bot\Bot.cpp
 - src\screen\run\ButtonScreen.h
 - src\screen\run\RewardCamp.cpp

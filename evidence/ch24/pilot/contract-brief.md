@@ -10,7 +10,7 @@ What the contract must settle:
 
 Later chapters build on these names, so your contract must use them: the rules in `docs/WEB.md`, beside `docs/PLATFORM.md`, and a preset named `web`. Put the tests the game's own test program can reach in `tests/contracts/Chapter24Tests.cpp`, and the measuring script's own cases with it, each proved with a planted mistake. Where only the browser can show a thing, say so in the rules, and say how it'll be shown.
 
-The last builder left notes for this chapter, in `C:\LCPPBBG\WITH AI\evidence\ch23\pilot\builder-report.md`: the browser's answer to `inBrowser()`, the two saves moving into the page's storage, the event a page sends when it's resized or a phone turns, sound and full screen starting inside the first click's handling, and the window's close event in a browser. Settle each in the rules, or say why it's the builder's.
+The last builder left notes for this chapter, in `<book folder>\evidence\ch23\pilot\builder-report.md`: the browser's answer to `inBrowser()`, the two saves moving into the page's storage, the event a page sends when it's resized or a phone turns, sound and full screen starting inside the first click's handling, and the window's close event in a browser. Settle each in the rules, or say why it's the builder's.
 
 As before, write the contract only, with no code behind the headers, and prove your tests with throwaway code and planted mistakes. Every earlier test must still compile and pass.
 

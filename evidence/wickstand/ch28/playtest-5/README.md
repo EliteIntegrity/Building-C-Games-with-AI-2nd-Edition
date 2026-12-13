@@ -4,9 +4,7 @@
 
 His words, lightly edited:
 
-> The pick indicator is a win. It lets the player be precise about the distance he keeps. The bat indicators make them feel fairer. It will be interesting to see if I avoided them any more than before. [...]
->
-> With the new visual pick indicator, once back swing is taken, too many levels of wide swing seem unnecessary to fill in the tiny gaps that remain.
+> [...]
 >
 > [...]
 

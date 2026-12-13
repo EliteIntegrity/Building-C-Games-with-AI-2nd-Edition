@@ -9,7 +9,7 @@ and leave out whatever your game doesn't need.
 
 ## Before Any Code
 
-- `standing-orders.md`: the rules every instance reads before every job
+- `standing-orders.md`: the rules every session reads before every job
   (Chapter 2)
 - `prototype-brief.md`: a throwaway prototype, to find out whether an
   idea is fun (Chapter 3)
@@ -26,7 +26,7 @@ and leave out whatever your game doesn't need.
   review (Chapter 6)
 - `golden-runs.md`: chance you can repeat, and records every build must
   replay (Chapter 7)
-- `review-brief.md` and `fixer-brief.md`: a review by a fresh instance,
+- `review-brief.md` and `fixer-brief.md`: a review by a fresh session,
   and the fixes from its report alone (Chapter 9)
 - `reading-cpp.md`: the full read of C++ an AI wrote (Chapter 10)
 - `features-that-interact.md`: when everything happens, and in what

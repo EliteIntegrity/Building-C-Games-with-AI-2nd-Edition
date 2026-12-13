@@ -36,7 +36,7 @@ The new tests are in `tests/screen/table/SeamTests.cpp`, `SeamLayoutTests.cpp` a
 
 ## The pictures
 
-They're in `C:\LCPPBBG\WITH AI\evidence\ch29\pilot\look-after`, with a README comparing the two screen by screen and the tools that made them. All 21 of the survey's pairs are there, the phone too. The first build's halves are cut from the survey's own pairs, since that build hasn't changed. I added two pairs of the book's game before and after this pass, showing the Pick Swing landing on the Crawler.
+They're in `<book folder>\evidence\ch29\pilot\look-after`, with a README comparing the two screen by screen and the tools that made them. All 21 of the survey's pairs are there, the phone too. The first build's halves are cut from the survey's own pairs, since that build hasn't changed. I added two pairs of the book's game before and after this pass, showing the Pick Swing landing on the Crawler.
 
 **Where the first build still reads better:**
 - Its smaller bubbles leave room in a fight with five enemies.

@@ -8,7 +8,7 @@ I've done everything the brief asks for, but `.\check.ps1` fails, on one contrac
 
 **What `.\check.ps1` said:** "check.ps1 FAILED: the windows-debug preset failed, as shown above, and nothing after it was run." In windows-debug, `tests.exe` ran 629 cases, 628 passed, and only that one failed. The other 10 CTest checks passed, `pictures` and `contracts` among them. Because `check.ps1` stopped there, I built windows-release and windows-asan by hand. In both, every CTest check but `tests` passed, and `tests.exe` with only that case left out passed 628 of 628, with no AddressSanitizer errors.
 
-**The pictures** are in `C:\LCPPBBG\WITH AI\pilot\out\ch21\shots\pictures`. They come from a run from seed 21, played with no window and no sound, choosing with the rules alone. Fights I didn't photograph were finished with the dev screen's commands.
+**The pictures** are in `<book folder>\pilot\out\ch21\shots\pictures`. They come from a run from seed 21, played with no window and no sound, choosing with the rules alone. Fights I didn't photograph were finished with the dev screen's commands.
 - `title.png` and `reward.png`.
 - `upper_*`, `middle_*`, `deep_*` and `boss_*`: each fight's start, the caver's blow crossing and landing, an enemy's blow crossing back, the next turn, and the win.
 - `deep_6_dim.png` and `deep_7_dark.png`: the table readable at Light 1 and Light 0.

@@ -37,7 +37,7 @@ Some findings need my decisions as the owner, and here they are.
   meeting, with the lamp still lit or after a stalled frame, put it right
   with the timing first, such as words that wait for the view to settle.
   Take before and after pictures of what you find, with the look check's
-  tools in `C:\LCPPBBG\WITH AI\evidence\ch31\look-check\wickstand\tools`,
+  tools in `<book folder>\evidence\ch31\look-check\wickstand\tools`,
   in a folder of your own in the system's temporary folder, and say
   where.
 - **1.8, a long crash log path on the title.** The title keeps the two

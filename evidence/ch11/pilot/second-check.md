@@ -57,10 +57,10 @@ These come from reading both contracts:
 - **Repeats:** ours allows `times` on any effect. The first build allows it on damage only.
 
 ## Files
-- `C:\LCPPBBG\WITH AI\pilot\tests\book\Chapter11Tests.cpp` (new)
-- `C:\LCPPBBG\WITH AI\pilot\tests\book\Chapter11DataTests.cpp` (new)
-- `C:\LCPPBBG\WITH AI\pilot\tests\CMakeLists.txt`: adds the two files to `book_tests`.
-- `C:\LCPPBBG\WITH AI\pilot\AGENTS.md`: `book_tests` now covers Chapter 11, plus a note on the skipped test and the failing one.
+- `<book folder>\pilot\tests\book\Chapter11Tests.cpp` (new)
+- `<book folder>\pilot\tests\book\Chapter11DataTests.cpp` (new)
+- `<book folder>\pilot\tests\CMakeLists.txt`: adds the two files to `book_tests`.
+- `<book folder>\pilot\AGENTS.md`: `book_tests` now covers Chapter 11, plus a note on the skipped test and the failing one.
 
 To check, after the developer shell:
 ```powershell

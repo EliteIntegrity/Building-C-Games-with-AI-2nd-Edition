@@ -1,6 +1,6 @@
 # The Polish Builder's Second Report, from John's Twelfth Playtest
 
-30 November 2026. The same builder, resumed with `polish-followup-1.md`, in `C:\LCPPBBG\WITH AI\pilot-polish`. The lead looked at its pictures, kept in `polish-pictures`. The trader's cards now have one painting size at the card's full width, and the gear boxes hold their words. The crowded pile's small cards hold their words but have lost their paintings, costs and kinds' colors. Rather than send it back again, the lead merged it and left that, and the mend page's paintings, for John's next playtest to judge. The harness's counters for this pass: 94 tool uses, about 70 minutes and 509,991 tokens. What it said, word for word:
+30 November 2026. The same builder, resumed with `polish-followup-1.md`, in `<book folder>\pilot-polish`. The lead looked at its pictures, kept in `polish-pictures`. The trader's cards now have one painting size at the card's full width, and the gear boxes hold their words. The crowded pile's small cards hold their words but have lost their paintings, costs and kinds' colors. Rather than send it back again, the lead merged it and left that, and the mend page's paintings, for John's next playtest to judge. The harness's counters for this pass: 94 tool uses, about 70 minutes and 509,991 tokens. What it said, word for word:
 
 ---
 

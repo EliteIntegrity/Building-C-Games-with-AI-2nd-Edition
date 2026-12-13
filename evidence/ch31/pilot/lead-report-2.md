@@ -40,4 +40,4 @@ In the final run, the new part of the browser check said: "at seed 1's offer, af
 
 No other agents ran.
 
-Everything is in `C:\LCPPBBG\WITH AI\evidence\ch31\pilot\lead\codex`, word for word: your message, a copy of Codex's report, my follow-up to the builder, its report, and my verdicts on each finding.
+Everything is in `<book folder>\evidence\ch31\pilot\lead\codex`, word for word: your message, a copy of Codex's report, my follow-up to the builder, its report, and my verdicts on each finding.

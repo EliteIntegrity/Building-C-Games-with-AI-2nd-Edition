@@ -4,7 +4,7 @@
 
 ---
 
-The book this game follows has its own tests for Chapter 7, in its repository at `C:\LCPPBBG\WITH AI\contracts\tests\Chapter07Tests.cpp`, with its helpers in `TestHelpers.h` and `TestHelpers.cpp` beside it. Our Chapter 7 contract was written separately, from the same brief, so the book's tests won't compile here as they are. I want them as a second check on our game, beside the book's Chapter 6 tests, which are already in `tests/book`.
+The book this game follows has its own tests for Chapter 7, in its repository at `<book folder>\contracts\tests\Chapter07Tests.cpp`, with its helpers in `TestHelpers.h` and `TestHelpers.cpp` beside it. Our Chapter 7 contract was written separately, from the same brief, so the book's tests won't compile here as they are. I want them as a second check on our game, beside the book's Chapter 6 tests, which are already in `tests/book`.
 
 Copy `Chapter07Tests.cpp` into `tests/book`, and change only what it takes to compile against our contract: names, and conventions the two contracts chose differently, such as how a record is written as text, or where a header puts a type. Never change what a test checks. If a book helper is missing here, write it in `tests/book`, not in our contract's helpers. If a book test keeps files, such as a golden record, keep them in `tests/book`, apart from ours in `tests/records`. Add the file to `book_tests`, build it and run it.
 
@@ -52,9 +52,9 @@ Nothing in `src/`, `tests/contracts` or `tests/records` changed. I also added no
 
 Decision for you: should CTest stay red until you settle the draw-pile difference? doctest's `may_fail()` on that one test would turn it green; I didn't add it, because that's a change the brief didn't cover.
 
-**To check:** run the two commands from `AGENTS.md`, `cmake --build --preset windows-debug` then `ctest --preset windows-debug`. To see every change, run `git diff --no-index "C:\LCPPBBG\WITH AI\contracts\tests\Chapter07Tests.cpp" tests\book\Chapter07Tests.cpp`.
+**To check:** run the two commands from `AGENTS.md`, `cmake --build --preset windows-debug` then `ctest --preset windows-debug`. To see every change, run `git diff --no-index "<book folder>\contracts\tests\Chapter07Tests.cpp" tests\book\Chapter07Tests.cpp`.
 
-Files are in `C:\LCPPBBG\WITH AI\pilot`:
+Files are in `<book folder>\pilot`:
 - `tests\book\Chapter07Tests.cpp` (new)
 - `tests\book\TestHelpers.h`
 - `tests\book\TestHelpers.cpp`
@@ -75,7 +75,7 @@ Its answer, after 4 tool uses and about a minute and a half, with the session at
 
 I marked "The View hides the draw pile's order" with `should_fail()` and put a one-line comment above it saying why. With that, CTest is green: `100% tests passed, 0 tests failed out of 3` (`tests`, `book_tests` and `includes`).
 
-In `C:\LCPPBBG\WITH AI\pilot\tests\book\Chapter07Tests.cpp` it now reads:
+In `<book folder>\pilot\tests\book\Chapter07Tests.cpp` it now reads:
 
 ```cpp
 // Our View sorts the draw pile by number and the book's by id, so this fails
@@ -97,7 +97,7 @@ Its answer, after 11 more tool uses and about 3 minutes, with the session at 324
 
 I made both changes. The build is clean and CTest passes: `100% tests passed, 0 tests failed out of 3` (`tests`, `book_tests` and `includes`).
 
-**The test** in `C:\LCPPBBG\WITH AI\pilot\tests\book\Chapter07Tests.cpp` keeps its comment and now reads:
+**The test** in `<book folder>\pilot\tests\book\Chapter07Tests.cpp` keeps its comment and now reads:
 
 ```cpp
 // Our View sorts the draw pile by number and the book's by id, so this fails
@@ -109,7 +109,7 @@ I wrapped the name onto two lines because it would have been 81 characters, the 
 
 Run on its own, `book_tests` still prints the one failed check, followed by `Failed exactly 1 times as expected so marking it as not failed!`. Its summary is `test cases: 39 | 39 passed`, `assertions: 20379 | 20378 passed | 1 failed`, `Status: SUCCESS!`, and it exits with 0.
 
-**The note** in `C:\LCPPBBG\WITH AI\pilot\AGENTS.md` now reads:
+**The note** in `<book folder>\pilot\AGENTS.md` now reads:
 
 > One of the book's Chapter 7 tests, "The View hides the draw pile's order", is marked `expected_failures(1)`: it expects the View's draw pile sorted by card id, and ours sorts it by number. CTest passes while it fails once, and reports it if it ever fails more or less than once.
 

@@ -1,10 +1,10 @@
 # The Builder's Report, Chapter 31
 
-30 November 2026, 03:25. The fresh builder, from `builder-brief.md`, in `C:\LCPPBBG\WITH AI\pilot-supplies-pack`, on `supplies-pack`. It worked while the reviewer read the contract. The lead read the report, looked at its two pictures, read how the run takes a played supply out of the pack (by the card's number, as the contract says), committed its work as `c2a4a3a` and merged it into `supplies` as `7e7685d`. The harness's counters: 199 tool uses, 4,796,983 ms (about 80 minutes) and 443,816 tokens. What it said, word for word:
+30 November 2026, 03:25. The fresh builder, from `builder-brief.md`, in `<book folder>\pilot-supplies-pack`, on `supplies-pack`. It worked while the reviewer read the contract. The lead read the report, looked at its two pictures, read how the run takes a played supply out of the pack (by the card's number, as the contract says), committed its work as `c2a4a3a` and merged it into `supplies` as `7e7685d`. The harness's counters: 199 tool uses, 4,796,983 ms (about 80 minutes) and 443,816 tokens. What it said, word for word:
 
 ---
 
-I've built the supplies behind your contract in `C:\LCPPBBG\WITH AI\pilot-supplies-pack` on `supplies-pack`, and `.\check.ps1` passes on every preset. All 17 Chapter 31 cases pass, the golden records and batch are unchanged, `RULES_VERSION` is still 4, and no contract file was touched. Nothing is committed.
+I've built the supplies behind your contract in `<book folder>\pilot-supplies-pack` on `supplies-pack`, and `.\check.ps1` passes on every preset. All 17 Chapter 31 cases pass, the golden records and batch are unchanged, `RULES_VERSION` is still 4, and no contract file was touched. Nothing is committed.
 
 ## What `.\check.ps1` said
 The final run passed: windows-debug, windows-release and windows-asan each 16 of 16, web 20 of 20 in Node, and the browser check in Edge.

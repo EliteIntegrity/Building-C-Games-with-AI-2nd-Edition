@@ -1,8 +1,8 @@
 # Codex's Session, Part 3's Review
 
-26 November 2026. John ran Codex, GPT-6.2 Sol, on `C:\LCPPBBG\WITH AI\pilot` with `review-brief.md`, word for word. It wrote one file, `docs/reviews/part3.md`, kept beside this note as `codex-report.md`, and changed nothing else. Its closing message, as John passed it on:
+26 November 2026. John ran Codex, GPT-6.2 Sol, on `<book folder>\pilot` with `review-brief.md`, word for word. It wrote one file, `docs/reviews/part3.md`, kept beside this note as `codex-report.md`, and changed nothing else. Its closing message, as John passed it on:
 
-> Completed the independent Part 3 review in pilot. The only worktree change is [docs/reviews/part3.md](C:/LCPPBBG/WITH AI/pilot/docs/reviews/part3.md).
+> Completed the independent Part 3 review in pilot. The only worktree change is [docs/reviews/part3.md](<book folder>/pilot/docs/reviews/part3.md).
 >
 > The report contains 12 findings. Two are marked must fix. An interrupted autosave can destroy the previous save, and the full-lamp camp rule can make an existing run fail replay without a version change.
 >

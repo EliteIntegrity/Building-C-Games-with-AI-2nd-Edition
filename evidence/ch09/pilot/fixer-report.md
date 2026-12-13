@@ -10,14 +10,14 @@ I fixed the report's one **should fix** (finding 3) and left its four **could fi
 
 I added two test files and listed them in the `tests` target:
 
-- **`C:\LCPPBBG\WITH AI\pilot\tests\engine\StarterFightTests.cpp`**, with five test cases:
+- **`<book folder>\pilot\tests\engine\StarterFightTests.cpp`**, with five test cases:
   - the foes' names, and that each name finds its foe again;
   - each foe's enemies;
   - the setup `starterFight()` makes;
   - that every foe's fight passes `checkSetup()` with the real data;
   - that the game's fight against the Crawler from seed 7 replays the golden record to the hash in `first_fight.hash`.
-- **`C:\LCPPBBG\WITH AI\pilot\tests\engine\ProblemTextTests.cpp`**, with one test case: `problemText()` for a problem with an entry and for one without.
-- **`C:\LCPPBBG\WITH AI\pilot\tests\CMakeLists.txt`** lists both files. A two-line comment says the tests in `contracts/` are yours and our own tests go in `engine/`.
+- **`<book folder>\pilot\tests\engine\ProblemTextTests.cpp`**, with one test case: `problemText()` for a problem with an entry and for one without.
+- **`<book folder>\pilot\tests\CMakeLists.txt`** lists both files. A two-line comment says the tests in `contracts/` are yours and our own tests go in `engine/`.
 
 `tests.exe` now has 123 test cases and 4,115 assertions, up from 117 and 4,073. Nothing in `src/`, `tests/contracts/`, `docs/` or `AGENTS.md` changed.
 

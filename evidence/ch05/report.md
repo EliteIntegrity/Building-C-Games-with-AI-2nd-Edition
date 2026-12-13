@@ -7,7 +7,7 @@ A fresh Claude instance (Claude Opus 5.5, as a Claude Code subagent), given only
 I've built the Wickdown skeleton on `main`. Both presets build with no warnings under `/W4 /WX`, all tests pass, and I ran each program to check it. Nothing is committed or staged.
 
 ## What I made or changed
-Everything is under `C:\LCPPBBG\WITH AI\game`.
+Everything is under `<book folder>\game`.
 - **rules** (`src\rules\Catalog.cpp`, `Fight.cpp`, `CMakeLists.txt`): the code behind the contract. I didn't change any of the five headers, not even their private parts. The library isn't linked to SDL. I tried adding an SDL include there and the build stopped with "Cannot open include file", then I took it out.
 - **platform** (`src\platform\App.h`, `Window.h`, `Window.cpp`, `MainCallbacks.cpp`): SDL's four main callbacks instead of a loop. The window is called "Wickdown" and is letterboxed at 1280 by 720, with black bars and the old dark blue-gray game area. Mouse and touch positions are converted to game units.
 - **game** (`src\game\main.cpp`, `DebugFight.h`, `DebugFight.cpp`): builds `Wickdown.exe`. It shows the fight in SDL's debug text: the turn, both healths, the last 8 events and an End Turn button that calls `Fight::apply()`. Escape quits.

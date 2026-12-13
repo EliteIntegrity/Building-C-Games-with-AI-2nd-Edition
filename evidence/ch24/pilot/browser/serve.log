@@ -1,4 +1,4 @@
-10 serving C:\LCPPBBG\WITH AI\pilot-web\out\build\web\Wickdown on http://127.0.0.1:8124/
+10 serving <book folder>\pilot-web\out\build\web\Wickdown on http://127.0.0.1:8124/
 5401 200 /index.html raw=40387 sent=8733 encoding=gzip
 5419 200 /data/cards.json raw=49415 sent=5003 encoding=gzip
 5420 200 /data/discoveries.json raw=4858 sent=1564 encoding=gzip

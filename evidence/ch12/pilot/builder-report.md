@@ -49,9 +49,9 @@ The contract's tests pin both enemies' numbers, so any of these is your change t
 ## How to check
 1. Build and run `ctest --preset windows-debug` as AGENTS.md shows; all four tests should pass.
 2. In the game, choose the Swarm Mother and end three turns: the two new Bats have "Arrived" tabs. Let her call twice to see the narrower boxes.
-3. "Next: won't act" can't happen in these four fights: her Bats arrive during the enemies' turn and plan as the next turn starts. Pictures 05 to 08 in `C:\LCPPBBG\WITH AI\pilot\out\ch12\pictures` show it, using a made-up card that calls a Bat during your turn.
+3. "Next: won't act" can't happen in these four fights: her Bats arrive during the enemies' turn and plan as the next turn starts. Pictures 05 to 08 in `<book folder>\pilot\out\ch12\pictures` show it, using a made-up card that calls a Bat during your turn.
 
-The throwaway harnesses, variant data and hand-played saves are all in `C:\LCPPBBG\WITH AI\pilot\out\ch12`, which git ignores. I made them in this job, so delete them whenever you like.
+The throwaway harnesses, variant data and hand-played saves are all in `<book folder>\pilot\out\ch12`, which git ignores. I made them in this job, so delete them whenever you like.
 
 ## A Note on the Counters
 

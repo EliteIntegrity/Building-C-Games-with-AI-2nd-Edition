@@ -9,7 +9,7 @@ Everything in the brief and your three follow-ups is done, but `.\check.ps1` in 
 ## The failing contract test
 **Why it fails:** "After a hard fight come more silver, a find, and the offer" gives the hero every find but Glowstone. The new data includes Blasting Caps ("Start each fight by dealing 4 damage to every enemy"). That kills both of the test's 3-health husks as the hard fight starts. The run goes straight to its rewards, so the test's first `play 0 0` is refused. Each branch passed alone because the run's branch never had Blasting Caps. I checked each of the new finds that act as a fight starts, plus Tally Stick: only Blasting Caps causes it.
 
-**The fix I'm proposing (needs your OK):** the test keeps only three of the data's finds (Spare Wick, Old Helmet, Glowstone), so whatever `data/` holds later can't break it. It's one file, in `C:\LCPPBBG\WITH AI\pilot-table\out\seams\reward-test.patch`, and it applies cleanly with `git apply`. The hash list needs rewriting with it.
+**The fix I'm proposing (needs your OK):** the test keeps only three of the data's finds (Spare Wick, Old Helmet, Glowstone), so whatever `data/` holds later can't break it. It's one file, in `<book folder>\pilot-table\out\seams\reward-test.patch`, and it applies cleanly with `git apply`. The hash list needs rewriting with it.
 
 ## What I built
 - **Undo reaches the game.** The debug fight screen has a take-back kind, and a practice fight carries it out (Undo and Ctrl+Z both work). In a run, Undo is greyed out with "Every play in a run stands." and Ctrl+Z does nothing.
@@ -23,7 +23,7 @@ Everything in the brief and your three follow-ups is done, but `.\check.ps1` in 
 - **Runner:** `runner run <save>` replays a run's save and prints its hash. It matched the harness's hash, and the runner check now covers it without a golden record.
 
 ## Your three follow-ups
-1. **Card names fit, by layout.** The cost badge is 24 instead of 28 and the name gets 118 units, so "Sledgehammer+" and "Trim the Wick" fit on one line. A longer name takes two Tiny lines, and the picture gives up the 12 units, so the text area stays where it was. The padding is 7, so "Attack, Used up" fits. A new test checks every card in the data at hand size, and a picture with the real font is at `C:\LCPPBBG\WITH AI\pilot-table\out\seams\pictures\00-cards.png`.
+1. **Card names fit, by layout.** The cost badge is 24 instead of 28 and the name gets 118 units, so "Sledgehammer+" and "Trim the Wick" fit on one line. A longer name takes two Tiny lines, and the picture gives up the 12 units, so the text area stays where it was. The padding is 7, so "Attack, Used up" fits. A new test checks every card in the data at hand size, and a picture with the real font is at `<book folder>\pilot-table\out\seams\pictures\00-cards.png`.
 2. **Design-card test** now has the new Flare and Night Eyes texts.
 3. **"The" names:** handled by the same naming change. The data builder's "The Unlit" shows as "The Unlit" alone and "the Unlit" mid-sentence.
 

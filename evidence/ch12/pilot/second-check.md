@@ -63,7 +63,7 @@ One caveat: in "Chances and rules load from the JSON", the book's test checks th
 ## How to check
 Build as `AGENTS.md` shows, then run `ctest --preset windows-debug`. To see just these 22, run `.\out\build\windows-debug\book_tests.exe --source-file=*Chapter12*`. `AGENTS.md` doesn't mention the five failures yet. Once you've decided each one, by taking the book's rule (as with Gear in Chapter 11) or by marking it (as with Chapter 7's expected failure), I can record it.
 
-Files are in `C:\LCPPBBG\WITH AI\pilot\`:
+Files are in `<book folder>\pilot\`:
 - `tests\book\Chapter12Tests.cpp` (new)
 - `tests\book\Chapter12DataTests.cpp` (new)
 - `tests\book\TestHelpers.h`

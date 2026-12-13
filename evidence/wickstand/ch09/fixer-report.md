@@ -61,5 +61,5 @@ I added notes to `AGENTS.md` on the new contract kinds, the card test, the `||` 
 To check my work, run `.\check.cmd`. To rerun the 1.2 probe, put the stand-in's folder first on PATH and set `VSCMD_ARG_TGT_ARCH=x64`. The stand-in is `<scratchpad>\fakebin\cmake.exe`, and the committed script is beside it as `old_check.cmd`.
 
 New files (untracked):
-- `C:\LCPPBBG\WITH AI\wickstand\tests\look_words_tests.cpp`
-- the planted files under `C:\LCPPBBG\WITH AI\wickstand\tests\contract\src` and `C:\LCPPBBG\WITH AI\wickstand\tests\contract\tests`
+- `<book folder>\wickstand\tests\look_words_tests.cpp`
+- the planted files under `<book folder>\wickstand\tests\contract\src` and `<book folder>\wickstand\tests\contract\tests`

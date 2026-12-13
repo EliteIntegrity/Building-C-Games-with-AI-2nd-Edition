@@ -61,4 +61,4 @@ Every number is a placeholder for Chapter 27.
 ## For `AGENTS.md` after the merge
 A card's text must fit four lines of 23 characters on a full-size card, and 18 characters per line in a six-card hand. A trick's intention shows its first effect's number.
 
-The harness and checker are in `C:\LCPPBBG\WITH AI\game-content\out\content-check\`. It's git-ignored, so delete it whenever you like. Nothing is committed.
+The harness and checker are in `<book folder>\game-content\out\content-check\`. It's git-ignored, so delete it whenever you like. Nothing is committed.

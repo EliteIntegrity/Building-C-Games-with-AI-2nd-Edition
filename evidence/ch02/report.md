@@ -6,7 +6,7 @@ A fresh Claude instance (Claude Opus 5.5, as a Claude Code subagent), given only
 
 I've made the program, built it two ways, and run it. The window opens titled "Cave Deckbuilder" with a dark background, and both Escape and the close button close it. I haven't committed anything.
 
-**What I made** (in `C:\LCPPBBG\WITH AI\game`)
+**What I made** (in `<book folder>\game`)
 - `CMakeLists.txt` (new): builds `CaveDeckbuilder.exe` as C++20 using only the SDL3 package in `third_party/SDL3/cmake`. It copies `SDL3.dll` next to the program after each build.
 - `src\main.cpp` (new): the program itself. It opens a 1280 by 720 window, fills it with a dark blue-grey every frame, and quits on Escape or the close button.
 - `AGENTS.md` (changed): I added a "Building and Running" section at the end, as the standing orders ask. It covers Visual Studio, the terminal commands, where the program ends up, and that the SDL3 package is x64 only.
@@ -24,14 +24,14 @@ Every line is 80 characters or less, `main` has its one-sentence comment, and th
 - **AGENTS.md commands:** I ran the commands exactly as they're written there, starting from an empty `build` folder, and they work.
 
 **How to run it yourself**
-- **Quickest:** double-click `C:\LCPPBBG\WITH AI\game\build\Debug\CaveDeckbuilder.exe`. I left my build there; git ignores `build`.
+- **Quickest:** double-click `<book folder>\game\build\Debug\CaveDeckbuilder.exe`. I left my build there; git ignores `build`.
 - **Visual Studio:**
-  1. Choose File > Open > Folder and pick `C:\LCPPBBG\WITH AI\game`.
+  1. Choose File > Open > Folder and pick `<book folder>\game`.
   2. Wait for "CMake generation finished".
   3. Choose `CaveDeckbuilder.exe` as the startup item and press F5.
 - **Terminal:** open "Developer PowerShell for VS 2026" and run:
   ```
-  cd "C:\LCPPBBG\WITH AI\game"
+  cd "<book folder>\game"
   cmake -S . -B build
   cmake --build build
   .\build\Debug\CaveDeckbuilder.exe

@@ -68,7 +68,7 @@ I went straight to the brief, so I skipped HANDOFF's "explain one part and wait"
 
 The local server is stopped and no Edge processes are left. My browser driver, server and size tools are in the scratchpad. `cdp.mjs` and `scenario.mjs` are the reusable ones, worth adding to `tools` if you want them kept.
 
-Files are in C:\LCPPBBG\WITH AI\wickstand:
+Files are in <book folder>\wickstand:
 - `src/app/page.html.in` (new)
 - `CMakePresets.json`
 - `CMakeLists.txt`

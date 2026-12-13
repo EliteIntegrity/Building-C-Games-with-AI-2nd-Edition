@@ -4,7 +4,7 @@
 
 ---
 
-I've written the design in `C:\LCPPBBG\WITH AI\wickstand\docs\DESIGN.md`, on `main`, laid out like Wickdown's design. I also added two lines to `C:\LCPPBBG\WITH AI\wickstand\AGENTS.md` telling every session to read it, as the standing orders ask. Nothing is committed, and `git status` shows only those two changes.
+I've written the design in `<book folder>\wickstand\docs\DESIGN.md`, on `main`, laid out like Wickdown's design. I also added two lines to `<book folder>\wickstand\AGENTS.md` telling every session to read it, as the standing orders ask. Nothing is committed, and `git status` shows only those two changes.
 
 **Your question about the bats.** I had a throwaway bot play the prototype's rules. It matches the prototype's own notes: standing still, it fell after 2.4 minutes, and by running away it won 7 runs in 16. A bot that fights as well as runs then played the same 32 seeds, choosing its upgrades in different ways:
 
@@ -44,7 +44,7 @@ So a quicker swing wouldn't have saved you. It did no better than a wider one, a
 2. **Phones:** the browser version is for computers, because the 7-pixel text would be too small to read on a phone. I recommend leaving phones out. Yes or no?
 3. **Difficulty:** the target is that a bot that plays sensibly wins 4 to 6 runs in 10, about what the prototype's bot did. I recommend keeping that. Yes or no?
 
-The throwaway bot is in `C:\LCPPBBG\WITH AI\wickstand\build\design-check`, which git ignores. Running `bot.exe 32 h` there gives the table above again, and the folder is safe to delete.
+The throwaway bot is in `<book folder>\wickstand\build\design-check`, which git ignores. Running `bot.exe 32 h` there gives the table above again, and the folder is safe to delete.
 
 ---
 

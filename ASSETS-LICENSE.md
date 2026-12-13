@@ -34,7 +34,7 @@ The pictures were made with an AI image tool, from the art orders Chapter 21 tel
 
 The sounds were made from mathematical models, in Python, under my direction, with Claude Code's help. No recordings, performers, third-party samples or generative-audio services were used.
 
-The music was composed under my direction by Claude, driving Ableton Live from Python scripts, and played by Live's software instruments, as Chapter 20 tells.
+The music was composed under my direction by Claude, driving Ableton Live from Python scripts. It was played partly by Live's software instruments and partly with sounds made in code, as Chapter 20 tells.
 
 ## Everything else in this repository
 

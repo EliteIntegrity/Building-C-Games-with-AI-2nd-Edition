@@ -66,7 +66,7 @@ To prove the tests, I put throwaway code behind the declarations and all nine pa
 
 I didn't stop for the handover's explain-back first task, since the brief was the job.
 
-Files are in `C:\LCPPBBG\WITH AI\pilot`:
+Files are in `<book folder>\pilot`:
 - `docs\PLATFORM.md`
 - `src\platform\Browser.h`
 - `src\screen\Device.h`

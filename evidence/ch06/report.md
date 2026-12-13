@@ -34,7 +34,7 @@ So the discard pile becomes the new draw pile in the order its cards were discar
 ## How I checked it
 - **Builds and tests:** both presets build with every warning treated as an error, and `ctest` passes in both: 17 test cases, 116 checks, plus the include check.
 - **Runner:** its output shows the deck coming round again in order on turn 3.
-- **Screen:** I drew it to pictures with a throwaway program while clicking through a whole fight: choosing and putting back, three hits, running out of Stamina, three Braces, Guard running out, the kill, the win and Start Again. Starting again gives exactly the opening screen. The 16 pictures are in `C:\LCPPBBG\WITH AI\game\out\shots\pictures`; git ignores that folder, so delete it when you like.
+- **Screen:** I drew it to pictures with a throwaway program while clicking through a whole fight: choosing and putting back, three hits, running out of Stamina, three Braces, Guard running out, the kill, the win and Start Again. Starting again gives exactly the opening screen. The 16 pictures are in `<book folder>\game\out\shots\pictures`; git ignores that folder, so delete it when you like.
 - **The real game:** `Wickdown.exe` started off-screen in both builds and was still running after three seconds.
 - **Style:** no line is over 80 characters, and the largest file is 398 lines.
 

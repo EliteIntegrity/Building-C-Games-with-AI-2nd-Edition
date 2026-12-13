@@ -33,7 +33,7 @@ fix**. Say nothing about style the standing orders don't ask for. If
 something in the change is done well and might look odd, say so, so nobody
 "fixes" it.
 
-Write the report to `docs/reviews/[name].md`, then stop. Another instance
+Write the report to `docs/reviews/[name].md`, then stop. Another session
 will read it and make the fixes.
 
 ---

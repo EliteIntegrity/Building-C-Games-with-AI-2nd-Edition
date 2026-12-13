@@ -1,6 +1,6 @@
 # The Contract Writer's Report, Chapter 6 (Pilot)
 
-18 November 2026. A fresh Claude instance (Claude Opus 5.5, as a Claude Code subagent), given only the game as Chapter 5 left it, in `C:\LCPPBBG\WITH AI\pilot` on the branch `pilot`, its standing orders, and `contract-brief.md`. The harness's counters at its hand-back stood at 71 tool uses, 406,149 tokens and 2,668,875 ms, about 44 minutes. What it said, word for word:
+18 November 2026. A fresh Claude instance (Claude Opus 5.5, as a Claude Code subagent), given only the game as Chapter 5 left it, in `<book folder>\pilot` on the branch `pilot`, its standing orders, and `contract-brief.md`. The harness's counters at its hand-back stood at 71 tool uses, 406,149 tokens and 2,668,875 ms, about 44 minutes. What it said, word for word:
 
 ---
 
@@ -45,4 +45,4 @@ To check that the tests are right, I wrote a throwaway implementation in my own 
 5. **The draw pile's order** is now in the fight's state, which the View must later hide. Until the View exists, nothing stops the debug screen from showing it.
 
 ## How to check
-Run `git status` in `C:\LCPPBBG\WITH AI\pilot`. Then build with the preset commands in `AGENTS.md` and expect the three link errors above. `ctest --preset windows-debug` reports the include check as passed and `tests` as "Not Run". The preset's build folder, `out/build/windows-debug`, is still there. I didn't change `AGENTS.md`, since I learned nothing new about building.
+Run `git status` in `<book folder>\pilot`. Then build with the preset commands in `AGENTS.md` and expect the three link errors above. `ctest --preset windows-debug` reports the include check as passed and `tests` as "Not Run". The preset's build folder, `out/build/windows-debug`, is still there. I didn't change `AGENTS.md`, since I learned nothing new about building.

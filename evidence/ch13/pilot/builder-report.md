@@ -47,7 +47,7 @@ The runner check now replays every record to its hash. It also fails on a record
 2. Read `git diff` and the new files.
 3. In Git Bash, `sha256sum -c tests/contracts.sha256` confirms the list independently.
 
-Changed files are all in `C:\LCPPBBG\WITH AI\pilot`:
+Changed files are all in `<book folder>\pilot`:
 - AGENTS.md
 - CMakeLists.txt
 - CMakePresets.json

@@ -150,7 +150,7 @@ I've written the four files you asked for. I haven't changed any code or committ
 
 **What changed**
 
-- `C:\LCPPBBG\WITH AI\game\docs\ARCHITECTURE.md` (new): the map, with your answers applied. It covers:
+- `<book folder>\game\docs\ARCHITECTURE.md` (new): the map, with your answers applied. It covers:
   - the parts and programs: what each does, what each may use, and a rough size
   - where the parts meet
   - one Choice, from click to screen
@@ -159,13 +159,13 @@ I've written the four files you asked for. I haven't changed any code or committ
   - the tests
   - the folders
   - which chapter brings each part
-- `C:\LCPPBBG\WITH AI\game\docs\DECISIONS.md` (new): 15 decisions, each dated 2026-11-10 and each with its reason. Where you changed my proposal, the entry says what it replaced. Where you gave a reason, I used yours. You didn't give one for card text, the names, the code style, where the tuning table lives, or the shared-header rule, so for those I wrote the reason I'd give. Please check them.
-- `C:\LCPPBBG\WITH AI\game\AGENTS.md`:
+- `<book folder>\game\docs\DECISIONS.md` (new): 15 decisions, each dated 2026-11-10 and each with its reason. Where you changed my proposal, the entry says what it replaced. Where you gave a reason, I used yours. You didn't give one for card text, the names, the code style, where the tuning table lives, or the shared-header rule, so for those I wrote the reason I'd give. Please check them.
+- `<book folder>\game\AGENTS.md`:
   - two new rules: shared headers change only with your OK, and no one edits a contract to make it pass
   - a "Code Style" section
   - a "How the Code Is Laid Out" section, which points to the three docs and lists the dependency rules
   - the test command, under "Building and Running"
-- `C:\LCPPBBG\WITH AI\game\docs\DESIGN.md`: the additions below, all in "Rules for the Rules".
+- `<book folder>\game\docs\DESIGN.md`: the additions below, all in "Rules for the Rules".
 
 **Exactly what I added to DESIGN.md**
 
@@ -204,11 +204,11 @@ It took 4 minutes, 21 tool uses and about 35,000 more tokens (353,000 in the who
 
 All five corrections and both yeses are in, in the same four files. I haven't changed any code or committed anything.
 
-**`C:\LCPPBBG\WITH AI\game\docs\DESIGN.md`**
+**`<book folder>\game\docs\DESIGN.md`**
 - The moments list now says "for finds, Gear and enemies to hook into".
 - In "A Run", the health bullet now reads: "**Health carries over** between fights. The caver starts with 50 health. The run ends at 0 health, ..."
 
-**`C:\LCPPBBG\WITH AI\game\docs\ARCHITECTURE.md`**
+**`<book folder>\game\docs\ARCHITECTURE.md`**
 1. **The catalog:**
    - "What the Table Means" now says the screen and the bot may read the catalog, since what's printed on a card is no secret. What's off limits is the fight beyond its View.
    - The View carries ids. Names, costs and texts come from the catalog.
@@ -221,11 +221,11 @@ All five corrections and both yeses are in, in the same four files. I haven't ch
 3. **Contracts:** the test table now says Chapters 5, 6, 7 and 11.
 4. **Name:** the `game` row calls the program `Wickdown.exe`.
 
-**`C:\LCPPBBG\WITH AI\game\AGENTS.md`**
+**`<book folder>\game\AGENTS.md`**
 - `bot` and `screen` may now use the catalog. A new paragraph after the list says what the catalog is, that both may read it, and that the fight beyond its View is off limits. The old "never reads the content tables" line is gone.
 - The tests now arrive in Chapter 5.
 
-**`C:\LCPPBBG\WITH AI\game\docs\DECISIONS.md`**
+**`<book folder>\game\docs\DECISIONS.md`**
 - There's a new entry after "The View": "The screen and the bot may read the catalog", with your reason. That makes 16 decisions.
 
 **Left alone, in case you want them to match**

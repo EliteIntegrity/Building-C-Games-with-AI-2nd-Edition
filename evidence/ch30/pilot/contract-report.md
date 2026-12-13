@@ -4,7 +4,7 @@
 
 ---
 
-I've written the Chapter 30 contract, uncommitted, in C:\LCPPBBG\WITH AI\pilot. It took about four and a half hours, not the two and a half you aimed for. `.\check.ps1` stops where a contract job should: in windows-debug, 15 of 16 CTest entries pass and only `tests` fails, with 13 cases (list below). All four presets build, and every check other than the two test programs passes in each, the web's included. `book_tests` passes 197 and fails 0, as before. No golden record or batch changed.
+I've written the Chapter 30 contract, uncommitted, in <book folder>\pilot. It took about four and a half hours, not the two and a half you aimed for. `.\check.ps1` stops where a contract job should: in windows-debug, 15 of 16 CTest entries pass and only `tests` fails, with 13 cases (list below). All four presets build, and every check other than the two test programs passes in each, the web's included. `book_tests` passes 197 and fails 0, as before. No golden record or batch changed.
 
 ## What the contract says
 `docs/SHIP.md` is the new rules document, added to the hash list. `docs/PLATFORM.md`, `docs/DESIGN.md`, `docs/WORDS.md` and `docs/WEB.md` are updated, and so are the architecture, decisions, handover, part READMEs and map.
@@ -49,7 +49,7 @@ The owners table is at the end of `AGENTS.md`, which is now exactly 200 lines, t
 2. The Windows release must start on a computer without Visual Studio. That needs the Visual C++ runtime, either linked in or its DLLs copied from Visual Studio's redist folder. Which?
 3. SDL3_ttf.dll may bundle a library, such as plutosvg, whose licence isn't anywhere on this computer. `SHIP.md` tells the script to stop and name it rather than guess.
 
-Files are in C:\LCPPBBG\WITH AI\pilot:
+Files are in <book folder>\pilot:
 - docs\SHIP.md
 - tests\contracts\Chapter30Tests.cpp
 - tests\contracts\Chapter30ShipTests.cpp

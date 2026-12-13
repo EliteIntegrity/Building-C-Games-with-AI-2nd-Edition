@@ -24,7 +24,7 @@ The job is done: the dev screen, its three commands on the run, saving the recor
 
 Decisions 16–18 are in `docs/DECISIONS.md`. `AGENTS.md` has a new "Finding a Bug" section, and both it and `docs/ARCHITECTURE.md` are updated.
 
-**How to check:** run `.\check.cmd`. In the Debug build, press F1, save a record, then run `.\replay.exe records\<the name shown>` from `out\build\windows-debug`; it should print the fingerprint the dev screen showed. I also started the real game unseen and silent for four seconds and closed it again. My scratch files are in `C:\LCPPBBG\WITH AI\wickstand\out\build\scratch\ch14`.
+**How to check:** run `.\check.cmd`. In the Debug build, press F1, save a record, then run `.\replay.exe records\<the name shown>` from `out\build\windows-debug`; it should print the fingerprint the dev screen showed. I also started the real game unseen and silent for four seconds and closed it again. My scratch files are in `<book folder>\wickstand\out\build\scratch\ch14`.
 
 ## A Note on the Counters
 

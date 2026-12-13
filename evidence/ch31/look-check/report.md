@@ -36,5 +36,5 @@ A parallel agent did this half; I checked its run-end pairs and the crash-log ti
 - **What I'd do:** the crash-log line is 1,014 of 1,280 pixels wide, in capitals including the path, so it breaks the title's narrow centred column. It's optional and only seen after a crash. Splitting it into "Last time the game stopped on an error." and "Its log is …" would take about 15 to 25 lines in the look's files and its test, and no recorded run changes.
 
 Nothing was downloaded, nothing went to the Desktop, nothing in `C:\_tools` changed, and the work used at most 6 processors. Each game's folder has its pairs, a README, a pixel-difference report, the extra pictures and the tools that drew them:
-- C:\LCPPBBG\WITH AI\evidence\ch31\look-check\wickdown
-- C:\LCPPBBG\WITH AI\evidence\ch31\look-check\wickstand
+- <book folder>\evidence\ch31\look-check\wickdown
+- <book folder>\evidence\ch31\look-check\wickstand

@@ -4,7 +4,7 @@
 
 ---
 
-The book this game follows has its own tests for Chapter 6, in its repository at `C:\LCPPBBG\WITH AI\contracts\ch06\tests\Chapter06Tests.cpp`, with its helpers in `TestHelpers.h` and `TestHelpers.cpp` beside it. Our Chapter 6 contract was written separately, from the same brief, so the book's tests won't compile here as they are. I want them as a second check on our game.
+The book this game follows has its own tests for Chapter 6, in its repository at `<book folder>\contracts\ch06\tests\Chapter06Tests.cpp`, with its helpers in `TestHelpers.h` and `TestHelpers.cpp` beside it. Our Chapter 6 contract was written separately, from the same brief, so the book's tests won't compile here as they are. I want them as a second check on our game.
 
 Copy `Chapter06Tests.cpp` into a new folder, `tests/book`, and change only what it takes to compile against our contract: names, and conventions the two contracts chose differently, such as where `describe()` lives or the number a card's numbering starts from. Never change what a test checks. If a book helper is missing here, write it in `tests/book`, not in our contract's helpers. Add the folder to the build as a test program of its own, `book_tests`, which CTest runs beside the others. Then build it and run it.
 
@@ -50,12 +50,12 @@ All 12 of the book's Chapter 6 tests pass against our game, with 90 of 90 checks
 The card numbering you mentioned didn't need a change: the book counts cards from 1 and ours from 0, but none of the book's Chapter 6 tests read a card's number.
 
 **Files:**
-- New, in `C:\LCPPBBG\WITH AI\pilot\tests\book\`: `Chapter06Tests.cpp`, `TestHelpers.h`, `TestHelpers.cpp`.
-- `C:\LCPPBBG\WITH AI\pilot\tests\CMakeLists.txt`: the new `book_tests` program, which CTest runs.
-- `C:\LCPPBBG\WITH AI\pilot\CMakeLists.txt`: only the opening comment, which counted three programs.
-- `C:\LCPPBBG\WITH AI\pilot\AGENTS.md`: the build section now names four programs and says CTest runs `book_tests.exe`. The standing orders ask for notes like this for the next session.
+- New, in `<book folder>\pilot\tests\book\`: `Chapter06Tests.cpp`, `TestHelpers.h`, `TestHelpers.cpp`.
+- `<book folder>\pilot\tests\CMakeLists.txt`: the new `book_tests` program, which CTest runs.
+- `<book folder>\pilot\CMakeLists.txt`: only the opening comment, which counted three programs.
+- `<book folder>\pilot\AGENTS.md`: the build section now names four programs and says CTest runs `book_tests.exe`. The standing orders ask for notes like this for the next session.
 - Nothing in `src/`, `tests/contracts/` or the book's repository changed.
 
 `docs/ARCHITECTURE.md` still says the tests are one console program. I left it alone because it's your map of the code.
 
-**To check:** in the developer PowerShell, run `cmake --build --preset windows-debug`, then `ctest --preset windows-debug`. To see every change to the book's file in one place, run `git diff --no-index "C:\LCPPBBG\WITH AI\contracts\ch06\tests\Chapter06Tests.cpp" tests\book\Chapter06Tests.cpp`.
+**To check:** in the developer PowerShell, run `cmake --build --preset windows-debug`, then `ctest --preset windows-debug`. To see every change to the book's file in one place, run `git diff --no-index "<book folder>\contracts\ch06\tests\Chapter06Tests.cpp" tests\book\Chapter06Tests.cpp`.

@@ -10,16 +10,16 @@ You're the lead on one feature of a game, and you run it the way its owner runs 
 
 **First, read how it's done here:**
 - `AGENTS.md`, `docs/HANDOFF.md`, and the documents they point to, above all `docs/DESIGN.md`, `docs/ARCHITECTURE.md` and `docs/DATA.md`
-- the last chapter's evidence, in `C:\LCPPBBG\WITH AI\evidence\ch30\pilot`: the contract brief and its report, the builders' brief and reports, the seams brief and its report. Your briefs follow the same form, with the same notes about this computer.
+- the last chapter's evidence, in `<book folder>\evidence\ch30\pilot`: the contract brief and its report, the builders' brief and reports, the seams brief and its report. Your briefs follow the same form, with the same notes about this computer.
 
 **Where you work:**
-- You have a copy of your own, `C:\LCPPBBG\WITH AI\pilot-supplies`, on the branch `supplies`, made from `pilot` at `aa22c95`. Your contract is committed there, with "Chapter 31's contract" in its subject, and the hash list, `tests/contracts.sha256`, rewritten in the same commit, as `AGENTS.md` says.
-- Your contract writer works in your copy. Your builder works in a copy you make from your branch, with `git worktree add`, named `C:\LCPPBBG\WITH AI\pilot-supplies-<word>`, on a branch named `supplies-<word>`. You commit its work there once you've read its report, and merge it into `supplies`. Your reviewer reads `supplies` and changes nothing.
+- You have a copy of your own, `<book folder>\pilot-supplies`, on the branch `supplies`, made from `pilot` at `aa22c95`. Your contract is committed there, with "Chapter 31's contract" in its subject, and the hash list, `tests/contracts.sha256`, rewritten in the same commit, as `AGENTS.md` says.
+- Your contract writer works in your copy. Your builder works in a copy you make from your branch, with `git worktree add`, named `<book folder>\pilot-supplies-<word>`, on a branch named `supplies-<word>`. You commit its work there once you've read its report, and merge it into `supplies`. Your reviewer reads `supplies` and changes nothing.
 - Your branch never merges into `pilot`, so the game keeps its design. Never change `pilot`, any other copy or branch, John's Desktop or `C:\_tools`. Don't push anything anywhere. Ask me before downloading anything; none should be needed.
 
 **Who you run:** a fresh contract writer, a fresh builder and a fresh reviewer, each an agent you start, with briefs you write. You may send any of them a follow-up. No more than three of you work at once, counting yourself, and no more than 12 processors in all. Your agents can't tell which agent started them, so tell each in its brief that a question goes in its report, as it ends its turn, and that you'll answer with a follow-up. Don't let one message me.
 
-**What you keep,** in `C:\LCPPBBG\WITH AI\evidence\ch31\pilot\lead`, word for word where it's a message. The book prints them.
+**What you keep,** in `<book folder>\evidence\ch31\pilot\lead`, word for word where it's a message. The book prints them.
 - your design note
 - every brief and follow-up you send
 - every report you get back

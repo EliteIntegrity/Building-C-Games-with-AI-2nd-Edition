@@ -11,8 +11,8 @@ Both extra changes are done, and `.\check.ps1` passed at the end: "check.ps1 pas
 
 A new test, added to `tests/canvas/CanvasScaleTests.cpp`, checks that a fine-lined picture shrunk to a quarter comes out an even grey. The READMEs, the map and the handover are up to date.
 
-**Pictures:** in `C:\LCPPBBG\WITH AI\pilot\out\playtest4\pictures\compare`:
+**Pictures:** in `<book folder>\pilot\out\playtest4\pictures\compare`:
 - `12_enemy_float_landed.png` and `13_enemy_float_later.png` show the enemy's numbers before and after.
 - `14_painting_fig_zoomed.png` and `14_painting_card_zoomed.png` show the paintings zoomed 3x; the after is visibly less grainy.
 
-The raw frames for both are in `C:\LCPPBBG\WITH AI\pilot\out\playtest4\pictures\after2`.
+The raw frames for both are in `<book folder>\pilot\out\playtest4\pictures\after2`.

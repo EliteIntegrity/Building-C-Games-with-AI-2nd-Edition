@@ -39,7 +39,7 @@ My reviewer's read of those fixes found one more thing. Fix 2 had opened a way f
 - **Builder:** two rounds, about 30 minutes of work and 41 tool calls. Its token figure rose from 461,540 to 522,249; that figure looks like a running total of its context, not tokens processed.
 - **Reviewer:** one round, about 4 minutes and 21 tool calls. Its figure rose from 314,241 to 350,416.
 
-Everything from this round is in `C:\LCPPBBG\WITH AI\evidence\ch30\lead`: your message, my verdicts, both follow-ups to the builder and one to the reviewer, and their reports, all word for word:
+Everything from this round is in `<book folder>\evidence\ch30\lead`: your message, my verdicts, both follow-ups to the builder and one to the reviewer, and their reports, all word for word:
 - `part6-from-the-owner.md`
 - `part6-verdicts.md`
 - `review-verdicts-3.md`

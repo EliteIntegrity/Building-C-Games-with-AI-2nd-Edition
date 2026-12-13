@@ -6,7 +6,7 @@
 
 `.\check.ps1` passed. Its last words were: "check.ps1 passed: every preset built, and every check passed in each: windows-debug, windows-release, windows-asan, web." It also said "the browser check passed, in Edge." It took 18.5 minutes and exited with 0. Every preset ran `tests` 728/728, `book_tests` 195/195 (4 skipped, as before) and `canvas_tests` 28/28, the same counts on Windows, under AddressSanitizer and in Node. No golden record's hash changed. Nothing is staged or committed, and no contract file was touched; the contract check passes.
 
-**What I changed** (all in `C:\LCPPBBG\WITH AI\pilot`)
+**What I changed** (all in `<book folder>\pilot`)
 - **The lists of legal Choices:** `src/rules/Allowed.cpp` now gives the fight's and the run's real `allowed()`. Each tries every Choice in the order Fight.h and Run.h give and keeps the ones `canApply()` allows, so the list can't drift from the rules.
 - **The bot:** the fight's five rules are in `src/bot/Bot.cpp`, the run's five in the new `src/bot/RunRules.cpp`, and what they count in the new `src/bot/Count.h` and `Count.cpp`. All of the contract's rule cases passed on the first build.
 - **The runner:**

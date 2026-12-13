@@ -1,6 +1,6 @@
 # Chapter 30's Seams and Release Builder's Report
 
-30 November 2026. One builder, from `seams-brief.md`, in `C:\LCPPBBG\WITH AI\pilot`, on `pilot`, after the lead merged the player's side and the shipping side (`7ce7b3d`). The lead reviewed it and sent it back once. Two files of script were over the 500 lines `AGENTS.md` allows, `tools/release.ps1` at 766 and `tests/CheckBrowser.mjs` at 639, and the length check had read neither: it read C++, CMake and PowerShell files in `src`, `tests` and the project's own folder, so not the scripts in `tools` or the browser check's JavaScript. Separately, the players' README left the owner's line and the Keys paragraph unwrapped, and LICENSES.txt put the owner's line above its title, where Wickstand's puts it under. Its second report follows the first. The harness's counters for the first pass: 258 tool uses, about 63 minutes and 504,335 tokens. What it said, word for word:
+30 November 2026. One builder, from `seams-brief.md`, in `<book folder>\pilot`, on `pilot`, after the lead merged the player's side and the shipping side (`7ce7b3d`). The lead reviewed it and sent it back once. Two files of script were over the 500 lines `AGENTS.md` allows, `tools/release.ps1` at 766 and `tests/CheckBrowser.mjs` at 639, and the length check had read neither: it read C++, CMake and PowerShell files in `src`, `tests` and the project's own folder, so not the scripts in `tools` or the browser check's JavaScript. Separately, the players' README left the owner's line and the Keys paragraph unwrapped, and LICENSES.txt put the owner's line above its title, where Wickstand's puts it under. Its second report follows the first. The harness's counters for the first pass: 258 tool uses, about 63 minutes and 504,335 tokens. What it said, word for word:
 
 ---
 
@@ -33,8 +33,8 @@ The tests can't reach the game part, so changes 1 and 2 have no test; I checked 
 - **Other documents updated:** `docs/DECISIONS.md` has a new entry; `docs/ARCHITECTURE.md` and the platform README are brought up to date.
 
 **The release.** `tools/release.ps1` ran end to end with nothing missing and exited 0. While doing that I fixed a variable-name clash I had introduced in the script. The folders:
-- `C:\LCPPBBG\WITH AI\pilot\out\release\Wickdown-1.0.0-windows`: 193 files, 185.2 MB
-- `C:\LCPPBBG\WITH AI\pilot\out\release\Wickdown-1.0.0-web`: 195 files, 31.9 MB
+- `<book folder>\pilot\out\release\Wickdown-1.0.0-windows`: 193 files, 185.2 MB
+- `<book folder>\pilot\out\release\Wickdown-1.0.0-web`: 195 files, 31.9 MB
 
 Its report, `out\release\report.txt`, says:
 - Every notice was found, each with its source; the Windows FreeType, HarfBuzz and Pluto notices come from `third_party\notices`.
@@ -89,4 +89,4 @@ All three are done, and `.\check.ps1` passed on all four presets and in the brow
 
 **Documents:** I wrote `docs/MAP.md` again; it's unchanged, because the docs check doesn't map `tools/` or `.mjs` files. `docs/DECISIONS.md` and the standing-orders row in `docs/ARCHITECTURE.md` now describe the wider length check and the splits.
 
-The release folders are in `C:\LCPPBBG\WITH AI\pilot\out\release`, with `report.txt`.
+The release folders are in `<book folder>\pilot\out\release`, with `report.txt`.

@@ -6,13 +6,13 @@
 
 The look now draws the lit cave from the art's pictures, and every word is in the game's own font. I didn't stage or commit anything. `.\check.cmd` ended with "check: all 3 presets built, and every check passed with each" and exited with 0. No golden run's fingerprint changed and no contract file was touched.
 
-**The pictures.** I took them unseen at 1280 by 720, with the offscreen and dummy drivers, so no window showed and no sound played. They're in `C:\LCPPBBG\WITH AI\wickstand-look\out\shots\`, which git ignores:
+**The pictures.** I took them unseen at 1280 by 720, with the offscreen and dummy drivers, so no window showed and no sound played. They're in `<book folder>\wickstand-look\out\shots\`, which git ignores:
 - `start.png`: two seconds into a run.
 - `busy_ring.png`, `busy_rush.png`, `busy_later.png`, `busy_after.png`: the busy minute after a dev-screen skip to 2:30. The ring's red eyes wait in the dark, the first bats come in with their banner, then the crowd rushes in.
 - `falling.png` and `end.png`: the run's end. The lamp is out, red eyes ring the fallen caver, and the tally shows.
 - `title.png` and `cards.png` as well.
 
-The program that took them is throwaway, kept in my scratchpad, not the repo: `%USERPROFILE%\AppData\Local\Temp\claude\f19dc5029dbf70e5\37660157-a47c-47c9-989a-83d24ed3b130\scratchpad\shots\shots.cpp`.
+The program that took them is throwaway, kept in my scratchpad, not the repo: `<scratchpad>\shots\shots.cpp`.
 
 **What I built**
 - **The art (`src/art`).** All 26 pictures are drawn in code at any size the look asks for, from shapes, gradients and noise, with no image files. The floor and rock tiles repeat without a seam, and the font is the prototype's capitals. The art's front tests pass unchanged.

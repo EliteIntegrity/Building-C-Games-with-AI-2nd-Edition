@@ -41,7 +41,7 @@ At this stage 101 earlier test cases fail too. I went through every failure: eac
 - **The bot will need to skip the dev commands.** The rules allow them whenever any choice is allowed, so a later list of legal choices should leave them out.
 - **A contract job can never pass `check.ps1`.** `AGENTS.md` might say how such a job counts as done.
 
-Files are in `C:\LCPPBBG\WITH AI\pilot`:
+Files are in `<book folder>\pilot`:
 - src\rules\Part.h
 - src\rules\Event.h
 - src\rules\View.h

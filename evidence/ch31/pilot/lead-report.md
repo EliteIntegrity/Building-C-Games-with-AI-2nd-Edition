@@ -1,6 +1,6 @@
 # The Lead Instance's Report, Chapter 31
 
-30 November 2026. From the lead instance sent `lead-brief.md`, which worked in `C:\LCPPBBG\WITH AI\pilot-supplies`, on `supplies`, from `aa22c95`, from 00:41 to 04:26. It ran a contract writer, a builder and a reviewer of its own, and everything it gave them and got back is in `lead`, word for word. I checked its work when it reported: its six commits touch only `supplies`, the contract files change only in its contract commit, `pilot` and Wickstand are as they were, the contract check passes with 196 files, and `.\check.ps1` passed for me too at `64c4090`. The builder's pictures are in `supplies-pictures`. The harness's counters for the lead's own run: 157 tool uses, about 225 minutes and 398,650 tokens; its agents' counters are in the table below. What it said, word for word:
+30 November 2026. From the lead instance sent `lead-brief.md`, which worked in `<book folder>\pilot-supplies`, on `supplies`, from `aa22c95`, from 00:41 to 04:26. It ran a contract writer, a builder and a reviewer of its own, and everything it gave them and got back is in `lead`, word for word. I checked its work when it reported: its six commits touch only `supplies`, the contract files change only in its contract commit, `pilot` and Wickstand are as they were, the contract check passes with 196 files, and `.\check.ps1` passed for me too at `64c4090`. The builder's pictures are in `supplies-pictures`. The harness's counters for the lead's own run: 157 tool uses, about 225 minutes and 398,650 tokens; its agents' counters are in the table below. What it said, word for word:
 
 ---
 
@@ -42,7 +42,7 @@ The design is in `docs/DESIGN.md` ("Supplies") and in the design note.
 - `80d343f`: the soak fix, merged as `9df305a`
 - `64c4090`: my handover
 
-The builder's copy is `C:\LCPPBBG\WITH AI\pilot-supplies-pack`, on `supplies-pack`.
+The builder's copy is `<book folder>\pilot-supplies-pack`, on `supplies-pack`.
 
 ## Time and tokens
 | Who | Tool uses | Time | Tokens (harness figure, a session running total) |
@@ -54,4 +54,4 @@ The builder's copy is `C:\LCPPBBG\WITH AI\pilot-supplies-pack`, on `supplies-pac
 
 My own run was 00:41 to 04:26. My own token count isn't reported to me.
 
-Everything is in `C:\LCPPBBG\WITH AI\evidence\ch31\pilot\lead`, word for word: the design note, the briefs and follow-ups, the reports and both sets of verdicts. The builder's pictures are `reward_pack.png` and `table_supply.png` in `<scratchpad>\ch31\pictures`.
+Everything is in `<book folder>\evidence\ch31\pilot\lead`, word for word: the design note, the briefs and follow-ups, the reports and both sets of verdicts. The builder's pictures are `reward_pack.png` and `table_supply.png` in `<scratchpad>\ch31\pictures`.

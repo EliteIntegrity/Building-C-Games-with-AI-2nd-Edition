@@ -70,7 +70,7 @@ Some findings need my decisions as the owner, and here they are.
   hash list rewritten. Say which you changed.
 
 Another builder is moving the fight's end box and making every card's
-painting one size, in a copy of its own, `C:\LCPPBBG\WITH AI\pilot-polish`,
+painting one size, in a copy of its own, `<book folder>\pilot-polish`,
 and I'll merge its work after yours. Don't touch that folder, or
 `pilot-supplies`, `pilot-supplies-pack` or any other copy. For finding 5,
 change only the targets and their hit tests, so the two meet cleanly.

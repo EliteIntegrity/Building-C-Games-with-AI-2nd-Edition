@@ -29,7 +29,7 @@ One finding outside the look: the bot treats a creature inside a stalagmite's sh
 
 One slip of mine: I stopped the first pass of John's run by mistake after its tenth picture. A second pass followed the record again and took the last five pictures, and it passed the record check.
 
-Everything is in `C:\LCPPBBG\WITH AI\evidence\wickstand\ch29\look-check`:
+Everything is in `<book folder>\evidence\wickstand\ch29\look-check`:
 - README.md
 - 01_title.png … 23_web_cards.png
 - now (every current picture at full size)

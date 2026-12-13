@@ -57,7 +57,7 @@ Changing health alone, or bites up to 12, didn't produce losses with sensible pl
 - I didn't click through by hand with the real mouse. The script drives the same click code, but not SDL's conversion of real mouse positions.
 - I only tested at 100% display scaling.
 
-To see the pictures, run the command in `AGENTS.md`, or open `C:\LCPPBBG\WITH AI\game\build\shots\01-first-hand.png` and the nine after it.
+To see the pictures, run the command in `AGENTS.md`, or open `<book folder>\game\build\shots\01-first-hand.png` and the nine after it.
 
 ## Step 2: The Lamp (Follow-Up 1)
 
@@ -102,7 +102,7 @@ The lamp is in. Each fight starts at 6 Light, and the lamp burns down 1 at the s
 
 Any of these would make it a real choice: a longer fight (more Crawler health), a faster burn (`lightBurn = 2` dims the lamp in most longer fights even with Trims played), or a cost on Trim. At 1 Stamina, playing Trim every time did worse than never playing it, at least for the simple strategies I tested. I haven't changed any of your numbers.
 
-**Not checked (step 2):** I still can't hear the sounds, including the new sputter. Six pictures from last time are still in `build\shots` (`05-spent`, `06-bite`, `07-second-turn`, `08-hunkered`, `09-won`, `10-lost`). I left them because I didn't make them in this job. The new set starts with `C:\LCPPBBG\WITH AI\game\build\shots\01-first-hand.png` and ends with `11-lost.png`.
+**Not checked (step 2):** I still can't hear the sounds, including the new sputter. Six pictures from last time are still in `build\shots` (`05-spent`, `06-bite`, `07-second-turn`, `08-hunkered`, `09-won`, `10-lost`). I left them because I didn't make them in this job. The new set starts with `<book folder>\game\build\shots\01-first-hand.png` and ends with `11-lost.png`.
 
 ## Step 3: Drip Bats and Card Rewards (Follow-Up 2)
 
@@ -126,7 +126,7 @@ Drip Bats and card rewards are in. Each fight now belongs to a run that goes on 
 
 **How I checked it**
 - Clean build with no warnings.
-- The screenshot script now plays a whole run, and I looked at all 12 pictures. They cover the Crawler fight, the card offer and pick, the bats (aimed at, swooping, one angered by the other's death), the second offer, a turn in the dark and a lost run. They're in `C:\LCPPBBG\WITH AI\game\build\run-shots`.
+- The screenshot script now plays a whole run, and I looked at all 12 pictures. They cover the Crawler fight, the card offer and pick, the bats (aimed at, swooping, one angered by the other's death), the second offer, a turn in the dark and a lost run. They're in `<book folder>\game\build\run-shots`.
 - Fixes made from the pictures: Blind Swing's text ran to three lines, "HEAVY HAMMER" touched the cost gem, the second bat's label crowded the End Turn button, and the anger label covered the plan.
 - Speed is unchanged, at about 3 to 5 ms per Debug frame.
 
@@ -168,7 +168,7 @@ The run is in: five fights going down through the cave, with the boss, The Unlit
 
 **How I checked it**
 - Clean build with no warnings.
-- The screenshot script plays a whole run, from fight 1 to beating the boss, plus a lost run. I looked at all 11 pictures, which are in `C:\LCPPBBG\WITH AI\game\build\boss-shots`.
+- The screenshot script plays a whole run, from fight 1 to beating the boss, plus a lost run. I looked at all 11 pictures, which are in `<book folder>\game\build\boss-shots`.
 - Fixes made from the pictures:
   - The boss's plan collided with the banner.
   - Its empty face hung in the air after it died.

@@ -5,7 +5,7 @@ Thanks, this is a clear proposal. My answers to your three:
 3. A test library: use doctest, as our other game does, so there's one way
    of writing tests across both. It's one header, and you have my OK to
    add it: copy `doctest.h` and its `LICENSE.txt` from
-   `C:\LCPPBBG\WITH AI\pilot\third_party\doctest` into
+   `<book folder>\pilot\third_party\doctest` into
    `third_party/doctest`, as they are.
 
 One question before you write it down. You promise that the same build,

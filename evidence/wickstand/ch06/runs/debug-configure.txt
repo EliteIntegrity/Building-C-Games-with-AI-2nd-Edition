@@ -8,4 +8,4 @@
 -- Detecting Target CPU Architecture - X64
 -- Configuring done (0.8s)
 -- Generating done (0.0s)
--- Build files have been written to: C:/LCPPBBG/WITH AI/wickstand/out/build/windows-debug
+-- Build files have been written to: <book folder>/wickstand/out/build/windows-debug

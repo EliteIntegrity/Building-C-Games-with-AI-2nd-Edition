@@ -40,4 +40,4 @@ The `cmake --preset` line is only needed the first time. For the optimized build
 - Under the offscreen driver the game skips vsync, so it runs flat out on one core. That only affects tests and tools.
 - SDL prints one harmless Vulkan line when the program test starts.
 
-The main files are in `C:\LCPPBBG\WITH AI\wickstand`: `CMakeLists.txt`, `CMakePresets.json`, `src\`, `tests\borders.cmake` and `tests\base_tests.cpp`.
+The main files are in `<book folder>\wickstand`: `CMakeLists.txt`, `CMakePresets.json`, `src\`, `tests\borders.cmake` and `tests\base_tests.cpp`.

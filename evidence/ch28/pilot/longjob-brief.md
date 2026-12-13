@@ -2,8 +2,8 @@ Plan a long job and make it ready to run: a batch of work big enough to take a c
 
 What it runs:
 
-- **Wickdown,** in `C:\LCPPBBG\WITH AI\pilot`, as `docs/BALANCE.md` says: the base batch, every card judged by its take and never batches, and every find by runs that start with it, each over 20,000 seeds, with `runner numbers` and `runner compare` for each.
-- **Wickstand,** in `C:\LCPPBBG\WITH AI\wickstand`, as its `docs/DESIGN.md` and decision 33 say: the person-like bot's base batch, with random cards and with its own, and every upgrade judged by its take and never batches, each over 1,000 seeds.
+- **Wickdown,** in `<book folder>\pilot`, as `docs/BALANCE.md` says: the base batch, every card judged by its take and never batches, and every find by runs that start with it, each over 20,000 seeds, with `runner numbers` and `runner compare` for each.
+- **Wickstand,** in `<book folder>\wickstand`, as its `docs/DESIGN.md` and decision 33 say: the person-like bot's base batch, with random cards and with its own, and every upgrade judged by its take and never batches, each over 1,000 seeds.
 
 What the plan must settle, written as `docs/LONGJOB.md` in each game, short:
 

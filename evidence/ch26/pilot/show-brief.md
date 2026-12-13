@@ -1,6 +1,6 @@
 Read `AGENTS.md` first, as always, and then `docs/HANDOFF.md`. This job gives the runner a way to show a run as a player sees it, so that a fresh instance can play the game through the runner, one choice at a time, and say why it makes each, as the end of Chapter 26 does.
 
-You work in `C:\LCPPBBG\WITH AI\pilot`, on the branch `pilot`, and you're the only builder at work, so you may edit the documents yourself.
+You work in `<book folder>\pilot`, on the branch `pilot`, and you're the only builder at work, so you may edit the documents yourself.
 
 - **`runner show <record>`** plays the record and shows the run as it stands at its end: in a fight, your health, Guard, Stamina, hand, piles, statuses, the Light, and each enemy with what it will do as far as the light shows; between fights, your health, silver, deck, finds and the map as far as the lamp reaches; and at a place, what it offers. It shows only what the screens show, read through the Views, never the state behind them.
 - **Then the legal choices,** from `allowed()`, each written exactly as the record writes it, such as `path 2`, `play 0 1` or `end`, so that adding one line to the record makes that choice. Say plainly when the run has ended, and how.

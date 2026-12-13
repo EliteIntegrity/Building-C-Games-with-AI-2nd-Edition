@@ -5,8 +5,7 @@
 His words, lightly edited:
 
 > Fast is well worth it. When a game is new you want to see the details. When you get to know it you just want to get to the result. Full screen at last.
-> You won/lost would be better mid-screen. Looks tidy and you can see your final deck.
-> A few cards, at least on the trader screen, have inconsistent image sizes. This is probably because more text makes a smaller image. If they can have a consistent size it will add to the final polish.
+> [...]
 > Really polished. This game could be taken in so many directions. Like combining the 2 genres: hunt for cards in a Wickstand level, get to the bottom in Wickdown and your oil and a piece of gear carry forward to the Wickstand level. But that's the kind of thing for the reader to explore.
 > [...]
 

@@ -22,12 +22,12 @@ The book's Chapter 24 file holds just one test. It passes 0, fails 1 (marked, so
 - The book's includes became ours, `ScreenHelpers.h` and the recording canvas and sound from `tests/contracts`, with `using` lines for them: different names, for where things live.
 
 **The files:**
-- New: `C:\LCPPBBG\WITH AI\pilot\tests\book\Chapter24Tests.cpp`, with a comment on the renames and one on the rule that differs.
-- `C:\LCPPBBG\WITH AI\pilot\tests\CMakeLists.txt`: the file added to `book_tests`, and its two comments now list Chapter 24.
-- `C:\LCPPBBG\WITH AI\pilot\tests\book\ScreenHelpers.h`: its first comment now names the Chapter 23 and 24 tests.
-- `C:\LCPPBBG\WITH AI\pilot\docs\ARCHITECTURE.md`: a Chapter 24 paragraph in "The Book's Tests".
-- `C:\LCPPBBG\WITH AI\pilot\docs\MAP.md`: written again by the docs check.
-- `C:\LCPPBBG\WITH AI\pilot\docs\HANDOFF.md`, as the standing orders ask: it said the browser's build was "not committed", but it's in aef221e on pilot, so I corrected that and added a line on this second check.
+- New: `<book folder>\pilot\tests\book\Chapter24Tests.cpp`, with a comment on the renames and one on the rule that differs.
+- `<book folder>\pilot\tests\CMakeLists.txt`: the file added to `book_tests`, and its two comments now list Chapter 24.
+- `<book folder>\pilot\tests\book\ScreenHelpers.h`: its first comment now names the Chapter 23 and 24 tests.
+- `<book folder>\pilot\docs\ARCHITECTURE.md`: a Chapter 24 paragraph in "The Book's Tests".
+- `<book folder>\pilot\docs\MAP.md`: written again by the docs check.
+- `<book folder>\pilot\docs\HANDOFF.md`, as the standing orders ask: it said the browser's build was "not committed", but it's in aef221e on pilot, so I corrected that and added a line on this second check.
 
 The first `check.ps1` run failed because those `HANDOFF.md` edits took it to 103 lines, over its limit of 100. I shortened the paragraph to 99 lines, and the second run passed. `book_tests` now has 194 tests passing and 4 skipped on Windows, and it passes in Node in the web preset too.
 

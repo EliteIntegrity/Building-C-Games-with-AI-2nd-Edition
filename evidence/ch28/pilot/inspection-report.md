@@ -6,7 +6,7 @@
 
 The overnight job's numbers can be trusted as counts. Every check it says it made holds when I redo it from the files, and none of my recounts differ from it by a single digit. The game verdicts are another matter: three things can't be believed as settled: Gaff Hook's "worse", about ten other Wickdown verdicts near the line, and Wickstand's "yes" on its win aim.
 
-Nothing in either repository or in the job folders changed: both repositories show no changes, and no file in the job folders is newer than the night log. My recounts are in `%USERPROFILE%\AppData\Local\Temp\longjob-inspection-28nov`, and the scripts are in my scratchpad.
+Nothing in either repository or in the job folders changed: both repositories show no changes, and no file in the job folders is newer than the night log. My recounts are in `%TEMP%\longjob-inspection-28nov`, and the scripts are in my scratchpad.
 
 ## What I checked, and how
 

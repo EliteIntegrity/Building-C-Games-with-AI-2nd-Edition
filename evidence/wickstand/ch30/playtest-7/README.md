@@ -5,14 +5,10 @@
 His words, lightly edited:
 
 > [...]
-> [...] keep as is
 > [...]
-> [...] Yeah, just for the diversity. If it's suboptimal, then the player can work it out as part of the game. [...]
 >
 > [...]
 > [...]
-> The strike arc indicator is still wrong. Sometimes it strikes an enemy outside the indicator and sometimes it moves the indicator. It's both wrong and a poor mechanic. [...]
-
 What the lead took from it, for Wickstand:
 
 - **Wide Swing stays as it is now** (3), "[...]". A choice that's a little worse is for the player to find out in play.

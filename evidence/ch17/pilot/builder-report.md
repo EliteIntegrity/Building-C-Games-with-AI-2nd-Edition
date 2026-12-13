@@ -35,7 +35,7 @@ All of them are in `src/screen/table/Timings.h`:
 Distances (drag start, lunge, drop-in, how far a number floats) are in `TableLayout.h`, and every colour is in `Palette.h`.
 
 ## Pictures from an unseen run
-They were made with SDL's software renderer and no window, by a throwaway harness in `out/ch17-table` (git ignores `out/`). All are in `C:\LCPPBBG\WITH AI\pilot-table\out\ch17-table\pictures\`. The most useful:
+They were made with SDL's software renderer and no window, by a throwaway harness in `out/ch17-table` (git ignores `out/`). All are in `<book folder>\pilot-table\out\ch17-table\pictures\`. The most useful:
 - `01_game_bats.png`: the real game, started unseen and clicked through to a bats fight.
 - `03_bats_picked.png`: a Pick Swing picked up.
 - `05_bats_hit_lands.png`: a hit landing, part way through the replay.

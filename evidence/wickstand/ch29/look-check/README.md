@@ -1,6 +1,6 @@
 # The Look Check: Wickstand's `main` Beside the Looks the Owner Approved
 
-This compares Wickstand's look as it is now with the looks its owner judged and approved along the way, situation by situation, from a player's side. It's the check that Wickdown's look survey (`evidence\ch29\pilot\look-survey`) says should come at every part's end. Nothing was changed in `C:\LCPPBBG\WITH AI\wickstand`, which is still clean on `main` at `6bd3ee3`, and nothing in `C:\_tools`.
+This compares Wickstand's look as it is now with the looks its owner judged and approved along the way, situation by situation, from a player's side. It's the check that Wickdown's look survey (`evidence\ch29\pilot\look-survey`) says should come at every part's end. Nothing was changed in `<book folder>\wickstand`, which is still clean on `main` at `6bd3ee3`, and nothing in `C:\_tools`.
 
 The pictures of `main` were made on 29 November 2026 from a copy cloned into the system's temporary folder, `%TEMP%\wickstand-ch29-look`. Each is the game's own frame, drawn by its real flow and look under SDL's offscreen driver, with no sound, at 1280 by 720, the size of every reference. The references are:
 

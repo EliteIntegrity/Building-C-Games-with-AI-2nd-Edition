@@ -4,7 +4,7 @@
 
 ---
 
-I've made `content` smaller and simpler without changing what it does. It went from 1,818 lines to 1,588, 13% smaller (1,384 to 1,182 without blank lines and comments, 15%). Every test passes unchanged in Debug and Release, and an extra check shows the loader still says exactly the same things about good and bad data. Nothing is committed, and only nine files in `C:\LCPPBBG\WITH AI\pilot\src\content\` changed.
+I've made `content` smaller and simpler without changing what it does. It went from 1,818 lines to 1,588, 13% smaller (1,384 to 1,182 without blank lines and comments, 15%). Every test passes unchanged in Debug and Release, and an extra check shows the loader still says exactly the same things about good and bad data. Nothing is committed, and only nine files in `<book folder>\pilot\src\content\` changed.
 
 | File | Before | After |
 |---|---|---|
@@ -39,7 +39,7 @@ I've made `content` smaller and simpler without changing what it does. It went f
 - `ctest` passes all four in Debug and Release with `/W4 /WX`. All lines are 80 characters or fewer.
 - The real data's fingerprint is `5b6ab323b5a18bd5` before and after, through both `loadText()` and `loadFolder()`.
 - The runner still replays the golden record to `a3e1d7c3cb4d6575`, and the game starts unseen and silent and keeps running.
-- I built a side-by-side check in `C:\LCPPBBG\WITH AI\pilot\out\content-check\`, which git ignores. It runs the old and new `content` on 175,881 versions of the data:
+- I built a side-by-side check in `<book folder>\pilot\out\content-check\`, which git ignores. It runs the old and new `content` on 175,881 versions of the data:
   - the real files and the tests' own data;
   - every value replaced with good and bad values;
   - fields missing, renamed, added or named twice, and entries copied or swapped;

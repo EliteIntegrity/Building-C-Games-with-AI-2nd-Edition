@@ -9,7 +9,7 @@ as a count, tell me which, and leave it alone.
   and hard fights in the zones `docs/DESIGN.md` gives, and The Unlit as
   the boss, alone or with company. The design doesn't place the enemies
   Chapter 18 added, so place them as their builder meant, which its report
-  says, in `C:\LCPPBBG\WITH AI\evidence\ch18\pilot\builder-report.md`.
+  says, in `<book folder>\evidence\ch18\pilot\builder-report.md`.
 - Give every card that's offered a mended form, as the three starting
   cards have. A mended card is better, but it's still the same card.
 - Bring the discoveries up to about eight, as the design says.

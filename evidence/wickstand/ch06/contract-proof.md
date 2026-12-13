@@ -44,7 +44,7 @@ The proof is done, and it settles the question: a straightforward implementation
 
 The repository is back to the contract: it compiles with no warnings, the test program stops at the link with the same 17 missing functions, and the borders check passes.
 
-Files changed in this pass, in C:\LCPPBBG\WITH AI\wickstand:
+Files changed in this pass, in <book folder>\wickstand:
 - `src\rules\events.h`
 - `src\rules\record.h`
 - `src\rules\run.cpp`

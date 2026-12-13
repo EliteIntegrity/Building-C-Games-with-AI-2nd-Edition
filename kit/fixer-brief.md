@@ -6,7 +6,7 @@ Made from Wickdown's and Wickstand's fixers' briefs in Chapter 9 of
 
 ---
 
-A second instance has reviewed [the commit ID, or the commits from FIRST to
+A second session has reviewed [the commit ID, or the commits from FIRST to
 LAST], and its report is in `docs/reviews/[name].md`. Read it, then:
 
 - Fix everything it marks **must fix**.

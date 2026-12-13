@@ -16,7 +16,7 @@ small: one chamber, runs of about ten minutes, a game that one person and a
 few AI instances can finish and ship to Windows and the browser. It shares
 a cave with Wickdown, our deckbuilder, and two of its creatures, the Pale
 Crawler and the Drip Bat, so it should feel like the same world. Wickdown's
-design is at `C:\LCPPBBG\WITH AI\pilot\docs\DESIGN.md`, to read only.
+design is at `<book folder>\pilot\docs\DESIGN.md`, to read only.
 
 When I played the prototype, the pick's whoosh was great, the darkness was
 atmospheric, and the upgrade choices were genuinely distinct. The Drip Bats

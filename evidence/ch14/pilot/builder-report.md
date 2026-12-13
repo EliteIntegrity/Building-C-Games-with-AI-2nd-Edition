@@ -33,7 +33,7 @@ The runner's existing `replay` command still won't give a hash for an unfinished
 - Run `.\check.ps1`.
 - Start a fight in the game and try the Fight Log button, L, and F1.
 - Save from the dev screen, then run `.\out\build\windows-debug\runner.exe events <that save>`.
-- Screenshots of every new screen are in `C:\LCPPBBG\WITH AI\pilot\out\ch14\pictures\`, and sample logs are in `C:\LCPPBBG\WITH AI\pilot\out\ch14\logs.txt`. The tool that made them is in the same folder.
+- Screenshots of every new screen are in `<book folder>\pilot\out\ch14\pictures\`, and sample logs are in `<book folder>\pilot\out\ch14\logs.txt`. The tool that made them is in the same folder.
 
 **Decisions for you:**
 - **Move names under an intention.** The View doesn't say which move an enemy is planning, so the screen works the name out from the catalog. When two moves could give the same number, it shows "3 + Might 2" with no name. If you'd rather the View carried the planned move's id, that's a change to `View.h` and needs your OK.

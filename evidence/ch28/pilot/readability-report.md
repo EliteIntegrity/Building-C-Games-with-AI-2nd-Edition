@@ -30,7 +30,7 @@ They come from an unseen run: seed 40, played by the bot with no window, which r
 - Before: `<scratchpad>\pictures\before`
 - After: `<scratchpad>\pictures\after`
 
-`02_guard_now.png` shows John's mix-up exactly: the Swarm Mother has Guard 6 now and "Guard 6" as its next move. Also worth a look are `07_boss_turn_*`, `04_aim_*`, `08_resting_move_*` and `09_discovery_mend.png`. The program that takes them is `C:\LCPPBBG\WITH AI\pilot\out\readability\shots.cpp`; its `scan` mode lists each seed's boss and whether it found a mending discovery.
+`02_guard_now.png` shows John's mix-up exactly: the Swarm Mother has Guard 6 now and "Guard 6" as its next move. Also worth a look are `07_boss_turn_*`, `04_aim_*`, `08_resting_move_*` and `09_discovery_mend.png`. The program that takes them is `<book folder>\pilot\out\readability\shots.cpp`; its `scan` mode lists each seed's boss and whether it found a mending discovery.
 
 ## To decide
 

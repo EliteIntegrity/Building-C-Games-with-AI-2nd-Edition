@@ -32,18 +32,18 @@ The window is now a playable survivors-like, built with SDL3 alone, and the Debu
 - At first a bot that only ran away won every time, because nothing could catch it. Creatures left far behind now come back out of the dark ahead of you, and new ones lean toward where you're heading.
 
 **What changed in the folder**
-- `C:\LCPPBBG\WITH AI\wickstand\CMakeLists.txt`: adds the new sources and warning level 4.
-- `C:\LCPPBBG\WITH AI\wickstand\src\main.cpp`: rewritten for the window, input and sound.
-- Twelve new files in `C:\LCPPBBG\WITH AI\wickstand\src\`:
+- `<book folder>\wickstand\CMakeLists.txt`: adds the new sources and warning level 4.
+- `<book folder>\wickstand\src\main.cpp`: rewritten for the window, input and sound.
+- Twelve new files in `<book folder>\wickstand\src\`:
   - `game` (the rules, which use no SDL)
   - `upgrades` (the upgrade table)
   - `painter` and `hud.cpp` (drawing and lighting)
   - `art` (the pictures)
   - `audio` (the synthesized sound)
   - `mathx.h` (maths helpers)
-- `C:\LCPPBBG\WITH AI\wickstand\AGENTS.md`: now covers the controls, where each part of the code lives, which numbers set the balance, and how to check the game without a window.
+- `<book folder>\wickstand\AGENTS.md`: now covers the controls, where each part of the code lives, which numbers set the balance, and how to check the game without a window.
 
 **How to check**
 - Build and run as before: press F5 in Visual Studio, or use the `cmake` lines in `AGENTS.md`.
 - Please listen and tell me what sounds too loud or too quiet.
-- Eight full-size frames are in `C:\LCPPBBG\WITH AI\wickstand\build\shots\` (git ignores that folder). I deleted my throwaway test program.
+- Eight full-size frames are in `<book folder>\wickstand\build\shots\` (git ignores that folder). I deleted my throwaway test program.

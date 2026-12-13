@@ -4,7 +4,7 @@
 
 ---
 
-I wrote the report to `C:\LCPPBBG\WITH AI\wickstand\docs\reviews\part2.md`. Nothing else in the repository changed: `git status` shows only the new `docs/reviews/` folder, and nothing was committed.
+I wrote the report to `<book folder>\wickstand\docs\reviews\part2.md`. Nothing else in the repository changed: `git status` shows only the new `docs/reviews/` folder, and nothing was committed.
 
 **Findings by mark:** no must fix, 3 should fix and 14 could fix. There's one more could fix from before these commits, listed on its own.
 

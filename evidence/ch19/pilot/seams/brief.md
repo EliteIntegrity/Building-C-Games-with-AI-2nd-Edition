@@ -3,7 +3,7 @@ whole. Two builders now work at once, each in a working copy of its own.
 You're working where the halves meet, and the other builder is writing
 data. Yours is everything outside `data/` except the contracts. Anything
 for `AGENTS.md` or `docs/` goes in your report. The three builders'
-reports and my reviews are in `C:\LCPPBBG\WITH AI\evidence\ch16\pilot`,
+reports and my reviews are in `<book folder>\evidence\ch16\pilot`,
 `ch17\pilot` and `ch18\pilot`: read them first.
 
 - The merge was clean, but one test now fails: "After a hard fight come

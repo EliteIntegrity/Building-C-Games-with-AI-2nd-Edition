@@ -4,7 +4,7 @@
 
 His words, lightly edited:
 
-> Enjoying Hot Wick compared to the swing upgrades I went with last time. [...] Heavy pick never seemed attractive because the 3.6 upgrade is ambiguous: on top of what? Victory. Genuinely fun. [...]
+> [...]
 
 **What follows from it:**
 - **Heavy Pick's card** says "Your swings deal 3.6 more damage." and never says more than what. The next Wickstand job changes it to "Your swings deal 3.6 more damage. A swing starts at 12."

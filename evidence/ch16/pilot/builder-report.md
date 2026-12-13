@@ -54,7 +54,7 @@ The game is now a whole run, from the title down the map to the boss, and every 
 - **Escape:** it goes back to the title from anywhere in a run, which is safe because the run is always saved. From the title it closes the game.
 
 ## Pictures, saved from unseen runs
-Seed 7 is in `C:\LCPPBBG\WITH AI\pilot-run\out\run-shots\build\final-7\` and seed 23 in `C:\LCPPBBG\WITH AI\pilot-run\out\run-shots\build\final-23\`:
+Seed 7 is in `<book folder>\pilot-run\out\run-shots\build\final-7\` and seed 23 in `<book folder>\pilot-run\out\run-shots\build\final-23\`:
 - **Both folders:**
   - Title: `01-title.png`
   - The map, at each level reached: `02-map-level-N.png`
@@ -67,7 +67,7 @@ Seed 7 is in `C:\LCPPBBG\WITH AI\pilot-run\out\run-shots\build\final-7\` and see
 - **Only in final-7:** the camp and its mend picker, `07-camp.png` and `07b-camp-mend.png`.
 - **Only in final-23:** the trader before and after buying, `08-trader.png` and `08b-trader-bought.png`.
 
-The harness that took them is in `C:\LCPPBBG\WITH AI\pilot-run\out\run-shots\`. It plays a run through the real `RunGame` with clicks, and follows it by replaying the save.
+The harness that took them is in `<book folder>\pilot-run\out\run-shots\`. It plays a run through the real `RunGame` with clicks, and follows it by replaying the save.
 
 ## For you to decide
 1. **The old debug fights.** `DebugFight` and `FightOffer` are still built, but nothing starts them now. Should I keep them, delete them (they aren't mine to delete without asking), or open them from the title?

@@ -40,7 +40,7 @@ The upgrade names and card sentences are in `words.h`, and I wrote the sentences
 In PowerShell, after `Enter-VsDevShell`: `cmake --build --preset windows-debug`, then `ctest --preset windows-debug`. The same works with `windows-release`. I also ran each build's game unseen and silent for 4 seconds, and both closed cleanly.
 
 ## How to play
-Run `C:\LCPPBBG\WITH AI\wickstand\out\build\windows-release\Wickstand.exe`, or press F5 in Visual Studio.
+Run `<book folder>\wickstand\out\build\windows-release\Wickstand.exe`, or press F5 in Visual Studio.
 
 - Any key lights the lamp, and WASD or the arrow keys walk. The pick swings by itself.
 - Sparks within 30 pixels fly to you. When the gold bar fills, the run holds for three cards.
@@ -52,4 +52,4 @@ Bats, rings, walls and stalagmites, glowcaps, sound and the gamepad are not in y
 
 A small "press Enter to go again" after a run ends would make it easier to play several runs. Want me to add it?
 
-New files are in `C:\LCPPBBG\WITH AI\wickstand\src\rules\`. The other changes are in `C:\LCPPBBG\WITH AI\wickstand\src\flow\`, `C:\LCPPBBG\WITH AI\wickstand\src\look\`, `C:\LCPPBBG\WITH AI\wickstand\src\app\main.cpp` and `C:\LCPPBBG\WITH AI\wickstand\tests\flow_tests.cpp`.
+New files are in `<book folder>\wickstand\src\rules\`. The other changes are in `<book folder>\wickstand\src\flow\`, `<book folder>\wickstand\src\look\`, `<book folder>\wickstand\src\app\main.cpp` and `<book folder>\wickstand\tests\flow_tests.cpp`.

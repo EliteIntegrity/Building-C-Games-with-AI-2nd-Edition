@@ -24,7 +24,7 @@ I've built the sound: every sound the frozen front names, the cave's echo, a mix
 - **The levels:** in a deliberately overloaded 5 s test, the mix peaked at 0.98 and the limiter turned it down by 9% at most. In the real busy minute the loudest sample is 0.51, so the limiter never acts there.
 - **Speed:** the sound's tests take about 1.0 s in Debug and 2.3 s under AddressSanitizer. The whole test program went from 2.9 to 3.8 s in Debug and from 6.5 to 8.6 s under AddressSanitizer. In the first check everything ran 3 to 10 times slower, my changes or not, because the other builders were compiling at the same time.
 
-**Where the WAV files are:** `C:\LCPPBBG\WITH AI\wickstand-sound\out\build\windows-release\sounds`, with a Debug copy under `windows-debug\sounds`.
+**Where the WAV files are:** `<book folder>\wickstand-sound\out\build\windows-release\sounds`, with a Debug copy under `windows-debug\sounds`.
 - `01_whoosh.wav` to `24_lamp_hiss.wav` are each sound alone.
 - `ambience.wav` is a minute of drone and hiss with the oil running out. The tool mixes in drips every 1 to 4 s, though the game doesn't play drips yet.
 - `busy_minute.wav` is seed 7 lit, then skipped to 2:15 with two levels of Hot Wick, so it includes the first ring. Run it again with `sounds.exe [folder]`.

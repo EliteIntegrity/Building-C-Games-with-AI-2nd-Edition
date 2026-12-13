@@ -1,6 +1,6 @@
 # The Lead's Verdicts on the Contract, Chapter 31
 
-30 November 2026. On `contract-report.md`, the contract writer's first report, and the contract as it stood uncommitted in `C:\LCPPBBG\WITH AI\pilot-supplies`. The lead read the diff of every shared header the contract changed (`Run.h`, `RunView.h`, `Fight.h`, `View.h`, `Choice.h`, `Event.h`, `Record.h` and `Words.h`), `docs/BOT.md` and `docs/WORDS.md`, the stand-ins in `Fight.cpp`, `Record.cpp`, `Describe.cpp`, `EventText.cpp` and `Timings.h`, the list of the 17 new cases, and two of them in full, the golden records hashed after every choice and the run that packs, saved and loaded, since those hold the design's central promise.
+30 November 2026. On `contract-report.md`, the contract writer's first report, and the contract as it stood uncommitted in `<book folder>\pilot-supplies`. The lead read the diff of every shared header the contract changed (`Run.h`, `RunView.h`, `Fight.h`, `View.h`, `Choice.h`, `Event.h`, `Record.h` and `Words.h`), `docs/BOT.md` and `docs/WORDS.md`, the stand-ins in `Fight.cpp`, `Record.cpp`, `Describe.cpp`, `EventText.cpp` and `Timings.h`, the list of the 17 new cases, and two of them in full, the golden records hashed after every choice and the run that packs, saved and loaded, since those hold the design's central promise.
 
 ## What Holds
 

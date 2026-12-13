@@ -4,7 +4,7 @@
 
 ---
 
-Job 3, the bubble, is finished in `C:\LCPPBBG\WITH AI\pilot-look-bubble` on `look-bubble`, not committed. It took about 3 hours, over the 2.5 I was given: building three presets from scratch for `.\check.ps1` took 41 of those minutes. That full check passed on every preset and in Edge, with one gap: I made the attack icon bolder while it was running, after its debug build. So the release, asan and web presets checked the final code, and the debug preset checked the code just before that edit. I rebuilt the debug tests afterwards and all 865 pass, but `.\check.ps1` hasn't run end to end on the final code.
+Job 3, the bubble, is finished in `<book folder>\pilot-look-bubble` on `look-bubble`, not committed. It took about 3 hours, over the 2.5 I was given: building three presets from scratch for `.\check.ps1` took 41 of those minutes. That full check passed on every preset and in Edge, with one gap: I made the attack icon bolder while it was running, after its debug build. So the release, asan and web presets checked the final code, and the debug preset checked the code just before that edit. I rebuilt the debug tests afterwards and all 865 pass, but `.\check.ps1` hasn't run end to end on the final code.
 
 **What a player sees now**
 - **The bubble:** each next move is in a rounded bubble edged in chalk dashes, with a tail down to the creature's name and a small "Next move" caption. The words ("Attack 6") and the move's name ("Bite 6") are in the move's color; parts such as "+ Might 2" keep their own colors. Everything is centered, at the book's text sizes.

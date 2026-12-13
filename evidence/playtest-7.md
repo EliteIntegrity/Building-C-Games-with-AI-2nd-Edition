@@ -4,13 +4,9 @@
 
 > [...]
 > [...]
-> "Fight log" could be a small notebook icon in the top right and undo a small icon next to end turn where it's quicker to access.
 > [...]
-> The generated art is far superior but 100 MB for Web is silly. Let's use both (generated for native, programmed for Web). [...]
 > [...]
->
 > [...]
-
 The pictures: `labels.png`, the untidy labels; `brace-card.png`, a card as it is now; and two screenshots of another deckbuilder, kept as reference only and never for the book: `reference-only-another-game-hand.webp`, its curved hand, and `reference-only-another-game-zoomed-out.webp`, its zoomed-out fight.
 
 ## What It Decides

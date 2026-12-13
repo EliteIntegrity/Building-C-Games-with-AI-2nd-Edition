@@ -54,7 +54,7 @@
 
 The scratch builds are in the scratchpad's `web24` and `web24-proof` folders. I first extracted the copy into the existing `proto` folder by mistake and then moved my files out. That folder's own files are untouched, but any top-level files of mine with the same names, such as a `CMakeLists.txt`, would have overwritten its own. Since it appeared to be built by hand with cl, it probably had none.
 
-Files are in C:\LCPPBBG\WITH AI\pilot:
+Files are in <book folder>\pilot:
 - docs\WEB.md
 - docs\WEB-CHANGES.md
 - tests\contracts\Chapter24Tests.cpp

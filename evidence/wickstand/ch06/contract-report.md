@@ -73,7 +73,7 @@ In Visual Studio's x64 PowerShell, from the folder:
 - `ctest --preset windows-debug -R borders` passes.
 - To compile one test file alone: `ninja -C out/build/windows-debug CMakeFiles/tests.dir/tests/rules_pick_tests.cpp.obj`.
 
-Files are in C:\LCPPBBG\WITH AI\wickstand:
+Files are in <book folder>\wickstand:
 - `src\rules\systems.h` (new)
 - `src\rules\run.h`, `world.h`, `events.h`, `tuning.h`, `record.h`
 - `tests\rules_worlds.h` (new)

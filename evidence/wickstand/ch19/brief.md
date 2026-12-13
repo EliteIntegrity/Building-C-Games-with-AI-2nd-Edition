@@ -1,7 +1,7 @@
 Three builders worked on Wickstand at once, on its look, its sound and its
 save, and their work is now merged on `main`. Every check passes, but a
 clean merge can still hide what each builder couldn't see from its own
-copy. Their reports are in `C:\LCPPBBG\WITH AI\evidence\wickstand\ch16`,
+copy. Their reports are in `<book folder>\evidence\wickstand\ch16`,
 `ch20` and `ch21`, as `builder-report.md`, with my reviews beside them.
 Read all three, then join up what's left between them:
 

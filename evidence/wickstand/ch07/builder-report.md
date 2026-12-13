@@ -51,7 +51,7 @@ I also ran the game unseen and silent from both builds for a few seconds, then s
 
 **A slip:** early on I wrote two scratch files outside the folder, a helper script in the session's temp folder and a test log in `%TEMP%`. I deleted both once I noticed. Later scratch work, including a build of the previous commit for the before timing, went in the ignored `out` folder and is cleared too.
 
-Files are in `C:\LCPPBBG\WITH AI\wickstand`:
+Files are in `<book folder>\wickstand`:
 - `src\rules\chamber.h`
 - `src\rules\chamber.cpp`
 - `src\look\look.cpp`

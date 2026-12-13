@@ -14,7 +14,7 @@ For the contract brief, the documents' rules:
 > does, what it may use, where to start reading, and its files. A map,
 > `docs/MAP.md`, is made from the first comments by the check, never by
 > hand. A name in code font in a document is one the project has. A
-> handover, `docs/HANDOFF.md`, is a fresh instance's first read. Then
+> handover, `docs/HANDOFF.md`, is a fresh session's first read. Then
 > write the check's own tests, as cases with planted faults.
 
 For the builder's brief:
@@ -43,6 +43,6 @@ For a review of a whole part, added to `kit/review-brief.md`'s brief:
 
 - Settle in the contract any contract files the first comments reach.
 - A check can say a name is nowhere, never that a sentence is wrong, so
-  have a fresh instance explain part of the game from the documents.
+  have a fresh session explain part of the game from the documents.
 - Give a part's review its range by commit ids, and its fixer a test
   that fails without each fix.

@@ -18,7 +18,7 @@ For the references, once the owner approves a look:
 > plan that made it, so the same situation can be drawn again. Change
 > nothing in the game.
 
-At each part's end, for a fresh instance:
+At each part's end, for a fresh session:
 
 > This job checks whether [the game]'s look has drifted, and changes
 > nothing. Its references are [each look the owner approved, and where

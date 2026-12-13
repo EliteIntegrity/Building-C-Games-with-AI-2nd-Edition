@@ -1,10 +1,10 @@
 # The Polish Builder's Report, from John's Twelfth Playtest
 
-30 November 2026. One builder, from `polish-brief.md`, in `C:\LCPPBBG\WITH AI\pilot-polish`, on the branch `polish`, made from `pilot` at `9da5521`. The lead looked at its pictures. The end box in the middle of the screen was right on both. The trader's paintings were one size but had shrunk to the smallest, no longer filling the card's width. So the lead sent it back with `polish-followup-1.md`: taller trader cards with full-width paintings, the mend page treated the same with nine pairs kept, gear boxes that hold their words, and the crowded pile's small cards drawn as the deck picker's are. The harness's counters for this pass: 220 tool uses, about 87 minutes and 400,192 tokens. What it said, word for word:
+30 November 2026. One builder, from `polish-brief.md`, in `<book folder>\pilot-polish`, on the branch `polish`, made from `pilot` at `9da5521`. The lead looked at its pictures. The end box in the middle of the screen was right on both. The trader's paintings were one size but had shrunk to the smallest, no longer filling the card's width. So the lead sent it back with `polish-followup-1.md`: taller trader cards with full-width paintings, the mend page treated the same with nine pairs kept, gear boxes that hold their words, and the crowded pile's small cards drawn as the deck picker's are. The harness's counters for this pass: 220 tool uses, about 87 minutes and 400,192 tokens. What it said, word for word:
 
 ---
 
-Both changes are made in `C:\LCPPBBG\WITH AI\pilot-polish` on `polish`, uncommitted, and `.\check.ps1` passed. One part of the paintings change is left for you: a mend's pair and a crowded pile's smaller cards stay as they were, because no single painting size both fits their words and reads well.
+Both changes are made in `<book folder>\pilot-polish` on `polish`, uncommitted, and `.\check.ps1` passed. One part of the paintings change is left for you: a mend's pair and a crowded pile's smaller cards stay as they were, because no single painting size both fits their words and reads well.
 
 **What changed**
 - **The fight's end box is in the middle of the screen.** Its frame, words and sizes are unchanged. `END_BUTTON` in `src/screen/table/TableLayout.h` now sits so the 161-unit box's middle is the screen's middle (frame 279–440, button y 364). The final hand at rest is in sight below it (the hand's top is at 508). The browser check's button click moved to [640, 390] in `tests/BrowserPlay.mjs`.

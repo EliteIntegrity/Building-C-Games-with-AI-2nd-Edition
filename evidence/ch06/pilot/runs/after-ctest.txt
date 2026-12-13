@@ -1,4 +1,4 @@
-Test project C:/LCPPBBG/WITH AI/pilot/out/build/windows-debug
+Test project <book folder>/pilot/out/build/windows-debug
     Start 1: tests
 1/2 Test #1: tests ............................   Passed    0.03 sec
     Start 2: includes

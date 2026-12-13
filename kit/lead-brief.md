@@ -1,6 +1,6 @@
 # A Lead of Your Own
 
-For handing one feature to a lead instance, which runs it the way you run
+For handing one feature to a lead session, which runs it the way you run
 every feature: it designs the feature within your bounds, briefs a
 contract writer, a builder and a reviewer of its own, judges what they
 bring back and reports to you once, at the end. Made from the briefs for
@@ -9,7 +9,7 @@ with AI*, with their game details turned into blanks.
 
 ---
 
-For a fresh instance, on a branch of its own:
+For a fresh session, on a branch of its own:
 
 > You're the lead on one feature of a game, and you run it the way its
 > owner runs every feature. [The game] is [a kind of game, in a language

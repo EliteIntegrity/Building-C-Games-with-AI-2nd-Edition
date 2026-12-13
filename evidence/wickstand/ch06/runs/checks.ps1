@@ -5,7 +5,7 @@ $ErrorActionPreference = "Continue"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $vs = "C:\Program Files\Microsoft Visual Studio\18\Community"
 & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation | Out-Null
-Set-Location "C:\LCPPBBG\WITH AI\wickstand"
+Set-Location "<book folder>\wickstand"
 $env:SDL_AUDIO_DRIVER = "dummy"
 $env:SDL_VIDEO_DRIVER = "offscreen"
 foreach ($preset in "windows-debug", "windows-release")

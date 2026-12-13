@@ -12,8 +12,8 @@ Both jobs are written, tried with fewer seeds and stopped on purpose mid-way. I 
 
 | Game | Folder | Command | Time | Disk |
 |---|---|---|---|---|
-| Wickdown | `C:\LCPPBBG\WITH AI\pilot` | `powershell -ExecutionPolicy Bypass -File tools\longjob.ps1` | about 55 minutes | about 14 GB |
-| Wickstand | `C:\LCPPBBG\WITH AI\wickstand` | `tools\longjob.cmd` | about 2 hours | about 1 GB |
+| Wickdown | `<book folder>\pilot` | `powershell -ExecutionPolicy Bypass -File tools\longjob.ps1` | about 55 minutes | about 14 GB |
+| Wickstand | `<book folder>\wickstand` | `tools\longjob.cmd` | about 2 hours | about 1 GB |
 
 - **Wickdown:** the 2,000-seed trial played all 166 batches in 5.1 minutes and checked them in 3 seconds. The time grows with the seeds, which gives about 55 minutes for 20,000.
 - **Wickstand:** the 20-seed trial played its 520 runs in 2.3 minutes. The real job is 26,000 runs, which gives about two hours.
@@ -31,7 +31,7 @@ Each job writes to its own folder outside the repository (`C:\Temp\wickdown-long
 
 ## Decisions for you
 
-1. **Run the jobs one after the other, not together.** Each takes 18 processors. In one window: `cd "C:\LCPPBBG\WITH AI\pilot"; powershell -ExecutionPolicy Bypass -File tools\longjob.ps1; cd ..\wickstand; tools\longjob.cmd`, about 3 hours in all.
+1. **Run the jobs one after the other, not together.** Each takes 18 processors. In one window: `cd "<book folder>\pilot"; powershell -ExecutionPolicy Bypass -File tools\longjob.ps1; cd ..\wickstand; tools\longjob.cmd`, about 3 hours in all.
 2. **"All but two of the cores":** I took this as the processors Windows counts, so 18 of 20. This machine has 12 physical cores; if you meant those, add `-Workers 10`.
 3. **Output folder:** I chose `C:\Temp`, not the system's temporary folder, because Windows' automatic clean-up (Storage Sense) can empty that before morning. Is that all right?
 4. **Wickdown's run records:** the job keeps all 3.3 million of them, about 14 GB, so any number can be recounted. I'd keep them; deleting them after counting is easy to add.

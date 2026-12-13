@@ -57,4 +57,4 @@
   - I left the 211 first comments that already existed as they were, and some are long or historical.
 - **`docs/DATA.md`**: part of the contract, so I didn't edit it. It passes the check.
 
-Everything is in `C:\LCPPBBG\WITH AI\pilot`; the check is `tests/CheckDocs.cmake`. The first run's full output is `<scratchpad>\first_run.txt`.
+Everything is in `<book folder>\pilot`; the check is `tests/CheckDocs.cmake`. The first run's full output is `<scratchpad>\first_run.txt`.

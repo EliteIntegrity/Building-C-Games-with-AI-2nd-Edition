@@ -2,13 +2,13 @@ You're writing an art order for Codex, which paints the pictures for Wickdown, a
 
 ## Read First
 
-- The first build's four orders and their deliveries, in `C:\LCPPBBG\WITH AI\evidence\ch21`: `art-order-001` to `art-order-004`, with their `STYLE.md`, `ART.md`, `art.csv`, `HOW-TO-RUN.md` and `START-HERE.md`, and the `.md` notes beside them. Order 004, the cards, and the order that painted the creatures are your models. Keep their style guide, sizes, guides for the frame and file names exactly, so the new paintings match.
-- The paintings themselves, in `C:\LCPPBBG\WITH AI\game\assets\art` (read only), to see the style.
-- The new game's data, in `C:\LCPPBBG\WITH AI\pilot\data`: `cards.json` and `enemies.json`, for what each new card does and what each new creature is. Its design is `C:\LCPPBBG\WITH AI\pilot\docs\DESIGN.md`.
+- The first build's four orders and their deliveries, in `<book folder>\evidence\ch21`: `art-order-001` to `art-order-004`, with their `STYLE.md`, `ART.md`, `art.csv`, `HOW-TO-RUN.md` and `START-HERE.md`, and the `.md` notes beside them. Order 004, the cards, and the order that painted the creatures are your models. Keep their style guide, sizes, guides for the frame and file names exactly, so the new paintings match.
+- The paintings themselves, in `<book folder>\game\assets\art` (read only), to see the style.
+- The new game's data, in `<book folder>\pilot\data`: `cards.json` and `enemies.json`, for what each new card does and what each new creature is. Its design is `<book folder>\pilot\docs\DESIGN.md`.
 
 ## The Order
 
-Make a folder, `C:\LCPPBBG\WITH AI\evidence\ch21\pilot\art-order-005`, in the first build's shape: a `START-HERE.md` for John, saying in a few steps how to run it in Codex; the style guide, carried over; `ART.md`, the order itself; and `art.csv`, one line for each picture. The pictures:
+Make a folder, `<book folder>\evidence\ch21\pilot\art-order-005`, in the first build's shape: a `START-HERE.md` for John, saying in a few steps how to run it in Codex; the style guide, carried over; `ART.md`, the order itself; and `art.csv`, one line for each picture. The pictures:
 
 - **The 48 cards** with no painting. Leave out the mended forms, whose ids end in `_plus` or which have the rarity `mended`, since a mended card shares its card's picture. For each, one subject from what the card does, as order 004 did.
 - **The 9 creatures** with no painting, each from what it is and does in the data and the design.

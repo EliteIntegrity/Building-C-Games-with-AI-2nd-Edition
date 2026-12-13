@@ -7,8 +7,8 @@
 The program is built and starts. Run unseen and silent as you asked, it was still running after four seconds, and it closed when I stopped it with nothing left behind. I couldn't press Escape or click the close button in that mode, so those two are yours to try. Nothing is committed.
 
 **How to run it yourself**
-- **Quickest:** double-click `C:\LCPPBBG\WITH AI\wickstand\build\Wickstand.exe`. It's already built, with SDL3.dll next to it. You should see a 1280 by 720 window titled "Wickstand" with a dark blue-grey background, which closes with Escape or the close button.
-- **In Visual Studio 2026:** File > Open > Folder, pick `C:\LCPPBBG\WITH AI\wickstand` and let CMake finish. Then choose `Wickstand.exe` in the startup item drop-down and press F5. It builds its own copy under `out\build`, which git ignores. I didn't open the Visual Studio window itself, but I built with the same Ninja and x64 compiler it uses.
+- **Quickest:** double-click `<book folder>\wickstand\build\Wickstand.exe`. It's already built, with SDL3.dll next to it. You should see a 1280 by 720 window titled "Wickstand" with a dark blue-grey background, which closes with Escape or the close button.
+- **In Visual Studio 2026:** File > Open > Folder, pick `<book folder>\wickstand` and let CMake finish. Then choose `Wickstand.exe` in the startup item drop-down and press F5. It builds its own copy under `out\build`, which git ignores. I didn't open the Visual Studio window itself, but I built with the same Ninja and x64 compiler it uses.
 - **From PowerShell:** the five lines in the new "Building and Running" section of `AGENTS.md`. They print a "'vswhere.exe' is not recognized" line, which does no harm.
 
 **What I changed**

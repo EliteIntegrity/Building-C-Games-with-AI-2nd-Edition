@@ -15,7 +15,7 @@ I've written `docs/balance/round-3.md`, and it's the only thing I wrote in the r
   - The four seeds now finish: 9238 won, the other three lost on level 13.
   - The 20,000-seed base batch is identical to the job's, hash for hash.
   - Limelight can now be judged: `worse`, 5,226 never taken against 5,088 always taken, 351 seeds to 213.
-- **A separate game question:** a card that costs 0 and draws 2, played with a 0-cost attack once the draw pile is empty, repeats for free. A 41-line record with two Trim the Wick+ and a Point Chisel kills three Dust Beetles in turn 1 without spending its last Stamina. This is where John's "Point Chisel+ costs nothing" matters. It ends fights rather than making them endless, so the batches can't find it. The design question is whether a 0-cost card may draw more than one.
+- **A separate game question:** a card that costs 0 and draws 2, played with a 0-cost attack once the draw pile is empty, repeats for free. A 41-line record with two Trim the Wick+ and a Point Chisel kills three Dust Beetles in turn 1 without spending its last Stamina. This is where John's "[...]" matters. It ends fights rather than making them endless, so the batches can't find it. The design question is whether a 0-cost card may draw more than one.
 
 ## What I checked
 
@@ -71,5 +71,5 @@ Mended forms are raised where needed so each stays better than its plain card. W
 
 My trial copies, built runner and batches are in `%TEMP%\wickdown-round3`, which is large: about 75 batches of 20,000 records each. My scripts are in the session scratchpad.
 
-Files are in C:\LCPPBBG\WITH AI\pilot\docs\balance:
+Files are in <book folder>\pilot\docs\balance:
 - round-3.md

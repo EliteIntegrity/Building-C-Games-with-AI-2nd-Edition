@@ -13,7 +13,7 @@ what the build does, not by how you made it.
   the save kept in the browser's storage and read back after a reload,
   sound starting at the first key or click and not before, and a hidden
   tab pausing the run. The last chapter's report, in
-  `C:\LCPPBBG\WITH AI\evidence\wickstand\ch23\builder-report.md`, says
+  `<book folder>\evidence\wickstand\ch23\builder-report.md`, says
   what it left untried.
 - **The fixed step under the browser's frames.** The browser, not the
   game, decides when a frame comes. Show that a run in the browser takes

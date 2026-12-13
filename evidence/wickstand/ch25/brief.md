@@ -7,7 +7,7 @@ build, without anyone having to remember.
   `C:\_tools\emsdk`, and says plainly when it isn't there, so a reader
   with Windows alone still gets its pass.
 - **Every test in Node.** Six test cases are left out of the web build
-  today, as `C:\LCPPBBG\WITH AI\evidence\wickstand\ch24\builder-report.md`
+  today, as `<book folder>\evidence\wickstand\ch24\builder-report.md`
   says: three that quit from the pause screen, the whoosh's exact
   samples, and two that start a process. Make each pass in Node, or apply
   only where it can, by what the device allows rather than by the

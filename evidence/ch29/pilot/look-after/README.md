@@ -2,8 +2,8 @@
 
 Every pair of the look survey made again, after the look's Jobs 2 to 6 and the seams pass that followed their merge: the first build on the left, as the survey drew it, and the book's game as it now is on the right. Each picture is the game's own frame at 2560 by 1440, read before it was shown, and the web pair is two phone-sized pages, each 2532 by 1170, as in the survey. Made on 29 November 2026:
 
-- **The first build:** `C:\LCPPBBG\WITH AI\game`, `main`, f47f387, unchanged since the survey, so its half of each pair is the survey's own.
-- **The book's game:** `C:\LCPPBBG\WITH AI\pilot`, `pilot`, cdeac82, the four look jobs merged, with the seams pass's changes, not yet committed.
+- **The first build:** `<book folder>\game`, `main`, f47f387, unchanged since the survey, so its half of each pair is the survey's own.
+- **The book's game:** `<book folder>\pilot`, `pilot`, cdeac82, the four look jobs merged, with the seams pass's changes, not yet committed.
 
 ## The Pictures
 

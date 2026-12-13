@@ -15,7 +15,7 @@ The real canvas now draws all three new abilities, and `.\check.ps1` passed: eve
 - **Tinted picture: one draw call**, the same as an untinted one. Upright, it is tinted through the texture's color and alpha mods, which are set before every draw from that texture. Turned, it is tinted through the corner colors, because SDL ignores a texture's mods when it draws triangles. A plain picture is now drawn tinted white at full alpha, which leaves it exactly as before, so nothing on screen changed. A tint with no alpha makes no call.
 
 ## Files
-In `C:\LCPPBBG\WITH AI\pilot-canvas`:
+In `<book folder>\pilot-canvas`:
 - **Code:** `src\screen\draw\SdlShapes.cpp` (the rounded box and the glow), `SdlPictures.cpp`, `SdlTurn.cpp`, `SdlCanvas.h`, and `SdlCanvas.cpp`, which now releases the glow's picture when it releases its other textures.
 - **New tests:** `tests\canvas\CanvasLookTests.cpp`, 7 cases, added to `tests\CMakeLists.txt`. They cover:
   - curves smoothed and straight sides sharp

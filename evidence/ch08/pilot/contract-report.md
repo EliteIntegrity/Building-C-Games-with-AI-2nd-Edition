@@ -13,7 +13,7 @@ I've written the Chapter 8 contract, with no code behind its headers. Nothing is
 
 The pilot itself won't build until the builder's part is done: `StarterFight.cpp`, the game and the runner still call the removed functions, and there's no content library yet. The include check already passes on it.
 
-To check: `git status` and `git diff` in the pilot, read `docs/DATA.md`, and run `cmake "-DROOT=C:/LCPPBBG/WITH AI/pilot" -P tests/CheckIncludes.cmake`.
+To check: `git status` and `git diff` in the pilot, read `docs/DATA.md`, and run `cmake "-DROOT=<book folder>/pilot" -P tests/CheckIncludes.cmake`.
 
 ## What I wrote
 - **The library:** nlohmann/json 3.12.0 is copied byte for byte into `third_party/nlohmann`, with its license.

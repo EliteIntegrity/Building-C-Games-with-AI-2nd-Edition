@@ -30,7 +30,7 @@ I've replaced the shipping side's stand-ins and all four of its contract cases n
 **What the release check found.** In a trial with `-TryWithoutMissing`, every run-time step passed. The Windows title was reached, `crash.txt` was clean and replayed, `last-crash.txt` appeared with its line in the log, and the page showed its title at 341 ms. It still fails on these points:
 1. Wickdown.exe needs MSVCP140, VCRUNTIME140 and the CRT DLLs. `/MT` needs a change outside my files. I'd copy Wickstand's line into the root `CMakeLists.txt`: `set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:DebugDLL>")`. SDL3.dll and SDL3_ttf.dll already need only Windows' own DLLs.
 2. Wickdown.exe has the project's own `data`, `assets` and `third_party` paths built in, so a copy elsewhere still reads them from the project. To fix it, `src/game/CMakeLists.txt` would give the windows-release build folders named relative to the program ("data", "font", "assets/pictures", "assets"). The platform would then make the program's folder the working folder at start. The release folder is already laid out that way.
-3. The PlutoSVG and PlutoVG notices for SDL3_ttf.dll aren't in this project or in Emscripten's folder. A disk search found them in `C:\LCPPBBG\WITH AI\game\third_party\notices\`, the first build's, which also has FreeType 2.13.2's and HarfBuzz 8.5.0's notices. Those versions are closer to SDL3_ttf's own than Emscripten's 2.14.3 and 3.2.0. The script already looks in `third_party\notices\`, so copying them there would finish it.
+3. The PlutoSVG and PlutoVG notices for SDL3_ttf.dll aren't in this project or in Emscripten's folder. A disk search found them in `<book folder>\game\third_party\notices\`, the first build's, which also has FreeType 2.13.2's and HarfBuzz 8.5.0's notices. Those versions are closer to SDL3_ttf's own than Emscripten's 2.14.3 and 3.2.0. The script already looks in `third_party\notices\`, so copying them there would finish it.
 
 The notices for the code SDL3.dll carries come from Emscripten's SDL 3.4.2 source, the only copy on this computer, as Wickstand's do. Our SDL3.dll is 3.4.4.
 
@@ -48,9 +48,9 @@ The notices for the code SDL3.dll carries come from Emscripten's SDL 3.4.2 sourc
 
 I haven't proved my own 7 tests fail against the old stand-ins; the contract's own cases did.
 
-The trial folders are in `C:\LCPPBBG\WITH AI\pilot-ship-release\out\release`; the Windows one is named with `-UNFINISHED` after it.
+The trial folders are in `<book folder>\pilot-ship-release\out\release`; the Windows one is named with `-UNFINISHED` after it.
 
-Files are in `C:\LCPPBBG\WITH AI\pilot-ship-release`:
+Files are in `<book folder>\pilot-ship-release`:
 - `src\platform`: `SaveQueue.cpp`, `Crash.cpp`, `MainCallbacks.cpp`, `Saves.cpp`, `README.md`
 - `src\game`: `RunGameSaves.cpp`, `DebugFightSaves.cpp`, `RunSave.h`, `RunSave.cpp`, `main.cpp`
 - `src\runner`: `CrashLog.h`, `CrashLog.cpp`, `main.cpp`, `FightReplay.h`, `FightReplay.cpp`, `CMakeLists.txt`, `README.md`

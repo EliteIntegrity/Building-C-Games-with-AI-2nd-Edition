@@ -4,7 +4,7 @@
 
 ---
 
-The contract is written, uncommitted, in `C:\LCPPBBG\WITH AI\pilot-canvas` on the branch `canvas`. The real canvas has stand-ins that build and draw nothing, so `canvas_tests` fails exactly its 8 new cases and every other check passes. It took well under the two hours.
+The contract is written, uncommitted, in `<book folder>\pilot-canvas` on the branch `canvas`. The real canvas has stand-ins that build and draw nothing, so `canvas_tests` fails exactly its 8 new cases and every other check passes. It took well under the two hours.
 
 ## What I added, and why
 I added three calls to `src/screen/draw/Canvas.h`, all in whole game units:

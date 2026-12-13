@@ -56,4 +56,4 @@ To check the tests themselves, I wrote a throwaway implementation. Against it, a
 
 **How to check:** build and run the tests as `AGENTS.md` shows. To see the parts that pass now, run `.\out\build\windows-debug\tests.exe --source-file=*Chapter12RngTests*`.
 
-Everything is in `C:\LCPPBBG\WITH AI\pilot`. The new tests are the files named `tests\contracts\Chapter12*`.
+Everything is in `<book folder>\pilot`. The new tests are the files named `tests\contracts\Chapter12*`.

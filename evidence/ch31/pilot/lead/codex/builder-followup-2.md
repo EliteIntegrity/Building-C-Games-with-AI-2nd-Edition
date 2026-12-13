@@ -4,7 +4,7 @@
 
 ---
 
-A new round, on Codex's review of Part 6, which read `supplies` as a change of its own. Read its "Supplies findings" and "Supplies compatibility and behavior to preserve" in `C:\LCPPBBG\WITH AI\evidence\ch31\pilot\lead\codex\codex-part6-review.md`, a copy of its report; the original is in `pilot`, which you don't touch. I've decided its three findings:
+A new round, on Codex's review of Part 6, which read `supplies` as a change of its own. Read its "Supplies findings" and "Supplies compatibility and behavior to preserve" in `<book folder>\evidence\ch31\pilot\lead\codex\codex-part6-review.md`, a copy of its report; the original is in `pilot`, which you don't touch. I've decided its three findings:
 
 1. **Yes to the first, the browser check that never packs, with one part done another way.** Add one seeded live run to the browser check. Put a run's save in the page's run slot, as the check already does with the old saves, cut just before a fight's offer that holds a Used-up card; the runner can make one, and seed 1's first such offer, with Catch Your Breath, is the one your picture showed. Reload, Carry On to the offer, click its Pack, and see `pack N` reach the page's storage. Reload again, Carry On into the next fight, play the supply from the hand, and see the play saved. Then replay the save with the runner to the hash the page's console said, as the check does for its own run. A discovery's offer stays out of the browser check: it's the same reward screen, which the game picks from the View, so what differs is only the rules' way into it. Prove that where the tests can reach it instead: a run of the real data that packs a Used-up card offered on a journal page.
 2. **No to the second,** the mark a crowded fan can hide.

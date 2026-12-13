@@ -52,4 +52,4 @@ Because `check.ps1` stops at the first failure, I then ran the standing orders' 
   - `tests/CMakeLists.txt`: lists the new engine test file.
 
 ## One thing you should know
-The scratchpad is shared with other sessions, and my old build script there had been rewritten to build `C:\LCPPBBG\WITH AI\pilot-content`. I ran it once before noticing, so it ran a build in that worktree. It had nothing to compile and only re-copied the DLLs, and no source there was touched. Since then I've used a script of my own, `run-builder-build.ps1`, which builds only `pilot-run`.
+The scratchpad is shared with other sessions, and my old build script there had been rewritten to build `<book folder>\pilot-content`. I ran it once before noticing, so it ran a build in that worktree. It had nothing to compile and only re-copied the DLLs, and no source there was touched. Since then I've used a script of my own, `run-builder-build.ps1`, which builds only `pilot-run`.
