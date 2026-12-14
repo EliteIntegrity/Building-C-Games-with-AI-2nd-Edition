@@ -72,7 +72,7 @@ Each stage is one commit of the game, exactly as git committed it.
 | `stages/28` | 28. Long Jobs and Busy Evenings | `c694a9f` |
 | `stages/29` | 29. Catching Drift | `8fab7de` |
 | `stages/30` | 30. Ready to Ship | `50103d1` |
-| `stages/31` | 31. A Lead of Your Own | `5375be1` |
+| `stages/31` | 31. Becoming the Director | `5375be1` |
 
 Stage 03 holds the prototype, which the game leaves behind: Chapter 4 starts again from `stages/02`.
 
