@@ -45,8 +45,14 @@ and leave out whatever your game doesn't need.
 - `content-brief.md`: a game's content, from a builder of its own
   (Chapter 18)
 - `sound-brief.md`: sound from what the player sees (Chapter 20)
+- `sound-department.md`: standing orders for a session that makes
+  sounds in code, and its first order (Chapter 20)
+- `composer.md`: standing orders for a session that writes music, two
+  ways to give it instruments, and its first order (Chapter 20)
 - `art-order.md`: pictures from a painter who never sees the game
   (Chapter 21)
+- `art-department.md`: standing orders for a session that makes
+  pictures and tiles in Blender, and its first order (Chapter 21)
 
 ## Several Builders
 
@@ -81,3 +87,5 @@ and leave out whatever your game doesn't need.
   (Chapter 30)
 - `lead-brief.md`: a lead of your own, for one whole feature
   (Chapter 31)
+- `skills\review\SKILL.md`: the review brief as a skill, sent by
+  typing its name and two commit ids (Chapter 31)

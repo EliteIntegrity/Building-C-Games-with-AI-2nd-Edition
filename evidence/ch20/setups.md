@@ -48,3 +48,9 @@ The honest caveat, worth stating in a book: the AI composes by *reasoning* about
 music and *verifying* by measurement. Taste — does the melody move you? — still
 belongs to the human. The best results come from that partnership: the AI is
 tireless and precise; you are the ears.
+
+## The Composer's note for the book, its recommendation for a reader on a budget
+
+**Recommendation for a reader on a budget:** start at Level 0 with a DAW trial to
+feel the magic, then rebuild it in **REAPER** (cheap, brilliantly scriptable) or
+go fully free with **MIDI + FluidSynth**.
