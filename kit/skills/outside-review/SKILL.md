@@ -1,5 +1,5 @@
 ---
-name: review
+name: outside-review
 description: Reviews the changes between two commits, as a reviewer who had no part in them. Run only when asked.
 disable-model-invocation: true
 ---

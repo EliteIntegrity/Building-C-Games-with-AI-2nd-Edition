@@ -87,5 +87,6 @@ and leave out whatever your game doesn't need.
   (Chapter 30)
 - `lead-brief.md`: a lead of your own, for one whole feature
   (Chapter 31)
-- `skills\review\SKILL.md`: the review brief as a skill, sent by
-  typing its name and two commit ids (Chapter 31)
+- `skills\outside-review`: the review brief as a skill, sent by
+  typing its name and two commit ids, with a file that stops Codex
+  starting it by itself (Chapter 31)
