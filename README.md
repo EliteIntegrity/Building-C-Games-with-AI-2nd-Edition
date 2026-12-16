@@ -34,8 +34,6 @@ You get that stage and the files at the top, such as this one. Later, `git spars
 | `evidence` | Each brief, report and review the book quotes, word for word, with the playtest notes, whose spelling and grammar are lightly edited, as in the book. From Chapter 6, a chapter's `pilot` folder holds the book's game's records, and the folder above it the records of an earlier Wickdown, built ahead of the book's, which the reports call the first build |
 | `wickstand` | Wickstand, the book's second game, as the book leaves it |
 | `materials/DESIGN.md` | The design you copy into your game in Chapter 4 |
-| `ARCHITECTURE.md` | The sketch of the game's architecture, approved before the build began, which Appendix B quotes |
-| `REWRITE PLAN.md` | The passages of the book's working plan that Appendix B quotes, and nothing more |
 
 ## The Stages
 
